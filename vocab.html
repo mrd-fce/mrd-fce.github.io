@@ -58,6 +58,7 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer}
 .card .tools{display:flex;gap:10px;justify-content:center;margin-top:14px}
 .card .tools button{border:0;background:var(--pale);color:var(--navy);border-radius:999px;padding:8px 16px;font-size:16px;font-weight:700}
 .hintzh{display:none;margin-top:10px;font-size:20px;color:var(--teal);font-weight:700}
+.bigsay{border:0;background:var(--yel);color:var(--navy);width:110px;height:110px;border-radius:50%;font-size:52px;box-shadow:0 6px 16px rgba(20,50,74,.18)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .opt{border:3px solid #D5DFE7;background:#fff;border-radius:18px;padding:18px 14px;font-size:24px;font-weight:700;color:var(--navy);min-height:78px;transition:transform .1s}
 .opt.long{font-size:19px;font-weight:600}
@@ -539,22 +540,23 @@ function distract(w, n, key) {
 function ask() {
   const item = G.queue[G.pos], w = item.w;
   $('prog').style.width = (G.pos / G.queue.length * 100) + '%';
-  const types = ['mean', 'word', 'gap', 'zh'].filter(t => t !== G.lastType && (t !== 'gap' || /\*\*/.test(w.ex)));
+  const types = ['mean', 'word', 'gap', 'listen'].filter(t => t !== G.lastType && (t !== 'gap' || /\*\*/.test(w.ex)));
   const type = pick(types); G.lastType = type;
   let ask = '', q = '', extra = '', opts, key, label, answerKey;
   if (type === 'mean') { ask = 'Which word means…'; q = `<div class="q">${esc(w.en)}</div><div class="pic">${pic(w)}</div>`; key = x => x.w; label = x => x.w; }
-  else if (type === 'zh') { ask = 'Which English word is…'; q = `<div class="q">${esc(w.zh)}</div>`; key = x => x.w; label = x => x.w; }
+  else if (type === 'listen') { ask = 'Listen. Which word do you hear?'; q = `<div class="q"><button class="bigsay" data-say="${esc(w.w)}" aria-label="Listen">🔊</button></div>`; key = x => x.w; label = x => x.w; }
   else if (type === 'word') { ask = 'What does this word mean?'; q = `<div class="q">${esc(w.w)}</div>`; extra = `<button data-say="${esc(w.w)}">🔊 Listen</button>`; key = x => x.en; label = x => x.en; }
   else { ask = 'Fill the gap'; q = `<div class="q sent">${esc(w.ex).replace(/\*\*(.+?)\*\*/, '<span class="gap"></span>')}</div>`;
-    extra = `<button id="hintBtn">💡 Chinese hint</button>`; key = x => formOf(x).toLowerCase(); label = x => formOf(x); }
+    extra = `<button id="hintBtn">💡 Hint</button>`; key = x => formOf(x).toLowerCase(); label = x => formOf(x); }
   const list = shuffle([w, ...distract(w, 3, key)]);
-  $('card').innerHTML = `<div class="ask">${ask}</div>${q}${extra ? `<div class="tools">${extra}</div>` : ''}${type === 'gap' ? `<div class="hintzh" id="hintzh">${esc(w.exzh)}</div>` : ''}`;
+  $('card').innerHTML = `<div class="ask">${ask}</div>${q}${extra ? `<div class="tools">${extra}</div>` : ''}${type === 'gap' ? `<div class="hintzh" id="hintzh">It means: ${esc(w.en)}</div>` : ''}`;
   bindSay($('card')); if ($('hintBtn')) $('hintBtn').onclick = () => { $('hintzh').style.display = 'block'; };
   const long = type === 'word';
   $('opts').className = 'opts';
   $('opts').innerHTML = list.map((x, k) => `<button class="opt${long ? ' long' : ''}" data-k="${k}"><span class="k">${k + 1}</span>${esc(label(x))}</button>`).join('');
   $('opts').querySelectorAll('.opt').forEach((b, k) => b.onclick = () => answer(b, list[k] === w, w));
   G.answering = true;
+  if (type === 'listen') setTimeout(() => say(w.w), 250);
 }
 function popUp(t) { const p = $('pop'); p.textContent = t; p.classList.add('on'); setTimeout(() => p.classList.remove('on'), 650); }
 function answer(btn, ok, w) {
