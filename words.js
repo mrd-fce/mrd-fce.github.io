@@ -1,5 +1,122 @@
 /* ===== Mr. D's word lists. Add each new set at the TOP. Used by the Word Log and the Word Game. ===== */
 const SETS = [
+{
+ "id": "t8p7",
+ "name": "Award words",
+ "sub": "Thursday 12/24 · Test 8 Part 7",
+ "color": "#C0398A",
+ "pdf": "word-log-test8-part7.pdf",
+ "words": [
+  {
+   "w": "award",
+   "t": "thing word",
+   "en": "a prize for doing something great",
+   "zh": "獎",
+   "ex": "She won an **award** for her science project.",
+   "exzh": "她的科學專題得了一個獎。",
+   "e": "🏆"
+  },
+  {
+   "w": "hesitate",
+   "t": "doing word",
+   "en": "to stop for a moment because you are not sure",
+   "zh": "猶豫",
+   "ex": "He didn't **hesitate**. He jumped in to help.",
+   "exzh": "他沒有猶豫，馬上跳進去幫忙。",
+   "e": "🤔"
+  },
+  {
+   "w": "inspire",
+   "t": "doing word",
+   "en": "to make someone want to do something good",
+   "zh": "激勵；啟發",
+   "ex": "My teacher **inspires** me to read more books.",
+   "exzh": "我的老師激勵我多讀書。",
+   "e": "✨"
+  },
+  {
+   "w": "imagination",
+   "t": "thing word",
+   "en": "the part of your mind that makes up pictures and stories",
+   "zh": "想像力",
+   "ex": "Use your **imagination** and draw a dragon.",
+   "exzh": "發揮你的想像力，畫一條龍。",
+   "e": "💭"
+  },
+  {
+   "w": "tell off",
+   "t": "doing word",
+   "en": "to talk angrily to someone who did something wrong",
+   "zh": "責罵",
+   "ex": "Mom **told me off** for playing games too late.",
+   "exzh": "媽媽罵我太晚還在玩遊戲。",
+   "e": "😠"
+  },
+  {
+   "w": "notify",
+   "t": "doing word",
+   "en": "to tell someone about something in an official way",
+   "zh": "通知",
+   "ex": "The school will **notify** parents about the typhoon day.",
+   "exzh": "學校會通知家長颱風假的消息。",
+   "e": "📢"
+  },
+  {
+   "w": "financial",
+   "t": "describing word",
+   "en": "about money",
+   "zh": "金錢上的；財務的",
+   "ex": "Winning the contest was a big **financial** help to her family.",
+   "exzh": "贏得比賽在金錢上幫了她家很大的忙。",
+   "e": "💰"
+  },
+  {
+   "w": "relative",
+   "t": "thing word",
+   "en": "a person in your family",
+   "zh": "親戚",
+   "ex": "All my **relatives** come for Chinese New Year.",
+   "exzh": "過年時我所有的親戚都會來。",
+   "e": "👨‍👩‍👧"
+  },
+  {
+   "w": "internationally",
+   "t": "how word",
+   "en": "in many different countries",
+   "zh": "國際上",
+   "ex": "Bubble tea is sold **internationally** now.",
+   "exzh": "珍珠奶茶現在在世界各地都有賣。",
+   "e": "🌏"
+  },
+  {
+   "w": "youth",
+   "t": "thing word",
+   "en": "young people",
+   "zh": "年輕人；青年",
+   "ex": "The **youth** of today use phones a lot.",
+   "exzh": "現在的年輕人很常用手機。",
+   "e": "🧑‍🎓"
+  },
+  {
+   "w": "wealthy",
+   "t": "describing word",
+   "en": "rich; having lots of money",
+   "zh": "富有的",
+   "ex": "He became **wealthy** by selling his app.",
+   "exzh": "他靠賣他的應用程式變得很富有。",
+   "e": "🤑"
+  },
+  {
+   "w": "gadget",
+   "t": "thing word",
+   "en": "a small, clever machine or tool",
+   "zh": "小裝置；小工具",
+   "ex": "Grandpa made a **gadget** that opens jars.",
+   "exzh": "爺爺做了一個可以開罐子的小工具。",
+   "e": "🔧"
+  }
+ ]
+},
  {
   "id": "t7p7",
   "name": "Disaster words",
