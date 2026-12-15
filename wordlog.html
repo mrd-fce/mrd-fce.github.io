@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Word Log · Mr. D</title>
+<link rel="icon" type="image/png" href="mrd-icon.png">
+<style>
+:root{--navy:#14324A;--ink:#1E2B38;--yel:#FFC845;--coral:#F2665A;--teal:#1F9E89;--green:#2EAD5B;--pale:#EDF3F7;--fs:1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Arial,"Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);background:#F4F7FA;-webkit-text-size-adjust:100%}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);color:#fff;flex-wrap:wrap}
+.top .home{display:inline-flex;align-items:center;gap:8px;border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:6px 14px 6px 6px;font-weight:700;font-size:16px}
+.top .home img{width:32px;height:32px;border-radius:50%;background:#fff}
+.top .ttl{font-weight:700;font-size:21px;flex:1}
+.top .tb{border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:700}
+.top .tb.on{background:var(--yel);color:var(--navy)}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 40px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.chip{border:2px solid #D5DFE7;background:#fff;color:var(--navy);border-radius:999px;padding:10px 18px;font-size:17px;font-weight:700}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.seg{display:inline-flex;background:#fff;border:2px solid #D5DFE7;border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:9px 16px;font-size:17px;font-weight:700;color:var(--navy)}
+.seg button.on{background:var(--teal);color:#fff}
+.tog{border:2px dashed #B8C6D2;background:transparent;color:#3D4B58;border-radius:999px;padding:9px 14px;font-size:16px;font-weight:700}
+.tog.on{border-style:solid;border-color:var(--coral);background:#FDECEA;color:#A3362C}
+.prog{margin-left:auto;font-weight:700;color:var(--green);font-size:17px}
+.play{display:inline-flex;align-items:center;gap:8px;border:0;background:#7A4FB5;color:#fff;border-radius:999px;padding:10px 18px;font-size:17px;font-weight:700;text-decoration:none}
+/* list */
+.list{display:grid;gap:12px}
+.w{display:grid;grid-template-columns:76px 1fr 64px;gap:16px;align-items:start;background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(20,50,74,.06);border-left:6px solid transparent}
+.w.known{border-left-color:var(--green)}
+.w .pic{font-size:calc(52px*var(--fs));text-align:center;line-height:1.1}
+.w .pic img{width:72px;height:72px;object-fit:cover;border-radius:12px}
+.w .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.w .word{font-size:calc(28px*var(--fs));font-weight:700;color:var(--navy)}
+.w .type{font-size:calc(15px*var(--fs));color:#7A8794;font-style:italic}
+.say{border:0;background:var(--pale);border-radius:50%;width:42px;height:42px;font-size:19px;flex:none}
+.w .mean{font-size:calc(21px*var(--fs));margin-top:6px}
+.zh{color:var(--teal);font-weight:700}
+.w .ex{margin-top:8px;background:var(--pale);border-radius:12px;padding:10px 14px;font-size:calc(19px*var(--fs));line-height:1.45}
+.w .ex b,.card .ex b{background:#FFE98A;border-radius:4px;padding:0 3px}
+.w .ex .zh{display:block;font-weight:400;color:#4A5966;margin-top:2px}
+.cover{display:block;width:100%;text-align:left;border:2px dashed #B8C6D2;background:#F4F7FA;color:#7A8794;border-radius:12px;padding:10px 14px;font-size:17px;font-weight:700;margin-top:8px}
+.know{border:3px solid #D5DFE7;background:#fff;border-radius:14px;width:56px;height:56px;font-size:28px;color:#C0CBD5;align-self:center}
+.know.on{background:var(--green);border-color:var(--green);color:#fff}
+body.nozh .zh{display:none!important}
+/* cards */
+#cards{display:none}
+body.cards #cards{display:block}
+body.cards #list{display:none}
+.stage{display:flex;align-items:center;gap:12px}
+.nav{border:0;background:#fff;box-shadow:0 2px 8px rgba(20,50,74,.12);border-radius:50%;width:60px;height:60px;font-size:24px;color:var(--navy);flex:none}
+.card{flex:1;min-height:380px;background:#fff;border-radius:26px;box-shadow:0 10px 30px rgba(20,50,74,.14);padding:28px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;user-select:none;border-top:10px solid var(--yel)}
+.card .pic{font-size:calc(96px*var(--fs));line-height:1}
+.card .pic img{width:160px;height:160px;object-fit:cover;border-radius:20px}
+.card .word{font-size:calc(52px*var(--fs));font-weight:700;color:var(--navy)}
+.card .type{font-size:calc(18px*var(--fs));color:#7A8794;font-style:italic}
+.card .mean{font-size:calc(32px*var(--fs));font-weight:700;color:var(--ink)}
+.card .zhb{font-size:calc(30px*var(--fs))}
+.card .ex{background:var(--pale);border-radius:14px;padding:12px 18px;font-size:calc(24px*var(--fs));line-height:1.45;max-width:760px}
+.card .ex .zh{display:block;font-weight:400;color:#4A5966;font-size:.9em}
+.card .tap{font-size:16px;color:#9AA7B2;margin-top:6px}
+.card .back{display:none}
+.card.flip .back{display:block}
+.card.flip{border-top-color:var(--teal)}
+.cardbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.cardbar button{border:0;border-radius:999px;padding:14px 22px;font-size:18px;font-weight:700}
+.b-know{background:var(--green);color:#fff}.b-learn{background:#fff;color:var(--navy);border:2px solid #D5DFE7!important}.b-mix{background:var(--pale);color:var(--navy)}
+.count{text-align:center;color:#5B6B7A;font-weight:700;margin-top:10px;font-size:17px}
+.empty{text-align:center;font-size:22px;color:var(--navy);padding:60px 20px;font-weight:700}
+/* big teaching mode */
+body.big{--fs:1.45}
+body.big .card{min-height:70vh}
+@media (max-width:600px){.w{grid-template-columns:52px 1fr 52px;gap:10px}.w .pic{font-size:40px}.know{width:48px;height:48px}.nav{width:48px;height:48px}.card{min-height:320px;padding:20px}.card .word{font-size:40px}.card .mean{font-size:24px}.card .ex{font-size:19px}.prog{margin-left:0}}
+@media print{.top,.row,.know,.cover,.say,#cards{display:none!important}body{background:#fff}.w{box-shadow:none;border:1px solid #999;break-inside:avoid}.w .ex{background:#fff;border:1px solid #ccc}.w .ex b{background:none;text-decoration:underline}.zh{color:#000}}
+</style>
+</head>
+<body>
+<div class="top">
+  <button class="home" onclick="location.href='index.html'"><img src="mrd-icon.png" alt="">Home</button>
+  <div class="ttl">Word Log</div>
+  <button class="tb" id="zhBtn">中文</button>
+  <button class="tb" id="bigBtn">Big</button>
+  <button class="tb" id="printBtn">🖨️ Print</button>
+</div>
+<div class="wrap">
+  <div class="row" id="weeks"></div>
+  <div class="row">
+    <div class="seg"><button id="vList" class="on">📋 List</button><button id="vCards">🃏 Flashcards</button></div>
+    <a class="play" id="playLink" href="vocab.html">🎮 Play these words</a>
+    <span class="prog" id="prog"></span>
+  </div>
+  <div class="row" id="hideRow">
+    <button class="tog" id="hMean">Hide meanings</button>
+    <button class="tog" id="hEx">Hide examples</button>
+  </div>
+  <div id="list" class="list"></div>
+  <div id="cards">
+    <div class="stage"><button class="nav" id="prev" aria-label="Previous">◀</button><div class="card" id="card"></div><button class="nav" id="next" aria-label="Next">▶</button></div>
+    <div class="cardbar"><button class="b-know" id="cKnow">✓ I know it</button><button class="b-learn" id="cLearn">↺ Still learning</button><button class="b-mix" id="cMix">🔀 Mix</button><button class="b-mix" id="cOnly">Only "still learning"</button></div>
+    <div class="count" id="count"></div>
+  </div>
+</div>
+<script src="words.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const pic = w => w.img ? `<img src="${esc(w.img)}" alt="">` : (w.e || '📘');
+const exHtml = w => esc(w.ex).replace(/\*\*(.+?)\*\*/, '<b>$1</b>');
+function say(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .85; speechSynthesis.speak(u); } catch (e) {} }
+const ALL = { id: 'all', name: 'All words', words: SETS.flatMap(s => s.words), pdf: 'word-log.pdf' };
+let known = new Set(JSON.parse(store.get('mrdKnown') || '[]'));
+const saveKnown = () => store.set('mrdKnown', JSON.stringify([...known]));
+let set = SETS[0], hideMean = false, hideEx = false, order = [], ci = 0, onlyLearning = false;
+
+/* week chips */
+function drawWeeks() {
+  $('weeks').innerHTML = [...SETS, ALL].map(s => `<button class="chip${s.id === set.id ? ' on' : ''}" data-id="${s.id}">${esc(s.name)}</button>`).join('');
+  $('weeks').querySelectorAll('.chip').forEach(b => b.onclick = () => choose(b.dataset.id));
+}
+function choose(id) {
+  set = id === 'all' ? ALL : SETS.find(s => s.id === id) || SETS[0];
+  try { history.replaceState(null, '', '#' + set.id); } catch (e) {}
+  $('playLink').href = 'vocab.html' + (set.id === 'all' ? '' : '#' + set.id);
+  order = set.words.slice(); ci = 0; drawWeeks(); drawList(); drawCard();
+}
+function progress() { const n = set.words.filter(w => known.has(w.w)).length; $('prog').textContent = `✅ ${n} of ${set.words.length} known`; }
+
+/* list */
+function drawList() {
+  $('list').innerHTML = set.words.map((w, k) => `<div class="w${known.has(w.w) ? ' known' : ''}" data-k="${k}">
+    <div class="pic">${pic(w)}</div>
+    <div><div class="hd"><span class="word">${esc(w.w)}</span><button class="say" data-say="${esc(w.w)}" aria-label="Listen">🔊</button><span class="type">${esc(w.t)}</span></div>
+      ${hideMean ? `<button class="cover" data-show="mean">Tap to see the meaning</button>` : ''}
+      <div class="mean"${hideMean ? ' hidden' : ''}>${esc(w.en)} · <span class="zh">${esc(w.zh)}</span></div>
+      ${hideEx ? `<button class="cover" data-show="ex">Tap to see the example</button>` : ''}
+      <div class="ex"${hideEx ? ' hidden' : ''}>${exHtml(w)}<span class="zh">${esc(w.exzh)}</span></div></div>
+    <button class="know${known.has(w.w) ? ' on' : ''}" aria-label="I know it">✓</button></div>`).join('');
+  $('list').querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say));
+  $('list').querySelectorAll('.cover').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); });
+  $('list').querySelectorAll('.know').forEach(b => b.onclick = () => { const row = b.closest('.w'), w = set.words[+row.dataset.k];
+    known.has(w.w) ? known.delete(w.w) : known.add(w.w); saveKnown(); b.classList.toggle('on'); row.classList.toggle('known'); progress(); });
+  progress();
+}
+$('hMean').onclick = () => { hideMean = !hideMean; $('hMean').classList.toggle('on', hideMean); drawList(); };
+$('hEx').onclick = () => { hideEx = !hideEx; $('hEx').classList.toggle('on', hideEx); drawList(); };
+
+/* flashcards */
+function deck() { return onlyLearning ? order.filter(w => !known.has(w.w)) : order; }
+function drawCard() {
+  const d = deck(); $('card').classList.remove('flip');
+  if (!d.length) { $('card').innerHTML = `<div class="empty">🎉 You know all these words!</div>`; $('count').textContent = ''; progress(); return; }
+  ci = Math.max(0, Math.min(ci, d.length - 1)); const w = d[ci];
+  $('card').innerHTML = `<div class="pic">${pic(w)}</div><div class="word">${esc(w.w)} ${known.has(w.w) ? '<span style="color:var(--green)">✓</span>' : ''}</div><div class="type">${esc(w.t)}</div>
+    <div class="back"><div class="mean">${esc(w.en)}</div><div class="zh zhb">${esc(w.zh)}</div><div class="ex" style="margin:12px auto 0">${exHtml(w)}<span class="zh">${esc(w.exzh)}</span></div></div>
+    <div class="tap">Tap the card to flip</div>`;
+  $('count').textContent = `${ci + 1} / ${d.length}`; progress();
+}
+function flip() { const c = $('card'); c.classList.toggle('flip'); if (c.classList.contains('flip')) { const d = deck(); if (d[ci]) say(d[ci].w); } }
+$('card').onclick = flip;
+$('prev').onclick = () => { ci = (ci - 1 + deck().length) % Math.max(1, deck().length); drawCard(); };
+$('next').onclick = () => { ci = (ci + 1) % Math.max(1, deck().length); drawCard(); };
+$('cKnow').onclick = () => { const w = deck()[ci]; if (!w) return; known.add(w.w); saveKnown(); drawList(); if (!onlyLearning) ci = (ci + 1) % deck().length; drawCard(); };
+$('cLearn').onclick = () => { const w = deck()[ci]; if (!w) return; known.delete(w.w); saveKnown(); drawList(); ci = (ci + 1) % deck().length; drawCard(); };
+$('cMix').onclick = () => { for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } ci = 0; drawCard(); };
+$('cOnly').onclick = () => { onlyLearning = !onlyLearning; $('cOnly').classList.toggle('b-know', onlyLearning); ci = 0; drawCard(); };
+function view(cards) { document.body.classList.toggle('cards', cards); $('vCards').classList.toggle('on', cards); $('vList').classList.toggle('on', !cards); $('hideRow').style.display = cards ? 'none' : 'flex'; if (cards) drawCard(); }
+$('vList').onclick = () => view(false); $('vCards').onclick = () => view(true);
+
+/* swipe + keys for cards */
+let x0 = null;
+$('card').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+$('card').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60) { e.preventDefault(); (dx < 0 ? $('next') : $('prev')).click(); } });
+document.addEventListener('keydown', e => { if (!document.body.classList.contains('cards')) return;
+  if (e.key === 'ArrowRight') $('next').click(); else if (e.key === 'ArrowLeft') $('prev').click(); else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
+
+/* top buttons */
+let zhOn = store.get('mrdZh') !== 'off';
+function setZh() { document.body.classList.toggle('nozh', !zhOn); $('zhBtn').classList.toggle('on', zhOn); $('zhBtn').textContent = zhOn ? '中文 ✓' : '中文'; }
+$('zhBtn').onclick = () => { zhOn = !zhOn; store.set('mrdZh', zhOn ? 'on' : 'off'); setZh(); };
+$('bigBtn').onclick = () => { const on = document.body.classList.toggle('big'); $('bigBtn').classList.toggle('on', on);
+  try { if (on && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); else if (!on && document.fullscreenElement) document.exitFullscreen(); } catch (e) {} };
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) { document.body.classList.remove('big'); $('bigBtn').classList.remove('on'); } });
+$('printBtn').onclick = () => window.open(set.pdf || 'word-log.pdf', '_blank');
+
+setZh();
+const h = location.hash.replace('#', '');
+choose(h || SETS[0].id);
+</script>
+</body>
+</html>
