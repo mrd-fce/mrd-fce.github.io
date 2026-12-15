@@ -1,5 +1,122 @@
-/* ===== Mr. D's word lists. Add each new week at the TOP. Used by the Word Log and the Word Game. ===== */
+/* ===== Mr. D's word lists. Add each new set at the TOP. Used by the Word Log and the Word Game. ===== */
 const SETS = [
+ {
+  "id": "t7p7",
+  "name": "Disaster words",
+  "sub": "Thursday 12/17 · Test 7 Part 7",
+  "color": "#3A7BD5",
+  "pdf": "word-log-test7-part7.pdf",
+  "words": [
+   {
+    "w": "disaster",
+    "t": "thing word",
+    "en": "something very bad that happens suddenly",
+    "zh": "災難",
+    "ex": "The typhoon was a **disaster** for the farmers.",
+    "exzh": "颱風對農夫來說是一場災難。",
+    "e": "🌪️"
+   },
+   {
+    "w": "furious",
+    "t": "describing word",
+    "en": "very, very angry",
+    "zh": "非常生氣的",
+    "ex": "Mom was **furious** when I broke her cup.",
+    "exzh": "我打破媽媽的杯子時，她非常生氣。",
+    "e": "😡"
+   },
+   {
+    "w": "underestimate",
+    "t": "doing word",
+    "en": "to think something is smaller or easier than it really is",
+    "zh": "低估",
+    "ex": "I **underestimated** the homework. It took three hours!",
+    "exzh": "我低估了作業，結果花了三個小時！",
+    "e": "🤏"
+   },
+   {
+    "w": "serious",
+    "t": "describing word",
+    "en": "very bad; not small",
+    "zh": "嚴重的",
+    "ex": "The storm caused **serious** damage to the school.",
+    "exzh": "暴風雨對學校造成了嚴重的損害。",
+    "e": "⚠️"
+   },
+   {
+    "w": "drill",
+    "t": "thing word",
+    "en": "practice for what to do in an emergency",
+    "zh": "演習",
+    "ex": "We have an earthquake **drill** at school every month.",
+    "exzh": "我們學校每個月都有地震演習。",
+    "e": "🔔"
+   },
+   {
+    "w": "rehearse",
+    "t": "doing word",
+    "en": "to practice before the real thing",
+    "zh": "排練；演練",
+    "ex": "We **rehearsed** our class play many times.",
+    "exzh": "我們排練了班級話劇很多次。",
+    "e": "🎭"
+   },
+   {
+    "w": "collapse",
+    "t": "doing word",
+    "en": "to fall down suddenly",
+    "zh": "倒塌",
+    "ex": "The old bridge **collapsed** in the storm.",
+    "exzh": "那座舊橋在暴風雨中倒塌了。",
+    "e": "🏚️"
+   },
+   {
+    "w": "flood",
+    "t": "doing word",
+    "en": "to cover dry land with water",
+    "zh": "淹水",
+    "ex": "Heavy rain can **flood** the streets.",
+    "exzh": "大雨可能會讓街道淹水。",
+    "e": "🌊"
+   },
+   {
+    "w": "shelter",
+    "t": "thing word",
+    "en": "a safe place to stay",
+    "zh": "避難所",
+    "ex": "We stayed in a **shelter** during the typhoon.",
+    "exzh": "颱風期間我們待在避難所。",
+    "e": "⛺"
+   },
+   {
+    "w": "drought",
+    "t": "thing word",
+    "en": "a long time with no rain",
+    "zh": "乾旱",
+    "ex": "During the **drought**, the rice plants died.",
+    "exzh": "乾旱期間，稻子都死了。",
+    "e": "🏜️"
+   },
+   {
+    "w": "extinction",
+    "t": "thing word",
+    "en": "when an animal or plant is gone forever",
+    "zh": "滅絕",
+    "ex": "The **extinction** of the dinosaurs happened long ago.",
+    "exzh": "恐龍的滅絕發生在很久以前。",
+    "e": "🦖"
+   },
+   {
+    "w": "guilty",
+    "t": "describing word",
+    "en": "feeling bad because you did something wrong",
+    "zh": "內疚的",
+    "ex": "I felt **guilty** after I lied to my friend.",
+    "exzh": "我對朋友說謊後感到內疚。",
+    "e": "😔"
+   }
+  ]
+ },
  {
   "id": "w3",
   "name": "Week 3 words",
