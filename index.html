@@ -15,10 +15,10 @@ body{margin:0;font-family:Arial,"Microsoft JhengHei","PingFang TC",sans-serif;co
 button,a{touch-action:manipulation}
 header{background:var(--navy);color:#fff;padding:28px 20px 84px;position:relative;overflow:hidden}
 header::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:var(--yel);opacity:.9}
-header::before{content:"";position:absolute;right:120px;top:90px;width:90px;height:90px;border-radius:50%;background:var(--coral)}
+header::before{content:"";position:absolute;right:120px;top:90px;width:90px;height:90px;border-radius:50%;background:#FF4F93}
 .wrap{max-width:1000px;margin:0 auto;position:relative;z-index:1}
 .brand{display:flex;align-items:center;gap:20px}
-.brand img{width:104px;height:104px;border-radius:50%;background:#fff;border:4px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.25);flex:none}
+.brand img.logo{width:150px;height:auto;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
 .by{display:inline-block;background:var(--yel);color:var(--navy);font-weight:700;font-size:16px;padding:4px 12px;border-radius:999px;margin-top:8px}
 h1{margin:0;font-size:44px;letter-spacing:.5px}
 header p{margin:6px 0 0;font-size:22px;color:#CFE0EC}
@@ -44,7 +44,7 @@ a.pr:hover,a.pr:focus-visible{border-color:var(--navy);outline:none}
 a.pr span{font-size:28px}
 .tips b{color:var(--coral)}
 footer{color:#8A97A3;font-size:14px;text-align:center;padding:20px 20px 40px}
-@media (max-width:600px){h1{font-size:32px}.brand img{width:80px;height:80px}.tabs button{font-size:17px;padding:12px}a.tile{min-height:160px}}
+@media (max-width:600px){h1{font-size:32px}.brand img.logo{width:110px}.tabs button{font-size:17px;padding:12px}a.tile{min-height:160px}}
 /* fit-to-screen: laptops, monitors, smartboards, tablets (no scrolling) */
 @media (min-width:700px) and (min-height:480px){
 :root{--u:min(1vh,1vw)}
@@ -55,7 +55,7 @@ header::after{width:calc(26*var(--u));height:calc(26*var(--u));right:calc(-6*var
 header::before{width:calc(9*var(--u));height:calc(9*var(--u));right:calc(14*var(--u));top:calc(9*var(--u))}
 .wrap,nav,main{max-width:min(1500px,96vw)}
 .brand{gap:calc(2*var(--u))}
-.brand img{width:calc(11*var(--u));height:calc(11*var(--u));border-width:calc(.4*var(--u))}
+.brand img.logo{width:calc(17.5*var(--u))}
 h1{font-size:calc(5*var(--u))}
 header p{font-size:calc(2.4*var(--u));margin-top:calc(.3*var(--u))}
 .by{font-size:calc(1.7*var(--u));padding:calc(.3*var(--u)) calc(1.2*var(--u));margin-top:calc(.6*var(--u))}
@@ -80,7 +80,7 @@ footer{display:none}
 </style>
 </head>
 <body>
-<header><div class="wrap brand"><img src="mrd.jpg" alt="Mr. D"><div><h1>FCE Class D</h1><p>Practice at home</p><span class="by">Made by Mr. D</span></div></div></header>
+<header><div class="wrap brand"><img class="logo" src="mrd-b2.png" alt="Mr. D, B2 First"><div><h1>FCE Class D</h1><p>B2 First · Practice at home</p><span class="by">Made by Mr. D</span></div></div></header>
 <nav><div class="tabs" id="tabs"></div></nav>
 <main id="main"></main>
 <footer><img src="mrd-icon.png" alt="" style="width:28px;height:28px;border-radius:50%;vertical-align:middle;margin-right:8px">Made by Mr. D · FCE Class D</footer>
