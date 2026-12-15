@@ -58,7 +58,7 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer}
 .card .tools{display:flex;gap:10px;justify-content:center;margin-top:14px}
 .card .tools button{border:0;background:var(--pale);color:var(--navy);border-radius:999px;padding:8px 16px;font-size:16px;font-weight:700}
 .hintzh{display:none;margin-top:10px;font-size:20px;color:var(--teal);font-weight:700}
-.bigsay{border:0;background:var(--yel);color:var(--navy);width:110px;height:110px;border-radius:50%;font-size:52px;box-shadow:0 6px 16px rgba(20,50,74,.18)}
+/* removed listening */.bigsay{border:0;background:var(--yel);color:var(--navy);width:110px;height:110px;border-radius:50%;font-size:52px;box-shadow:0 6px 16px rgba(20,50,74,.18)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .opt{border:3px solid #D5DFE7;background:#fff;border-radius:18px;padding:18px 14px;font-size:24px;font-weight:700;color:var(--navy);min-height:78px;transition:transform .1s}
 .opt.long{font-size:19px;font-weight:600}
@@ -67,6 +67,9 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer}
 .opt.right{background:#E5F7EC;border-color:var(--green);color:#16733A}
 .opt.wrong{background:#FDECEA;border-color:var(--red);color:#A3362C;animation:shake .4s}
 .opts.done .opt:not(.right):not(.wrong){opacity:.45}
+.opts.one{grid-template-columns:1fr}
+.opts.one .opt{text-align:left}
+.card .q b.hl{background:#FFE98A;border-radius:6px;padding:0 6px}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .coach{display:flex;align-items:center;gap:12px;margin-top:20px}
 .coach img{width:56px;height:56px;border-radius:50%;background:#fff;border:3px solid #fff;box-shadow:0 3px 10px rgba(20,50,74,.15);flex:none}
@@ -531,8 +534,11 @@ function start(set, onlyWords) {
   $('coach').textContent = 'You can do it!'; go('sPlay'); ask();
 }
 function formOf(w) { const m = /\*\*(.+?)\*\*/.exec(w.ex); return m ? m[1] : w.w; }
-function distract(w, n, key) {
-  const same = shuffle(G.set.words.filter(x => x.w !== w.w)), other = shuffle(ALL.filter(x => x.w !== w.w && !G.set.words.includes(x)));
+function plainEx(x) { return x.ex.replace(/\*\*(.+?)\*\*/, '$1'); }
+function swapEx(x, w) { return x.ex.replace(/\*\*(.+?)\*\*/, formOf(w)); }
+function distract(w, n, key, diffType) {
+  const ok = x => x.w !== w.w && (!diffType || x.t !== w.t);
+  const same = shuffle(G.set.words.filter(ok)), other = shuffle(ALL.filter(x => ok(x) && !G.set.words.includes(x)));
   const seen = new Set([key(w)]), out = [];
   for (const x of [...same, ...other]) { const k = key(x); if (!seen.has(k)) { seen.add(k); out.push(x); } if (out.length === n) break; }
   return out;
@@ -540,23 +546,24 @@ function distract(w, n, key) {
 function ask() {
   const item = G.queue[G.pos], w = item.w;
   $('prog').style.width = (G.pos / G.queue.length * 100) + '%';
-  const types = ['mean', 'word', 'gap', 'listen'].filter(t => t !== G.lastType && (t !== 'gap' || /\*\*/.test(w.ex)));
+  const types = ['mean', 'word', 'gap', 'usage', 'context'].filter(t => t !== G.lastType);
   const type = pick(types); G.lastType = type;
   let ask = '', q = '', extra = '', opts, key, label, answerKey;
   if (type === 'mean') { ask = 'Which word means…'; q = `<div class="q">${esc(w.en)}</div><div class="pic">${pic(w)}</div>`; key = x => x.w; label = x => x.w; }
-  else if (type === 'listen') { ask = 'Listen. Which word do you hear?'; q = `<div class="q"><button class="bigsay" data-say="${esc(w.w)}" aria-label="Listen">🔊</button></div>`; key = x => x.w; label = x => x.w; }
+  else if (type === 'context') { ask = 'Read the sentence. What does the bold word mean here?'; q = `<div class="q sent">${esc(w.ex).replace(/\*\*(.+?)\*\*/, '<b class="hl">$1</b>')}</div>`; key = x => x.en; label = x => x.en; }
+  else if (type === 'usage') { ask = 'Which sentence uses this word correctly?'; q = `<div class="q">${esc(w.w)}</div>`; extra = `<button data-say="${esc(w.w)}">🔊 Listen</button>`; key = x => x.ex; label = x => x === w ? plainEx(x) : swapEx(x, w); }
   else if (type === 'word') { ask = 'What does this word mean?'; q = `<div class="q">${esc(w.w)}</div>`; extra = `<button data-say="${esc(w.w)}">🔊 Listen</button>`; key = x => x.en; label = x => x.en; }
   else { ask = 'Fill the gap'; q = `<div class="q sent">${esc(w.ex).replace(/\*\*(.+?)\*\*/, '<span class="gap"></span>')}</div>`;
     extra = `<button id="hintBtn">💡 Hint</button>`; key = x => formOf(x).toLowerCase(); label = x => formOf(x); }
-  const list = shuffle([w, ...distract(w, 3, key)]);
+  let ds = distract(w, 3, key, type === 'usage'); if (ds.length < 3) ds = distract(w, 3, key);
+  const list = shuffle([w, ...ds]);
   $('card').innerHTML = `<div class="ask">${ask}</div>${q}${extra ? `<div class="tools">${extra}</div>` : ''}${type === 'gap' ? `<div class="hintzh" id="hintzh">It means: ${esc(w.en)}</div>` : ''}`;
   bindSay($('card')); if ($('hintBtn')) $('hintBtn').onclick = () => { $('hintzh').style.display = 'block'; };
-  const long = type === 'word';
-  $('opts').className = 'opts';
+  const long = ['word', 'context', 'usage'].includes(type);
+  $('opts').className = 'opts' + (type === 'usage' ? ' one' : '');
   $('opts').innerHTML = list.map((x, k) => `<button class="opt${long ? ' long' : ''}" data-k="${k}"><span class="k">${k + 1}</span>${esc(label(x))}</button>`).join('');
   $('opts').querySelectorAll('.opt').forEach((b, k) => b.onclick = () => answer(b, list[k] === w, w));
   G.answering = true;
-  if (type === 'listen') setTimeout(() => say(w.w), 250);
 }
 function popUp(t) { const p = $('pop'); p.textContent = t; p.classList.add('on'); setTimeout(() => p.classList.remove('on'), 650); }
 function answer(btn, ok, w) {
@@ -580,7 +587,7 @@ function answer(btn, ok, w) {
   }
 }
 function markRight(w) {
-  const labels = [w.w, w.en, formOf(w)];
+  const labels = [w.w, w.en, formOf(w), plainEx(w)];
   $('opts').querySelectorAll('.opt').forEach(b => { const t = b.textContent.replace(/^\d/, ''); if (labels.includes(t)) b.classList.add('right'); });
 }
 function showLearn(w) {
