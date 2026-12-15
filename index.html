@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FCE Class D · Mr. D</title>
+<link rel="icon" type="image/png" href="mrd-icon.png">
+<link rel="apple-touch-icon" href="mrd.jpg">
+<style>
+:root{--navy:#14324A;--ink:#1E2B38;--yel:#FFC845;--coral:#F2665A;--teal:#1F9E89;--pale:#EDF3F7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Arial,"Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);background:#F4F7FA}
+button,a{touch-action:manipulation}
+header{background:var(--navy);color:#fff;padding:28px 20px 84px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:var(--yel);opacity:.9}
+header::before{content:"";position:absolute;right:120px;top:90px;width:90px;height:90px;border-radius:50%;background:var(--coral)}
+.wrap{max-width:1000px;margin:0 auto;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:20px}
+.brand img{width:104px;height:104px;border-radius:50%;background:#fff;border:4px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.25);flex:none}
+.by{display:inline-block;background:var(--yel);color:var(--navy);font-weight:700;font-size:16px;padding:4px 12px;border-radius:999px;margin-top:8px}
+h1{margin:0;font-size:44px;letter-spacing:.5px}
+header p{margin:6px 0 0;font-size:22px;color:#CFE0EC}
+nav{max-width:1000px;margin:-56px auto 0;padding:0 20px;position:sticky;top:10px;z-index:5}
+.tabs{display:flex;gap:10px;background:#fff;padding:8px;border-radius:999px;box-shadow:0 6px 20px rgba(20,50,74,.15);overflow-x:auto}
+.tabs button{flex:1;min-width:110px;border:0;border-radius:999px;padding:14px 18px;font:700 20px Arial,sans-serif;color:var(--navy);background:transparent;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff}
+.tabs .new{display:inline-block;background:var(--coral);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+main{max-width:1000px;margin:0 auto;padding:26px 20px 30px}
+.dates{color:#5B6B7A;font-size:18px;margin:4px 4px 16px}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+a.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:190px;border-radius:22px;padding:22px 24px;color:#fff;text-decoration:none;box-shadow:0 8px 20px rgba(20,50,74,.18);transition:transform .15s,box-shadow .15s}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-4px) rotate(-.5deg);box-shadow:0 14px 28px rgba(20,50,74,.25);outline:none}
+a.tile:active{transform:scale(.98)}
+.tile .ic{font-size:48px;line-height:1}
+.tile .t{font-size:25px;font-weight:700;margin-top:14px;line-height:1.2}
+.tile .d{font-size:18px;opacity:.92;margin-top:6px}
+.tile .go{align-self:flex-end;background:rgba(255,255,255,.25);border-radius:999px;padding:8px 18px;font-weight:700;font-size:17px;margin-top:14px}
+h3{font-size:20px;color:var(--navy);margin:30px 4px 12px}
+.prints{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+a.pr{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #DCE5EC;border-radius:16px;padding:14px 18px;color:var(--navy);text-decoration:none;font-weight:700;font-size:18px}
+a.pr:hover,a.pr:focus-visible{border-color:var(--navy);outline:none}
+a.pr span{font-size:28px}
+.tips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:36px 0 0}
+.tips div{background:#fff;border-radius:999px;padding:10px 18px;font-size:17px;color:var(--navy);box-shadow:0 2px 8px rgba(20,50,74,.08)}
+.tips b{color:var(--coral)}
+footer{color:#8A97A3;font-size:14px;text-align:center;padding:20px 20px 40px}
+@media (max-width:600px){h1{font-size:32px}.brand img{width:80px;height:80px}.tabs button{font-size:17px;padding:12px}a.tile{min-height:160px}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand"><img src="mrd.jpg" alt="Mr. D"><div><h1>FCE Class D</h1><p>Practice at home</p><span class="by">Made by Mr. D</span></div></div></header>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main id="main"></main>
+<div class="tips">
+  <div><b>◀ ▶</b> or swipe to move</div>
+  <div><b>✓</b> Show answer</div>
+  <div><b>Aa</b> Word help</div>
+  <div><img src="mrd-icon.png" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:-5px;margin-right:4px">Home</div>
+</div>
+<footer><img src="mrd-icon.png" alt="" style="width:28px;height:28px;border-radius:50%;vertical-align:middle;margin-right:8px">Made by Mr. D · FCE Class D</footer>
+<script>
+/* ===== UPDATE HERE EACH WEEK: add the new week at the TOP ===== */
+const WEEKS = [
+  { name: "Week 3", dates: "December 15 & 17",
+    lessons: [
+      { file: "test1-review-parts-5-7.html", icon: "🔍", color: "#1F9E89", title: "Test 1 Review: Parts 5–7", desc: "Find the proof!" },
+    ],
+    prints: [
+      { file: "word-log-test1-parts-5-7.pdf", title: "Word Log: Parts 5–7" },
+    ] },
+  { name: "Week 2", dates: "December 8 & 10",
+    lessons: [
+      { file: "little-words-say-it.html", icon: "🎯", color: "#E0574B", title: "Little Words & Say It Another Way", desc: "Team practice game" },
+      { file: "test1-review-parts-1-4.html", icon: "📝", color: "#14324A", title: "Test 1 Review: Parts 1–4", desc: "One question at a time" },
+    ],
+    prints: [
+      { file: "little-words-guide.pdf", title: "Little Words Guide" },
+      { file: "say-it-another-way-guide.pdf", title: "Say It Another Way Guide" },
+      { file: "little-words-practice.pdf", title: "Little Words Practice" },
+      { file: "say-it-another-way-practice.pdf", title: "Say It Another Way Practice" },
+      { file: "study-guide-test1-parts-1-4.pdf", title: "Test 1 Study Guide" },
+      { file: "word-log.pdf", title: "My Word Log" },
+    ] },
+  { name: "Week 1", dates: "December 1 & 3",
+    lessons: [
+      { file: "intro.html", icon: "🎓", color: "#7A4FB5", title: "What Is FCE?", desc: "Meet the test" },
+      { file: "reading-skills.html", icon: "📖", color: "#C98A00", title: "Reading Skills", desc: "3 reading tricks" },
+    ],
+    prints: [
+      { file: "reading-skills-worksheet.pdf", title: "Reading Skills Worksheet" },
+    ] },
+];
+/* ============================================================== */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const tabs = document.getElementById('tabs'), main = document.getElementById('main');
+function show(k) {
+  [...tabs.children].forEach((b, j) => b.classList.toggle('on', j === k));
+  const w = WEEKS[k];
+  main.innerHTML = `<div class="dates">${esc(w.dates)}</div>
+    <div class="lessons">${w.lessons.map(l => `<a class="tile" href="${encodeURI(l.file)}" style="background:${l.color}">
+      <div><div class="ic">${l.icon}</div><div class="t">${esc(l.title)}</div><div class="d">${esc(l.desc)}</div></div><span class="go">Play ▶</span></a>`).join('')}</div>
+    ${w.prints.length ? `<h3>🖨️ Print</h3><div class="prints">${w.prints.map(p => `<a class="pr" href="${encodeURI(p.file)}" target="_blank" rel="noopener"><span>📄</span>${esc(p.title)}</a>`).join('')}</div>` : ''}`;
+  try { history.replaceState(null, '', '#w' + (WEEKS.length - k)); } catch (e) {}
+}
+WEEKS.forEach((w, k) => { const b = document.createElement('button'); b.innerHTML = esc(w.name) + (k === 0 ? '<span class="new">NEW</span>' : ''); b.onclick = () => show(k); tabs.appendChild(b); });
+const m = /^#w(\d+)$/.exec(location.hash); const start = m ? WEEKS.length - +m[1] : 0;
+show(start >= 0 && start < WEEKS.length ? start : 0);
+</script>
+</body>
+</html>
