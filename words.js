@@ -1,6 +1,123 @@
 /* ===== Mr. D's word lists. Add each new set at the TOP. Used by the Word Log and the Word Game. ===== */
 const SETS = [
 {
+ "id": "w4",
+ "name": "Week 4 words",
+ "sub": "Test 2 · Parts 1–4 · Monday 12/21",
+ "color": "#E07A2E",
+ "pdf": "word-log-test2-parts-1-4.pdf",
+ "words": [
+  {
+   "w": "industry",
+   "t": "thing word",
+   "en": "all the companies that do one kind of work",
+   "zh": "產業；行業",
+   "ex": "Taiwan is famous for its computer chip **industry**.",
+   "exzh": "台灣以晶片產業聞名。",
+   "e": "🏭"
+  },
+  {
+   "w": "responsibility",
+   "t": "thing word",
+   "en": "a job or duty you must do well",
+   "zh": "責任",
+   "ex": "Feeding the class fish is my **responsibility** this week.",
+   "exzh": "這週餵班上的魚是我的責任。",
+   "e": "📋"
+  },
+  {
+   "w": "opportunity",
+   "t": "thing word",
+   "en": "a chance to do something",
+   "zh": "機會",
+   "ex": "The school trip is a great **opportunity** to make friends.",
+   "exzh": "校外教學是交朋友的好機會。",
+   "e": "🚪"
+  },
+  {
+   "w": "destination",
+   "t": "thing word",
+   "en": "the place you are traveling to",
+   "zh": "目的地",
+   "ex": "Our **destination** today is Taipei 101.",
+   "exzh": "我們今天的目的地是台北101。",
+   "e": "📍"
+  },
+  {
+   "w": "memorable",
+   "t": "describing word",
+   "en": "so special that you will remember it",
+   "zh": "難忘的",
+   "ex": "Seeing the sunrise at Alishan was **memorable**.",
+   "exzh": "在阿里山看日出令人難忘。",
+   "e": "⭐"
+  },
+  {
+   "w": "relief",
+   "t": "thing word",
+   "en": "the happy feeling when a worry is over",
+   "zh": "鬆了一口氣",
+   "ex": "It was a big **relief** when the test was finished.",
+   "exzh": "考完試時真是鬆了一口氣。",
+   "e": "😮‍💨"
+  },
+  {
+   "w": "interpret",
+   "t": "doing word",
+   "en": "to decide what something means",
+   "zh": "理解；詮釋",
+   "ex": "How do you **interpret** this picture?",
+   "exzh": "你怎麼理解這張圖？",
+   "e": "🧐"
+  },
+  {
+   "w": "fearless",
+   "t": "describing word",
+   "en": "not afraid of anything",
+   "zh": "無所畏懼的",
+   "ex": "The **fearless** boy jumped off the high rock into the river.",
+   "exzh": "那個勇敢的男孩從高石頭跳進河裡。",
+   "e": "🦁"
+  },
+  {
+   "w": "specialist",
+   "t": "thing word",
+   "en": "a person who knows a lot about one thing",
+   "zh": "專家",
+   "ex": "Grandpa saw a heart **specialist** at the hospital.",
+   "exzh": "爺爺在醫院看了心臟科專家。",
+   "e": "👩‍⚕️"
+  },
+  {
+   "w": "injury",
+   "t": "thing word",
+   "en": "a hurt place on your body",
+   "zh": "受傷；傷害",
+   "ex": "He had a knee **injury** after the basketball game.",
+   "exzh": "打完籃球後他膝蓋受傷了。",
+   "e": "🩹"
+  },
+  {
+   "w": "reconstruct",
+   "t": "doing word",
+   "en": "to build something again",
+   "zh": "重建",
+   "ex": "After the earthquake, they had to **reconstruct** the bridge.",
+   "exzh": "地震後，他們必須重建那座橋。",
+   "e": "🏗️"
+  },
+  {
+   "w": "endless",
+   "t": "describing word",
+   "en": "with no end; going on and on",
+   "zh": "無盡的",
+   "ex": "Summer vacation feels **endless** at first.",
+   "exzh": "暑假一開始感覺好像永遠不會結束。",
+   "e": "♾️"
+  }
+ ]
+},
+{
  "id": "t8p7",
  "name": "Award words",
  "sub": "Thursday 12/24 · Test 8 Part 7",
