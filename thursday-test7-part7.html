@@ -172,6 +172,8 @@ html,body{overflow:hidden}
 #score{height:auto;min-height:84px;flex-wrap:wrap;row-gap:6px;padding:6px 12px;overflow:visible}
 #teams{flex-wrap:wrap;row-gap:6px;flex:1 1 auto;min-width:0}
 .team{flex:1 1 auto;min-width:max-content}
+.opts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opt{min-width:0;overflow:hidden;white-space:nowrap}
 @media (max-width:1300px){.team{gap:5px;padding:4px 8px}.team button{width:38px;height:38px;font-size:22px}.team .pts{font-size:32px;min-width:40px}.team .tn{font-size:16px;max-width:90px}.sctl button,.sctl select{padding:0 8px;font-size:14px}}
 </style></head><body>
 <div id="score"><div id="teams"></div><div class="sctl"><select id="nteams" aria-label="Number of teams"><option value="2">2 teams</option><option value="3">3 teams</option><option value="4">4 teams</option><option value="5">5 teams</option><option value="6">6 teams</option></select><button id="pick">&#127922; Pick a team</button><button id="sreset">Reset</button></div></div><div id="wrap"><div id="stage"><div id="textov"></div><div id="wordov"></div><div id="timer" title="Tap to hide"></div><canvas id="ink" width="1600" height="900"></canvas></div></div>
@@ -208,6 +210,8 @@ function fit() { barFit(); fitStage(); }
 function fitStage() { const bar = document.getElementById('bar'), sc = document.getElementById('score'), wrap = document.getElementById('wrap'); const bh = bar ? bar.offsetHeight : 60, sh = (sc && document.body.classList.contains('teams')) ? sc.offsetHeight : 0; wrap.style.top = sh + 'px'; wrap.style.bottom = bh + 'px'; const k = Math.min(innerWidth / 1600, (innerHeight - bh - sh) / 900) * 0.98; stage.style.transform = 'scale(' + k + ')'; }
 if (window.ResizeObserver) { const ro = new ResizeObserver(() => fitStage()); ['bar', 'score'].forEach(id => { const el = document.getElementById(id); if (el) ro.observe(el); }); }
 addEventListener('load', fit); setTimeout(fit, 300);
+function fitOpts() { document.querySelectorAll('.slide.on .opts').forEach(g => { const os = [...g.querySelectorAll('.opt')]; os.forEach(o => o.style.fontSize = ''); let f = parseFloat(getComputedStyle(os[0] || g).fontSize); while (f > 20 && os.some(o => o.scrollWidth > o.clientWidth + 1)) { f -= 2; os.forEach(o => o.style.fontSize = f + 'px'); } }); }
+new MutationObserver(fitOpts).observe(document.getElementById('stage'), { subtree: true, attributes: true, attributeFilter: ['class'] }); addEventListener('load', fitOpts); setTimeout(fitOpts, 300);
 addEventListener('resize', fit);
 function show() { slides.forEach((s, k) => s.classList.toggle('on', k === i)); document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length; jump.value = i; document.body.classList.remove('show'); document.getElementById('ansBtn').textContent = 'Show answer'; document.getElementById('textov').classList.remove('on'); document.getElementById('wordov').classList.remove('on'); document.getElementById('wordBtn').classList.remove('on'); redraw(); try { history.replaceState(null, '', '#s' + (i + 1)); } catch (e) {} }
 function go(k) { i = Math.max(0, Math.min(slides.length - 1, k)); show(); }
