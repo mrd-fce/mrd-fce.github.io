@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thursday: Award Winners (Test 8 Part 7)</title><link rel="icon" type="image/png" href="mrd-icon.png"><meta name="claude:search" content="A classroom slideshow for an English reading exam practice: Part 7, Which person? Students learn twelve words, meet four young award winners, then answer ten questions and find the proof in the text. Big slides with teams, timers, full text and word help.">
+<style>
+/* VOICE: calm exam-room clarity, big enough for the back row
+   IDEA: taking the test together, one gap at a time
+   PICTURE: the sentence with its gap, very large, center stage
+   COLOUR and TYPE: navy, yellow answer highlight, coral part tags; Arial
+   LAYOUT: fixed 1600x900 stage, toolbar below, full-text overlay on demand */
+:root{--navy:#14324A;--ink:#1E2B38;--yel:#FFC845;--coral:#F2665A;--teal:#1F9E89;--pale:#EDF3F7;--bg:#0b1118}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;font-family:Arial,Helvetica,sans-serif}
+#wrap{position:absolute;inset:0 0 60px 0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1600px;height:900px;transform-origin:center center;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5);overflow:hidden}
+.slide{position:absolute;inset:0;padding:40px 64px 92px;color:var(--ink);opacity:0;transition:opacity .3s;pointer-events:none;font-size:36px;line-height:1.4;display:flex;flex-direction:column}
+.slide.on{opacity:1;pointer-events:auto}
+.slide.dark{background:var(--navy);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.kick{font-size:26px;font-weight:700;color:#5B6B7A}.dark .kick{color:var(--yel)}
+.tag{font-size:26px;font-weight:700;background:var(--coral);color:#fff;padding:8px 24px;border-radius:999px}
+h1{font-size:72px;margin:0 0 30px;color:var(--navy);line-height:1.1}.dark h1{color:#fff;font-size:88px}
+.lead{font-size:40px;margin:0 0 30px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:#234A68;border-radius:18px;padding:26px 30px;font-size:34px;font-weight:700;color:#fff}
+.card span{display:block;font-size:28px;font-weight:400;color:#C9D8E4;margin-top:6px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10px}
+.how div{background:var(--pale);border-radius:16px;padding:24px;font-size:32px}
+.how b{display:flex;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;align-items:center;justify-content:center;margin-bottom:12px}
+.rules{font-size:34px;margin:0;padding-left:40px}.rules li{margin-bottom:14px}
+.ctx{background:var(--pale);border-radius:20px;padding:36px 44px;font-size:56px;line-height:1.5;margin-bottom:30px}
+.ctx.sm{font-size:40px}
+.gap{display:inline-block;min-width:230px;border-bottom:4px solid var(--navy);text-align:center;font-weight:700;color:var(--navy);padding:0 10px;line-height:1.2}
+.gap .n{font-size:.7em;color:var(--coral)}.gap .fill{display:none;color:var(--teal)}
+body.show .gap .n{display:none}body.show .gap .fill{display:inline}
+.clue{border-radius:6px;transition:background .3s}
+.clue{background:#FFE98A;box-shadow:0 0 0 4px #FFE98A}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.opt{border:3px solid #C9D5DE;border-radius:16px;padding:24px 16px;font-size:48px;font-weight:700;text-align:center;color:var(--navy);background:#fff}
+.opt b{color:var(--coral);margin-right:10px}
+body.show .opt.ok{background:var(--yel);border-color:#E0A800}
+body.show .opt:not(.ok){opacity:.45}
+.word{display:inline-block;background:var(--navy);color:#fff;font-weight:700;letter-spacing:3px;padding:12px 34px;border-radius:14px;font-size:56px}
+.row{display:flex;align-items:center;gap:24px;margin-bottom:24px;font-size:40px;font-weight:700;color:var(--navy)}
+.first{font-size:48px;margin:0 0 22px}
+.why{visibility:hidden;margin-top:auto;background:#FFF6D6;border:3px solid var(--yel);border-radius:18px;padding:22px 30px;font-size:40px;line-height:1.35}
+.why b{color:var(--navy)}
+body.show .why{visibility:visible}
+.track{display:flex;gap:10px;position:absolute;right:64px;bottom:22px}
+.track i{width:44px;height:44px;border-radius:50%;background:var(--pale);color:#7A8794;font:700 20px Arial;display:flex;align-items:center;justify-content:center;font-style:normal}
+.track i.cur{background:var(--navy);color:#fff}
+.hint{position:absolute;left:64px;bottom:30px;font-size:22px;color:#8A97A3}
+body.show .hint{visibility:hidden}
+.full{font-size:31px;line-height:1.6;background:var(--pale);border-radius:18px;padding:28px 34px}
+.full p{margin:0 0 14px}
+.full .gn{font-weight:700;color:var(--coral)}
+.pwords{display:grid;grid-template-columns:1fr 290px;gap:24px}
+.wlist{background:var(--navy);color:#fff;border-radius:18px;padding:24px;font-size:28px;font-weight:700;letter-spacing:1px;line-height:1.9}
+.wlist span{color:var(--yel);margin-right:10px}
+#textov{position:absolute;inset:0;background:rgba(11,17,24,.96);z-index:4;display:none;padding:40px 64px;overflow:auto;color:#fff}
+#textov.on{display:block}
+#textov h2{font-size:34px;margin:0 0 18px;color:var(--yel)}
+#textov .full{background:#fff;color:var(--ink)}
+canvas{position:absolute;inset:0;width:1600px;height:900px;pointer-events:none;z-index:5}
+body.draw canvas{pointer-events:auto;cursor:crosshair}
+canvas,body.draw #stage{touch-action:none;-ms-touch-action:none;user-select:none;-webkit-user-select:none}
+#bar{position:absolute;left:0;right:0;bottom:0;height:60px;background:var(--navy);display:flex;align-items:center;gap:6px;padding:0 10px;overflow-x:auto}
+#bar button,#bar select{height:44px;min-width:44px;padding:0 12px;border:0;border-radius:8px;background:#234A68;color:#fff;font:600 15px Arial,sans-serif;cursor:pointer;flex:none}
+#bar button.on{outline:3px solid var(--yel)}
+#bar button:focus-visible{outline:3px solid var(--yel)}
+#count{color:#fff;font:600 15px Arial;margin:0 6px;white-space:nowrap}
+.sw{width:22px;height:22px;border-radius:50%;display:inline-block;vertical-align:middle;border:2px solid #fff}
+.sep{width:1px;height:30px;background:#3b5f7c;margin:0 4px;flex:none}
+
+#score{position:absolute;left:0;right:0;top:0;height:84px;background:#0b1118;display:none;align-items:center;gap:10px;padding:0 12px;overflow-x:auto}
+body.teams #score{display:flex}
+body.teams #wrap{top:84px}
+#teams{display:flex;gap:10px;flex:1}
+.team{display:flex;align-items:center;gap:8px;border-radius:12px;padding:6px 10px;color:#fff;flex:1;min-width:170px;justify-content:space-between;transition:transform .15s,box-shadow .15s}
+.team .tn{font:700 18px Arial,sans-serif;outline:none;max-width:110px;overflow:hidden;white-space:nowrap}
+.team .pts{font:700 40px Arial,sans-serif;min-width:52px;text-align:center}
+.team button{width:44px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.28);color:#fff;font:700 26px Arial,sans-serif;cursor:pointer;flex:none}
+.team.pick{box-shadow:0 0 0 5px #fff;transform:scale(1.06)}
+.team.bump .pts{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.5)}}
+.sctl{display:flex;gap:6px;flex:none}
+.sctl button,.sctl select{height:44px;border:0;border-radius:8px;background:#234A68;color:#fff;font:600 15px Arial,sans-serif;padding:0 12px;cursor:pointer}
+#timer{position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:5;display:none;background:var(--navy);color:#fff;font:700 64px Arial,sans-serif;padding:6px 44px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer}
+#timer.on{display:block}
+#timer.low,#timer.up{background:var(--coral)}
+#timer.up{animation:pulse .6s 3}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.12)}}
+.bank{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.bank span{border:3px solid #C9D5DE;border-radius:12px;padding:6px 22px;font-size:34px;font-weight:700;color:var(--navy);background:#fff}
+body.show .bank span.used{background:var(--yel);border-color:#E0A800}
+.hintline{font-size:34px;color:#5B6B7A;font-style:italic;font-weight:400;margin-left:14px}
+.clueline{font-size:36px;color:#5B6B7A;font-style:italic;margin:-10px 0 24px 8px}
+.ex0{font-weight:700;text-decoration:underline}
+
+.q5{display:grid;grid-template-columns:44% 1fr;gap:34px;align-items:start}
+.qq{font-size:38px;font-weight:700;color:var(--navy);margin:0 0 18px;line-height:1.28}
+.olist{display:flex;flex-direction:column;gap:12px}
+.olist div{border:3px solid #C9D5DE;border-radius:14px;padding:10px 16px;font-size:28px;background:#fff;line-height:1.28}
+.olist div b{color:var(--coral);margin-right:8px}
+body.show .olist div.ok{background:var(--yel);border-color:#E0A800}
+body.show .olist div:not(.ok){opacity:.38}
+.para{background:var(--pale);border-radius:18px;padding:22px 28px;font-size:30px;line-height:1.5}
+.pf{border-radius:6px;transition:background .3s}
+body.show .pf{background:#FFE98A;box-shadow:0 0 0 4px #FFE98A}
+.why.sm{font-size:34px;padding:16px 26px}
+.ctx6{background:var(--pale);border-radius:20px;padding:28px 38px;font-size:38px;line-height:1.5}
+.g6{display:inline-block;border:3px dashed #9AAAB8;border-radius:12px;padding:0 18px;color:var(--coral);font-weight:700;min-width:140px;text-align:center}
+.g6 .f{display:none}
+body.show .g6{display:inline;border:0;padding:0;color:#11705F;font-weight:600;font-style:italic}
+body.show .g6 .n{display:none}
+body.show .g6 .f{display:inline}
+.chips{display:flex;gap:14px;justify-content:center;margin:24px 0 0}
+.chips span{width:70px;height:70px;border-radius:14px;border:3px solid #C9D5DE;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;color:var(--navy);background:#fff}
+body.show .chips span.ok{background:var(--yel);border-color:#E0A800}
+body.show .chips span:not(.ok){opacity:.35}
+.q7{font-size:52px;line-height:1.3;color:var(--ink);margin:10px 0 30px}
+.q7 b{color:var(--navy)}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.people div{border:3px solid #C9D5DE;border-radius:16px;padding:16px;font-size:40px;font-weight:700;text-align:center;color:var(--navy);background:#fff}
+.people div b{color:var(--coral);margin-right:10px}
+body.show .people div.ok{background:var(--yel);border-color:#E0A800}
+body.show .people div:not(.ok){opacity:.35}
+.quote{visibility:hidden;margin-top:26px;background:var(--pale);border-left:8px solid var(--teal);border-radius:12px;padding:18px 26px;font-size:32px;line-height:1.5;font-style:italic}
+.quote .who{font-style:normal;font-weight:700;color:var(--teal);margin-right:10px}
+body.show .quote{visibility:visible}
+.p6{display:grid;grid-template-columns:47% 1fr;gap:30px;align-items:start}
+.p6 .ctx6{font-size:31px;padding:22px 28px;line-height:1.45}
+.o6{gap:9px}
+.o6 div{display:flex;align-items:baseline;gap:10px;font-size:27px;padding:9px 16px;line-height:1.22}
+.o6 div span{flex:1}
+.o6 div.used{opacity:.35;background:#F4F6F8;border-style:dashed}
+.o6 div.used span{text-decoration:line-through}
+.o6 .u{font-style:normal;font-size:17px;font-weight:700;color:#5B6B7A;background:#E3E9EE;border-radius:999px;padding:2px 9px}
+.o6 .pf{background:transparent!important;box-shadow:none!important}
+body.show .o6 div.ok .pf{background:#FFE98A!important;box-shadow:0 0 0 3px #FFE98A!important}
+body.show .o6 div.used{opacity:.2}
+.people div small{display:block;font-size:24px;font-weight:600;color:#5B6B7A;margin-top:6px}
+body.show .people div.ok small{color:var(--navy)}
+.meet{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mt{display:flex;gap:20px;align-items:center;background:var(--pale);border-radius:20px;padding:22px 26px}
+.mi{font-size:72px;line-height:1}
+.mn{font-size:40px;font-weight:700;color:var(--navy)}
+.mn b{color:var(--coral);margin-right:6px}
+.ms{font-size:29px;line-height:1.4;margin-top:6px;color:var(--ink)}
+.full h3{margin:18px 0 6px;color:var(--navy);font-size:30px}
+.full .gx{font-weight:700;color:var(--coral)}
+.wtk{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.wtk div{background:var(--pale);border-radius:16px;padding:12px 24px;display:grid;grid-template-columns:1fr auto;row-gap:0}
+.wtk b{font-size:42px;color:var(--navy)}
+.wtk span{font-size:30px;color:#3D4B58;grid-column:1/3}
+.wtk i{font-style:normal;font-size:38px;color:var(--teal);font-weight:700;grid-row:1;grid-column:2;align-self:center}
+#wordov{position:absolute;inset:0;background:#0b1118;z-index:4;display:none;padding:50px 70px;color:#fff}
+#wordov.on{display:block}
+#wordov h2{color:var(--yel);font-size:40px;margin:0 0 26px}
+#wordov table{border-collapse:collapse;width:100%}
+#wordov td{padding:16px 18px;border-bottom:2px solid #2A3A4A;font-size:38px;vertical-align:baseline}
+#wordov td.w{font-weight:700;color:#fff;white-space:nowrap;font-size:46px}
+#wordov td.m{color:#D8E2EA}
+#wordov td.z{color:var(--yel);font-weight:700;white-space:nowrap}
+
+/* fit-fix */
+html,body{overflow:hidden}
+#stage{flex:none}
+#bar{--bs:1;height:auto;min-height:60px;flex-wrap:wrap;justify-content:center;row-gap:6px;column-gap:calc(6px*var(--bs));padding:6px 10px;overflow:visible}
+#bar button,#bar select{font-size:calc(15px*var(--bs));padding:0 calc(12px*var(--bs));min-width:calc(44px*var(--bs))}
+#bar .sep{margin:0 calc(4px*var(--bs))}
+#score{height:auto;min-height:84px;flex-wrap:wrap;row-gap:6px;padding:6px 12px;overflow:visible}
+#teams{flex-wrap:wrap;row-gap:6px;flex:1 1 auto;min-width:0}
+.team{flex:1 1 auto;min-width:max-content}
+.opts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opt{min-width:0;overflow:hidden;white-space:nowrap}
+@media (max-width:1300px){.team{gap:5px;padding:4px 8px}.team button{width:38px;height:38px;font-size:22px}.team .pts{font-size:32px;min-width:40px}.team .tn{font-size:16px;max-width:90px}.sctl button,.sctl select{padding:0 8px;font-size:14px}}
+</style></head><body>
+<div id="score"><div id="teams"></div><div class="sctl"><select id="nteams" aria-label="Number of teams"><option value="2">2 teams</option><option value="3">3 teams</option><option value="4">4 teams</option><option value="5">5 teams</option><option value="6">6 teams</option></select><button id="pick">&#127922; Pick a team</button><button id="sreset">Reset</button></div></div><div id="wrap"><div id="stage"><div id="textov"></div><div id="wordov"></div><div id="timer" title="Tap to hide"></div><canvas id="ink" width="1600" height="900"></canvas></div></div>
+<div id="bar"><button id="homeBtn" onclick="location.href='index.html'" aria-label="Home" style="display:inline-flex;align-items:center;gap:6px"><img src="mrd-icon.png" alt="" style="width:30px;height:30px;border-radius:50%;background:#fff">Home</button>
+<button id="prev" aria-label="Previous slide">&#9664;</button><button id="next" aria-label="Next slide">&#9654;</button>
+<span id="count"></span><select id="jump" aria-label="Go to slide"></select>
+<span class="sep"></span>
+<button id="ansBtn">Show answer</button><button id="textBtn">Full text</button><button id="wordBtn">Word help</button><span class="sep"></span><button id="teamBtn">Teams</button><button id="t30">&#9201; 30s</button><button id="t60">&#9201; 60s</button>
+<span class="sep"></span>
+<button data-tool="hl" title="Highlighter (H)"><span class="sw" style="background:#FFE14D"></span> Highlight</button>
+<button data-tool="red" title="Red pen (P)"><span class="sw" style="background:#E23B2E"></span></button>
+<button data-tool="blue" title="Blue pen"><span class="sw" style="background:#1D5FD1"></span></button>
+<button data-tool="black" title="Black pen"><span class="sw" style="background:#111"></span></button>
+<button data-tool="erase" title="Eraser (E)">Eraser</button>
+<button id="undo" title="Undo (Z)">Undo</button>
+<button id="clear" title="Clear this slide">Clear</button>
+<button data-tool="none" title="Stop drawing (Esc)">&#10005; Pen off</button>
+<span class="sep"></span>
+<button id="fullBtn">Full screen</button>
+</div>
+<script>
+{
+const S = ["<div class=\"slide dark\" data-label=\"Start\"><div class=\"kick\">Thursday \u00b7 Test 8 \u00b7 Part 7</div><h1>Award Winners: Which Person?</h1>\n<div class=\"cards\"><div class=\"card\">1. Words first<span>12 new words</span></div><div class=\"card\">2. Meet 4 young people<span>They all won an award</span></div>\n<div class=\"card\">3. Ten questions<span>Which person\u2026?</span></div><div class=\"card\">4. Prove it!<span>Find the proof in the text</span></div></div></div>", "<div class=\"slide\" data-part=\"p7\" data-label=\"Words to know (1)\"><div class=\"top\"><span class=\"kick\">Test 8 \u00b7 Part 7 \u00b7 Award-winning Young People</span><span class=\"tag\">Words to know</span></div><h1 style=\"margin-bottom:24px\">Words to know (1)</h1><div class=\"wtk\"><div><b>\ud83c\udfc6 award</b><span>a prize for doing something great</span><i>\u734e</i></div><div><b>\ud83e\udd14 hesitate</b><span>to stop for a moment because you are not sure</span><i>\u7336\u8c6b</i></div><div><b>\u2728 inspire</b><span>to make someone want to do something good</span><i>\u6fc0\u52f5\uff1b\u555f\u767c</i></div><div><b>\ud83d\udcad imagination</b><span>the part of your mind that makes up pictures and stories</span><i>\u60f3\u50cf\u529b</i></div><div><b>\ud83d\ude20 tell off</b><span>to talk angrily to someone who did something wrong</span><i>\u8cac\u7f75</i></div><div><b>\ud83d\udce2 notify</b><span>to tell someone about something in an official way</span><i>\u901a\u77e5</i></div></div></div>", "<div class=\"slide\" data-part=\"p7\" data-label=\"Words to know (2)\"><div class=\"top\"><span class=\"kick\">Test 8 \u00b7 Part 7 \u00b7 Award-winning Young People</span><span class=\"tag\">Words to know</span></div><h1 style=\"margin-bottom:24px\">Words to know (2)</h1><div class=\"wtk\"><div><b>\ud83d\udcb0 financial</b><span>about money</span><i>\u91d1\u9322\u4e0a\u7684\uff1b\u8ca1\u52d9\u7684</i></div><div><b>\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67 relative</b><span>a person in your family</span><i>\u89aa\u621a</i></div><div><b>\ud83c\udf0f internationally</b><span>in many different countries</span><i>\u570b\u969b\u4e0a</i></div><div><b>\ud83e\uddd1\u200d\ud83c\udf93 youth</b><span>young people</span><i>\u5e74\u8f15\u4eba\uff1b\u9752\u5e74</i></div><div><b>\ud83e\udd11 wealthy</b><span>rich; having lots of money</span><i>\u5bcc\u6709\u7684</i></div><div><b>\ud83d\udd27 gadget</b><span>a small, clever machine or tool</span><i>\u5c0f\u88dd\u7f6e\uff1b\u5c0f\u5de5\u5177</i></div></div></div>", "<div class=\"slide\" data-part=\"p7\" data-label=\"Part 7: Get ready\"><div class=\"top\"><span class=\"kick\">Test 8 \u00b7 Part 7 \u00b7 Award-winning Young People</span><span class=\"tag\">Get ready</span></div><h1>Part 7: Which Person?</h1><ul class=\"rules\"><li>4 young people tell how they <b>won an award</b>.</li><li>Find the <b>same idea in different words</b>.</li><li>A person can be the answer <b>more than once</b>.</li></ul><p class=\"note\" style=\"margin-top:auto;font-size:26px;color:#5B6B7A\">Tap <b>Full text</b> to read what all 4 people said.</p></div>", "<div class=\"slide\" data-part=\"p7\" data-label=\"Meet the 4 people\"><div class=\"top\"><span class=\"kick\">Test 8 \u00b7 Part 7 \u00b7 Award-winning Young People</span><span class=\"tag\">Meet them</span></div><h1 style=\"margin-bottom:22px\">Meet the 4 people</h1><div class=\"meet\"><div class=\"mt\"><div class=\"mi\">\ud83d\udd25</div><div><div class=\"mn\"><b>A</b> Craig</div><div class=\"ms\">He saw smoke on his way to school.<br>He ran into a burning house to save a dog.</div></div></div><div class=\"mt\"><div class=\"mi\">\ud83d\udd27</div><div><div class=\"mn\"><b>B</b> Lisa</div><div class=\"ms\">She loves fixing and making things.<br>She made a tool to help disabled people.</div></div></div><div class=\"mt\"><div class=\"mi\">\ud83d\udd4a\ufe0f</div><div><div class=\"mn\"><b>C</b> Robert</div><div class=\"ms\">He wants peace in the whole world.<br>His group online has over a million members.</div></div></div><div class=\"mt\"><div class=\"mi\">\ud83d\udcda</div><div><div class=\"mn\"><b>D</b> Sophie</div><div class=\"ms\">She has always loved reading.<br>Her short story won a big contest.</div></div></div></div><p class=\"note\" style=\"margin-top:auto;font-size:26px;color:#5B6B7A\">Stuck on a word? Tap <b>Word help</b> on any question.</p></div>", "<div class=\"slide\" data-part=\"p7\" data-wk=\"43\" data-label=\"Question 43\"><div class=\"top\"><span class=\"kick\">Test 8 \u00b7 Part 7 \u00b7 Award-winning Young People</span><span class=\"tag\">Question 43</span></div><p class=\"q7\">Which person <b>is inspired by an award</b>?</p><div class=\"people\"><div class=\"\"><b>A</b>Craig<small>\ud83d\udd25 saved a dog</small></div><div class=\"\"><b>B</b>Lisa<small>\ud83d\udd27 made a tool</small></div><div class=\"ok\"><b>C</b>Robert<small>\ud83d\udd4a\ufe0f world peace</small></div><div class=\"\"><b>D</b>Sophie<small>\ud83d\udcda wrote a story</small></div></div><div class=\"quote\"><span class=\"who\">Robert:</span><span class='pf'>Gaining this award has encouraged me</span> to dedicate even more time to our cause.</div><div class=\"why sm\"><b>encouraged me</b> = <b>inspired</b> me. The award makes Robert want to work even harder.</div><div class=\"hint\">Tap <b>Show answer</b> to check</div><div class=\"track\"><i class=\"cur\">43</i><i class=\"\">44</i><i class=\"\">45</i><i class=\"\">46</i><i class=\"\">47</i><i class=\"\">48</i><i class=\"\">49</i><i class=\"\">50</i><i class=\"\">51</i><i class=\"\">52</i></div></div>", "<div class=\"slide\" data-part=\"p7\" data-wk=\"44\" data-label=\"Question 44\"><div class=\"top\"><span class=\"kick\">Test 8 \u00b7 Part 7 \u00b7 Award-winning Young People</span><span class=\"tag\">Question 44</span></div><p class=\"q7\">Which person <b>didn&#x27;t hesitate to help</b>?</p><div class=\"people\"><div class=\"ok\"><b>A</b>Craig<small>\ud83d\udd25 saved a dog</small></div><div class=\"\"><b>B</b>Lisa<small>\ud83d\udd27 made a tool</small></div><div class=\"\"><b>C</b>Robert<small>\ud83d\udd4a\ufe0f world peace</small></div><div class=\"\"><b>D</b>Sophie<small>\ud83d\udcda wrote a story</small></div></div><div class=\"quote\"><span class=\"who\">Craig:</span>There was an elderly lady crying outside because her dog was still inside. <span class='pf'>I didn't stop to think. I ran in</span>.</div><div class=\"why sm\"><b>didn't stop to think</b> = <b>didn't hesitate</b>. Craig ran in right away!</div><div class=\"hint\">Tap <b>Show answer</b> to check</div><div class=\"track\"><i class=\"\">43</i><i class=\"cur\">44</i><i class=\"\">45</i><i class=\"\">46</i><i class=\"\">47</i><i class=\"\">48</i><i class=\"\">49</i><i class=\"\">50</i><i class=\"\">51</i><i class=\"\">52</i></div></div>", "<div class=\"slide\" data-part=\"p7\" data-wk=\"45\" data-label=\"Question 45\"><div class=\"top\"><span class=\"kick\">Test 8 \u00b7 Part 7 \u00b7 Award-winning Young People</span><span class=\"tag\">Question 45</span></div><p class=\"q7\">Which person <b>believes in the power of youth</b>?</p><div class=\"people\"><div class=\"\"><b>A</b>Craig<small>\ud83d\udd25 saved a dog</small></div><div class=\"\"><b>B</b>Lisa<small>\ud83d\udd27 made a tool</small></div><div class=\"ok\"><b>C</b>Robert<small>\ud83d\udd4a\ufe0f world peace</small></div><div class=\"\"><b>D</b>Sophie<small>\ud83d\udcda wrote a story</small></div></div><div class=\"quote\"><span class=\"who\">Robert:</span><span class='pf'>My generation has no choice</span> but to dedicate our time to that dream. [...] <span class='pf'>We are already making a change and forcing politicians and world leaders to listen to us.</span></div><div class=\"why sm\"><b>youth</b> = young people. Robert says young people can make world leaders listen.</div><div class=\"hint\">Tap <b>Show answer</b> to check</div><div class=\"track\"><i class=\"\">43</i><i class=\"\">44</i><i class=\"cur\">45</i><i class=\"\">46</i><i class=\"\">47</i><i class=\"\">48</i><i class=\"\">49</i><i class=\"\">50</i><i class=\"\">51</i><i class=\"\">52</i></div></div>", "<div class=\"slide\" data-part=\"p7\" data-wk=\"46\" data-label=\"Question 46\"><div class=\"top\"><span class=\"kick\">Test 8 \u00b7 Part 7 \u00b7 Award-winning Young People</span><span class=\"tag\">Question 46</span></div><p class=\"q7\">Which person <b>sells a product internationally</b>?</p><div class=\"people\"><div class=\"\"><b>A</b>Craig<small>\ud83d\udd25 saved a dog</small></div><div class=\"ok\"><b>B</b>Lisa<small>\ud83d\udd27 made a tool</small></div><div class=\"\"><b>C</b>Robert<small>\ud83d\udd4a\ufe0f world peace</small></div><div class=\"\"><b>D</b>Sophie<small>\ud83d\udcda wrote a story</small></div></div><div class=\"quote\"><span class=\"who\">Lisa:</span>I'm still amazed <span class='pf'>how many have been sold globally</span>.</div><div class=\"why sm\"><b>globally</b> = all over the world = <b>internationally</b>.</div><div class=\"hint\">Tap <b>Show answer</b> to check</div><div class=\"track\"><i class=\"\">43</i><i class=\"\">44</i><i class=\"\">45</i><i class=\"cur\">46</i><i class=\"\">47</i><i class=\"\">48</i><i class=\"\">49</i><i class=\"\">50</i><i class=\"\">51</i><i class=\"\">52</i></div></div>", "<div class=\"slide\" data-part=\"p7\" data-wk=\"47\" data-label=\"Question 47\"><div class=\"top\"><span class=\"kick\">Test 8 \u00b7 Part 7 \u00b7 Award-winning Young People</span><span class=\"tag\">Question 47</span></div><p class=\"q7\">Which person <b>has an overactive imagination</b>?</p><div class=\"people\"><div class=\"\"><b>A</b>Craig<small>\ud83d\udd25 saved a dog</small></div><div class=\"\"><b>B</b>Lisa<small>\ud83d\udd27 made a tool</small></div><div class=\"\"><b>C</b>Robert<small>\ud83d\udd4a\ufe0f world peace</small></div><div class=\"ok\"><b>D</b>Sophie<small>\ud83d\udcda wrote a story</small></div></div><div class=\"quote\"><span class=\"who\">Sophie:</span><span class='pf'>My mind has always been full of crazy stories.</span> Sometimes I get confused as to whether something is a memory [...] or a story I made up in my mind.</div><div class=\"why sm\"><b>full of crazy stories</b> = an <b>overactive imagination</b> (too much imagination!).</div><div class=\"hint\">Tap <b>Show answer</b> to check</div><div class=\"track\"><i class=\"\">43</i><i class=\"\">44</i><i class=\"\">45</i><i class=\"\">46</i><i class=\"cur\">47</i><i class=\"\">48</i><i class=\"\">49</i><i class=\"\">50</i><i class=\"\">51</i><i class=\"\">52</i></div></div>", "<div class=\"slide\" data-part=\"p7\" data-wk=\"48\" data-label=\"Question 48\"><div class=\"top\"><span class=\"kick\">Test 8 \u00b7 Part 7 \u00b7 Award-winning Young People</span><span class=\"tag\">Question 48</span></div><p class=\"q7\">Which person <b>is often being told off</b>?</p><div class=\"people\"><div class=\"ok\"><b>A</b>Craig<small>\ud83d\udd25 saved a dog</small></div><div class=\"\"><b>B</b>Lisa<small>\ud83d\udd27 made a tool</small></div><div class=\"\"><b>C</b>Robert<small>\ud83d\udd4a\ufe0f world peace</small></div><div class=\"\"><b>D</b>Sophie<small>\ud83d\udcda wrote a story</small></div></div><div class=\"quote\"><span class=\"who\">Craig:</span>I should just ignore it because <span class='pf'>I would be in trouble with my teacher yet again</span> if I was very late.</div><div class=\"why sm\"><b>yet again</b> = one more time. Craig is <b>often</b> in trouble = often <b>told off</b>.</div><div class=\"hint\">Tap <b>Show answer</b> to check</div><div class=\"track\"><i class=\"\">43</i><i class=\"\">44</i><i class=\"\">45</i><i class=\"\">46</i><i class=\"\">47</i><i class=\"cur\">48</i><i class=\"\">49</i><i class=\"\">50</i><i class=\"\">51</i><i class=\"\">52</i></div></div>", "<div class=\"slide\" data-part=\"p7\" data-wk=\"49\" data-label=\"Question 49\"><div class=\"top\"><span class=\"kick\">Test 8 \u00b7 Part 7 \u00b7 Award-winning Young People</span><span class=\"tag\">Question 49</span></div><p class=\"q7\">Which person <b>feels they should have been notified of something</b>?</p><div class=\"people\"><div class=\"\"><b>A</b>Craig<small>\ud83d\udd25 saved a dog</small></div><div class=\"\"><b>B</b>Lisa<small>\ud83d\udd27 made a tool</small></div><div class=\"\"><b>C</b>Robert<small>\ud83d\udd4a\ufe0f world peace</small></div><div class=\"ok\"><b>D</b>Sophie<small>\ud83d\udcda wrote a story</small></div></div><div class=\"quote\"><span class=\"who\">Sophie:</span><span class='pf'>I think the school should have told me privately first.</span></div><div class=\"why sm\"><b>should have told me</b> = <b>should have been notified</b>. Sophie found out in front of everyone!</div><div class=\"hint\">Tap <b>Show answer</b> to check</div><div class=\"track\"><i class=\"\">43</i><i class=\"\">44</i><i class=\"\">45</i><i class=\"\">46</i><i class=\"\">47</i><i class=\"\">48</i><i class=\"cur\">49</i><i class=\"\">50</i><i class=\"\">51</i><i class=\"\">52</i></div></div>", "<div class=\"slide\" data-part=\"p7\" data-wk=\"50\" data-label=\"Question 50\"><div class=\"top\"><span class=\"kick\">Test 8 \u00b7 Part 7 \u00b7 Award-winning Young People</span><span class=\"tag\">Question 50</span></div><p class=\"q7\">Which person <b>is surprised by financial success</b>?</p><div class=\"people\"><div class=\"\"><b>A</b>Craig<small>\ud83d\udd25 saved a dog</small></div><div class=\"ok\"><b>B</b>Lisa<small>\ud83d\udd27 made a tool</small></div><div class=\"\"><b>C</b>Robert<small>\ud83d\udd4a\ufe0f world peace</small></div><div class=\"\"><b>D</b>Sophie<small>\ud83d\udcda wrote a story</small></div></div><div class=\"quote\"><span class=\"who\">Lisa:</span>I'm still amazed how many have been sold globally and <span class='pf'>how wealthy I am for a seventeen-year-old</span>!</div><div class=\"why sm\"><b>amazed</b> = <b>surprised</b>. <b>wealthy</b> = rich = <b>financial success</b>.</div><div class=\"hint\">Tap <b>Show answer</b> to check</div><div class=\"track\"><i class=\"\">43</i><i class=\"\">44</i><i class=\"\">45</i><i class=\"\">46</i><i class=\"\">47</i><i class=\"\">48</i><i class=\"\">49</i><i class=\"cur\">50</i><i class=\"\">51</i><i class=\"\">52</i></div></div>", "<div class=\"slide\" data-part=\"p7\" data-wk=\"51\" data-label=\"Question 51\"><div class=\"top\"><span class=\"kick\">Test 8 \u00b7 Part 7 \u00b7 Award-winning Young People</span><span class=\"tag\">Question 51</span></div><p class=\"q7\">Which person <b>stresses the power of social media</b>?</p><div class=\"people\"><div class=\"\"><b>A</b>Craig<small>\ud83d\udd25 saved a dog</small></div><div class=\"\"><b>B</b>Lisa<small>\ud83d\udd27 made a tool</small></div><div class=\"ok\"><b>C</b>Robert<small>\ud83d\udd4a\ufe0f world peace</small></div><div class=\"\"><b>D</b>Sophie<small>\ud83d\udcda wrote a story</small></div></div><div class=\"quote\"><span class=\"who\">Robert:</span><span class='pf'>With the rise of the internet we are all able to communicate immediately</span> and to practically anywhere in the world and my Youth for Peace Movement has grown to over a million members worldwide.</div><div class=\"why sm\">The <b>internet</b> helped his group grow to <b>a million members</b>. That is the power of <b>social media</b>.</div><div class=\"hint\">Tap <b>Show answer</b> to check</div><div class=\"track\"><i class=\"\">43</i><i class=\"\">44</i><i class=\"\">45</i><i class=\"\">46</i><i class=\"\">47</i><i class=\"\">48</i><i class=\"\">49</i><i class=\"\">50</i><i class=\"cur\">51</i><i class=\"\">52</i></div></div>", "<div class=\"slide\" data-part=\"p7\" data-wk=\"52\" data-label=\"Question 52\"><div class=\"top\"><span class=\"kick\">Test 8 \u00b7 Part 7 \u00b7 Award-winning Young People</span><span class=\"tag\">Question 52</span></div><p class=\"q7\">Which person <b>was inspired by a relative</b>?</p><div class=\"people\"><div class=\"\"><b>A</b>Craig<small>\ud83d\udd25 saved a dog</small></div><div class=\"ok\"><b>B</b>Lisa<small>\ud83d\udd27 made a tool</small></div><div class=\"\"><b>C</b>Robert<small>\ud83d\udd4a\ufe0f world peace</small></div><div class=\"\"><b>D</b>Sophie<small>\ud83d\udcda wrote a story</small></div></div><div class=\"quote\"><span class=\"who\">Lisa:</span><span class='pf'>I think I get that from watching my grandfather in his workshop.</span> He makes models and funny gadgets.</div><div class=\"why sm\"><b>grandfather</b> = a <b>relative</b> (family). He gave Lisa the idea.</div><div class=\"hint\">Tap <b>Show answer</b> to check</div><div class=\"track\"><i class=\"\">43</i><i class=\"\">44</i><i class=\"\">45</i><i class=\"\">46</i><i class=\"\">47</i><i class=\"\">48</i><i class=\"\">49</i><i class=\"\">50</i><i class=\"\">51</i><i class=\"cur\">52</i></div></div>", "<div class=\"slide dark\" data-label=\"Great work!\"><div class=\"kick\">Test 8 \u00b7 Part 7</div><h1>Great work! Which team won?</h1>\n<div class=\"cards\"><div class=\"card\">Words first<span>Learn the hard words before you read</span></div><div class=\"card\">Same idea<span>globally = internationally</span></div>\n<div class=\"card\">Prove it<span>Find the words in the text</span></div><div class=\"card\">At home<span>Play the Word Game: Award words</span></div></div></div>"];
+const stage = document.getElementById('stage'), cv = document.getElementById('ink'), cx = cv.getContext('2d');
+S.forEach(h => stage.insertAdjacentHTML('beforeend', h));
+const slides = [...stage.querySelectorAll('.slide')];
+const jump = document.getElementById('jump');
+slides.forEach((s, i) => { const o = document.createElement('option'); o.value = i; const t = s.querySelector('.tag'); const k = s.querySelector('.kick'); o.textContent = s.dataset.label || ((s.querySelector('h1') || {}).textContent || 'Slide'); jump.appendChild(o); });
+let i = 0, tool = 'none';
+const ink = slides.map(() => []);
+let cur = null;
+function barFit() { const bar = document.getElementById('bar'); if (!bar) return; let s = 1; bar.style.setProperty('--bs', s); const one = () => { const k = [...bar.children].filter(e => e.offsetHeight > 0); const c = e => e.offsetTop + e.offsetHeight / 2; return k.every(e => Math.abs(c(e) - c(k[0])) < 8); }; bar.style.paddingLeft = bar.style.paddingRight = ''; while (!one() && s > 0.72) { s -= 0.02; bar.style.setProperty('--bs', s.toFixed(2)); } if (!one()) { s = 0.85; bar.style.setProperty('--bs', s); const k = [...bar.children].filter(e => e.offsetHeight > 0); const tot = k.reduce((a, e) => a + e.offsetWidth + 6, 0); const pad = Math.max(10, (bar.clientWidth - tot / 2 - 60) / 2); bar.style.paddingLeft = bar.style.paddingRight = pad + 'px'; if (bar.offsetHeight > 120) bar.style.paddingLeft = bar.style.paddingRight = ''; } }
+function fit() { barFit(); fitStage(); }
+function fitStage() { const bar = document.getElementById('bar'), sc = document.getElementById('score'), wrap = document.getElementById('wrap'); const bh = bar ? bar.offsetHeight : 60, sh = (sc && document.body.classList.contains('teams')) ? sc.offsetHeight : 0; wrap.style.top = sh + 'px'; wrap.style.bottom = bh + 'px'; const k = Math.min(innerWidth / 1600, (innerHeight - bh - sh) / 900) * 0.98; stage.style.transform = 'scale(' + k + ')'; }
+if (window.ResizeObserver) { const ro = new ResizeObserver(() => fitStage()); ['bar', 'score'].forEach(id => { const el = document.getElementById(id); if (el) ro.observe(el); }); }
+addEventListener('load', fit); setTimeout(fit, 300);
+function fitOpts() { document.querySelectorAll('.slide.on .opts').forEach(g => { const os = [...g.querySelectorAll('.opt')]; os.forEach(o => o.style.fontSize = ''); let f = parseFloat(getComputedStyle(os[0] || g).fontSize); while (f > 20 && os.some(o => o.scrollWidth > o.clientWidth + 1)) { f -= 2; os.forEach(o => o.style.fontSize = f + 'px'); } }); }
+new MutationObserver(fitOpts).observe(document.getElementById('stage'), { subtree: true, attributes: true, attributeFilter: ['class'] }); addEventListener('load', fitOpts); setTimeout(fitOpts, 300);
+addEventListener('resize', fit);
+function show() { slides.forEach((s, k) => s.classList.toggle('on', k === i)); document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length; jump.value = i; document.body.classList.remove('show'); document.getElementById('ansBtn').textContent = 'Show answer'; document.getElementById('textov').classList.remove('on'); document.getElementById('wordov').classList.remove('on'); document.getElementById('wordBtn').classList.remove('on'); redraw(); try { history.replaceState(null, '', '#s' + (i + 1)); } catch (e) {} }
+function go(k) { i = Math.max(0, Math.min(slides.length - 1, k)); show(); }
+function redraw() { cx.clearRect(0, 0, 1600, 900); for (const st of ink[i]) drawStroke(st); }
+function drawStroke(st) { if (st.pts.length < 1) return; cx.save(); cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.strokeStyle = st.c; cx.lineWidth = st.w; cx.globalAlpha = st.a; if (st.hl) cx.globalCompositeOperation = 'multiply'; cx.beginPath(); cx.moveTo(st.pts[0][0], st.pts[0][1]); for (const p of st.pts) cx.lineTo(p[0], p[1]); if (st.pts.length === 1) cx.lineTo(st.pts[0][0] + .1, st.pts[0][1]); cx.stroke(); cx.restore(); }
+const TOOLS = { hl: { c: '#FFE14D', w: 36, a: .45, hl: true }, red: { c: '#E23B2E', w: 5, a: 1 }, blue: { c: '#1D5FD1', w: 5, a: 1 }, black: { c: '#111111', w: 5, a: 1 } };
+function setTool(t) { tool = t; document.body.classList.toggle('draw', t !== 'none'); document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t && t !== 'none')); }
+function pt(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 1600 / r.width, (e.clientY - r.top) * 900 / r.height]; }
+function eraseAt(p) { const before = ink[i].length; ink[i] = ink[i].filter(st => !st.pts.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 24)); if (ink[i].length !== before) redraw(); }
+let lastEnd = 0, lastStroke = null;
+function addPoint(st, p) { if (st.hl) { st.pts = [st.pts[0], p]; } else st.pts.push(p); }
+cv.addEventListener('pointerdown', e => {
+  if (tool === 'none') return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+  const p = pt(e);
+  if (tool === 'erase') { eraseAt(p); cur = 'erase'; return; }
+  const T = TOOLS[tool];
+  // bridge short contact losses: continue the previous stroke if we come back quickly and nearby
+  if (lastStroke && ink[i].includes(lastStroke) && lastStroke.c === T.c && Date.now() - lastEnd < 450) {
+    const q = lastStroke.pts[lastStroke.pts.length - 1];
+    if (Math.hypot(q[0] - p[0], q[1] - p[1]) < 140) { cur = lastStroke; addPoint(cur, p); redraw(); return; }
+  }
+  cur = { c: T.c, w: T.w, a: T.a, hl: !!T.hl, pts: [p] }; ink[i].push(cur); redraw();
+});
+cv.addEventListener('pointermove', e => { if (!cur) return; e.preventDefault(); const p = pt(e); if (cur === 'erase') { eraseAt(p); return; } addPoint(cur, p); redraw(); });
+const end = () => { if (cur && cur !== 'erase') { lastStroke = cur; lastEnd = Date.now(); } cur = null; };
+cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end); cv.addEventListener('pointerleave', end);
+// stop old touch screens from scrolling or zooming while drawing
+['touchstart', 'touchmove'].forEach(t => cv.addEventListener(t, e => { if (tool !== 'none') e.preventDefault(); }, { passive: false }));
+document.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => setTool(tool === b.dataset.tool ? 'none' : b.dataset.tool));
+document.getElementById('undo').onclick = () => { ink[i].pop(); redraw(); };
+document.getElementById('clear').onclick = () => { ink[i] = []; redraw(); };
+const hasAns = () => !!slides[i].querySelector('.why,.ok,.fill');
+function next() { go(i + 1); }
+function prev() { go(i - 1); }
+document.getElementById('prev').onclick = prev;
+document.getElementById('next').onclick = next;
+const TX = {"p7": "<h2>Part 7 \u00b7 Award-winning Young People</h2><div class='full'><h3>A \u00b7 Craig Walker</h3><p>I could see the smoke as soon as I walked out of my front door. I was actually rushing to school and I remember thinking that I should just ignore it because I would be in trouble with my teacher yet again if I was very late. The smoke was coming from the opposite direction to the way I needed to walk, but something inside me knew that I ought to go and have a look to see what was going on. It was a residential area, so if there was a fire, it would most likely be in someone&#x27;s garden. On the other hand, there was so much smoke that it looked more serious than that. I ran down the road as quickly as I could and as I turned the corner I saw the house burning upstairs. There was an elderly lady crying outside because her dog was still inside. I didn&#x27;t stop to think. I ran in and heard her dog barking in the kitchen. When I opened the door, it flew past me and out to the lady in the garden. Luckily, there was no one else in the house and the fire brigade turned up.</p><h3>B \u00b7 Lisa Williams</h3><p>I&#x27;m a naturally very curious person. I like messing around with things and taking them apart and putting them back together again. I think I get that from watching my grandfather in his workshop. He makes models and funny gadgets. He drives my grandmother mad but I always thought his little bits of engineering and crafts were really cool. As he got older and became slightly disabled, I wanted to make life easier for him. I started to think of ways that I could make day-to-day tasks around the house easier and that&#x27;s when I came up with my award-winning design for a multipurpose tool for disabled people. I&#x27;m still amazed how many have been sold globally and how wealthy I am for a seventeen-year-old!</p><h3>C \u00b7 Robert Durrant</h3><p>For me there is nothing more important than world peace. It seems like an impossible ideal to many but I believe that my generation has no choice but to dedicate our time to that dream. Nothing is achieved by unrest and war. With the rise of the internet we are all able to communicate immediately and to practically anywhere in the world and my Youth for Peace Movement has grown to over a million members worldwide. We use English as our common language although there are some members who take part in activities and discussions with the help of interpreters. We are already making a change and forcing politicians and world leaders to listen to us. Gaining this award has encouraged me to dedicate even more time to our cause.</p><h3>D \u00b7 Sophie Baker</h3><p>I&#x27;ve always been a bookworm. I was reading on my own a long time before I even started school. My mind has always been full of crazy stories. Sometimes I get confused as to whether something is a memory from my early childhood or a story I made up in my mind. It was one of my teachers who entered my short story into the children&#x27;s literature competition. I didn&#x27;t know anything about it until the headteacher announced I had won. Of course, I was very proud and excited, although I think the school should have told me privately first. My dream has always been to study English literature at university when I finish school and, who knows, maybe I will produce a great novel one day.</p></div>"};
+document.getElementById('textBtn').onclick = () => { const o = document.getElementById('textov'); if (o.classList.contains('on')) { o.classList.remove('on'); return; } const p = slides[i].dataset.part; o.innerHTML = TX[p] || '<h2>Choose a question slide first</h2>'; o.classList.add('on'); };
+jump.onchange = () => go(+jump.value);
+document.getElementById('ansBtn').onclick = () => { const on = document.body.classList.toggle('show'); document.getElementById('ansBtn').textContent = on ? 'Hide answer' : 'Show answer'; };
+function full() { const d = document.documentElement; if (!document.fullscreenElement) { (d.requestFullscreen ? d.requestFullscreen() : Promise.reject()).catch(() => { document.body.classList.toggle('full'); fit(); }); } else document.exitFullscreen(); }
+document.getElementById('fullBtn').onclick = full;
+document.addEventListener('fullscreenchange', () => { document.body.classList.toggle('full', !!document.fullscreenElement); fit(); });
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT' || e.target.isContentEditable) return;
+  const k = e.key;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp'].includes(k)) { e.preventDefault(); prev(); }
+  else if (k === 't' || k === 'T') document.getElementById('textBtn').click();
+  else if (k === 'w' || k === 'W') wordHelp();
+  else if (k === 'a' || k === 'A') document.getElementById('ansBtn').click();
+  else if (k === 'h' || k === 'H') setTool(tool === 'hl' ? 'none' : 'hl');
+  else if (k === 'p' || k === 'P') setTool(tool === 'red' ? 'none' : 'red');
+  else if (k === 'e' || k === 'E') setTool(tool === 'erase' ? 'none' : 'erase');
+  else if (k === 'z' || k === 'Z') { ink[i].pop(); redraw(); }
+  else if (k === 'Escape') setTool('none');
+  else if (k === 'f' || k === 'F') full();
+});
+
+// ---- teams ----
+const COLORS = ['#E0574B', '#1F9E89', '#C99400', '#3A7BD5', '#8E5CC2', '#D06A2A'];
+let team = [];
+try { team = JSON.parse(localStorage.getItem('fceTeams') || '[]'); } catch (x) {}
+let nT = team.length || 4;
+const save = () => { try { localStorage.setItem('fceTeams', JSON.stringify(team)); } catch (x) {} };
+function drawTeams() {
+  while (team.length < nT) team.push({ n: 'Team ' + (team.length + 1), s: 0 });
+  team.length = nT;
+  const box = document.getElementById('teams'); box.innerHTML = '';
+  team.forEach((t, k) => {
+    const d = document.createElement('div'); d.className = 'team'; d.style.background = COLORS[k];
+    d.innerHTML = '<span class="tn" contenteditable="true" spellcheck="false" title="Tap to rename"></span><button class="m" aria-label="Minus one">&minus;</button><b class="pts"></b><button class="p" aria-label="Plus one">+</button>';
+    const pts = d.querySelector('.pts');
+    d.querySelector('.tn').textContent = t.n; pts.textContent = t.s;
+    d.querySelector('.tn').oninput = e => { t.n = e.target.textContent; save(); };
+    const bump = v => { t.s = Math.max(0, t.s + v); pts.textContent = t.s; d.classList.remove('bump'); void d.offsetWidth; d.classList.add('bump'); save(); };
+    d.querySelector('.p').onclick = () => bump(1); d.querySelector('.m').onclick = () => bump(-1);
+    box.appendChild(d);
+  });
+  document.getElementById('nteams').value = nT;
+}
+document.getElementById('nteams').onchange = e => { nT = +e.target.value; drawTeams(); save(); };
+document.getElementById('teamBtn').onclick = () => { const on = document.body.classList.toggle('teams'); document.getElementById('teamBtn').classList.toggle('on', on); fit(); };
+document.getElementById('sreset').onclick = () => { if (confirm('Reset all team scores to 0?')) { team.forEach(t => t.s = 0); drawTeams(); save(); } };
+document.getElementById('pick').onclick = () => {
+  const els = [...document.querySelectorAll('.team')]; let n = 0; const total = 12 + Math.floor(Math.random() * els.length * 2);
+  const step = () => { els.forEach(e => e.classList.remove('pick')); els[n % els.length].classList.add('pick'); if (++n < total) setTimeout(step, 50 + n * 14); };
+  step();
+};
+// ---- timer ----
+let tLeft = 0, tId = null; const tEl = document.getElementById('timer');
+function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(); [0, .3, .6].forEach(d => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.25, a.currentTime + d); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + d + .22); o.start(a.currentTime + d); o.stop(a.currentTime + d + .25); }); } catch (x) {} }
+function tShow() { tEl.textContent = tLeft > 0 ? Math.floor(tLeft / 60) + ':' + String(tLeft % 60).padStart(2, '0') : "Time's up!"; tEl.classList.toggle('low', tLeft > 0 && tLeft <= 5); }
+function timer(sec) { clearInterval(tId); tLeft = sec; tEl.className = 'on'; tShow(); tId = setInterval(() => { tLeft--; tShow(); if (tLeft <= 0) { clearInterval(tId); tId = null; tEl.classList.add('up'); beep(); } }, 1000); }
+document.getElementById('t30').onclick = () => timer(30);
+document.getElementById('t60').onclick = () => timer(60);
+tEl.onclick = () => { clearInterval(tId); tId = null; tEl.className = ''; };
+drawTeams();
+
+const WD = {"43": [["inspired", "made to want to do something good", "受到激勵的"], ["award", "a prize for doing something great", "獎"], ["encourage", "to give someone the wish to keep going", "鼓勵"]], "44": [["hesitate", "to stop for a moment because you are not sure", "猶豫"], ["elderly", "old", "年長的"], ["didn't stop to think", "did it right away", "想都沒想"]], "45": [["believe in", "to think something is good and true", "相信"], ["youth", "young people", "年輕人"], ["generation", "people born around the same time", "世代"], ["politicians", "people who work in the government", "政治人物"]], "46": [["product", "a thing people make and sell", "產品"], ["internationally", "in many different countries", "國際上"], ["globally", "all over the world", "全球地"]], "47": [["overactive", "working too much", "過度活躍的"], ["imagination", "the part of your mind that makes up stories", "想像力"], ["confused", "not sure what is true", "困惑的"]], "48": [["told off", "talked to angrily for doing something wrong", "被罵"], ["in trouble", "someone is angry with you", "惹上麻煩"], ["yet again", "one more time, again", "又一次"]], "49": [["notified", "told about something in an official way", "被通知"], ["privately", "only to you, not in front of others", "私下地"], ["announce", "to tell everyone", "宣布"]], "50": [["financial", "about money", "金錢上的"], ["success", "when something goes very well", "成功"], ["wealthy", "rich", "富有的"], ["amazed", "very surprised", "驚訝的"]], "51": [["stress", "to say something is very important", "強調"], ["social media", "apps and websites to share and talk online", "社群媒體"], ["the rise of", "when something grows bigger", "興起"], ["communicate", "to talk or send messages", "溝通"]], "52": [["relative", "a person in your family", "親戚"], ["workshop", "a room for making and fixing things", "工作室"], ["gadget", "a small, clever machine or tool", "小工具"]]};
+function wordHelp(force) { const o = document.getElementById('wordov'); if (o.classList.contains('on') && !force) { o.classList.remove('on'); document.getElementById('wordBtn').classList.remove('on'); return; } const k = slides[i].dataset.wk; const list = WD[k]; if (!list) { o.innerHTML = '<h2>Choose a question slide first</h2>'; } else { o.innerHTML = '<h2>Word help · Question ' + k + '</h2><table>' + list.map(w => '<tr><td class="w">' + w[0] + '</td><td class="m">' + w[1] + '</td><td class="z">' + w[2] + '</td></tr>').join('') + '</table>'; } o.classList.add('on'); document.getElementById('wordBtn').classList.add('on'); }
+document.getElementById('wordBtn').onclick = () => wordHelp();
+document.getElementById('wordov').onclick = () => wordHelp();
+const m = /^#s(\d+)$/.exec(location.hash); if (m) i = Math.min(slides.length - 1, Math.max(0, +m[1] - 1));
+fit(); show();
+}
+</script><style>/* site-patch */button,select,a{touch-action:manipulation}*{-webkit-tap-highlight-color:transparent}</style>
+<script>(function(){var x0=null,y0=0,t0=0;
+document.addEventListener('touchstart',function(e){var b=document.body;if(b.classList.contains('draw')||e.touches.length!==1||e.target.closest('#bar,#score,#textov,#wordov')){x0=null;return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();},{passive:true});
+document.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Date.now()-t0>800)return;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){var b=document.getElementById(dx<0?'next':'prev');if(b)b.click();}},{passive:true});})();</script>
+</body></html>
