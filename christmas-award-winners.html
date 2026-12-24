@@ -304,6 +304,11 @@ span.flygift{font-size:56px;line-height:64px;text-align:center}
 .rrow.win .rname::after{content:"👑";font-size:40px;animation:pop .6s infinite alternate}
 .rnote{font-size:26px;color:#E8F2EA;margin:10px 0 0}
 
+.rflag{position:absolute;right:-10px;bottom:0;height:92px;z-index:0}
+.rrow.win .rname::after{content:none}
+.rcrown{width:70px!important;height:auto!important;animation:pop .6s infinite alternate}
+.rsled{z-index:1}
+
 /* fit-fix */
 html,body{overflow:hidden}
 #stage{flex:none}
@@ -424,11 +429,11 @@ function drawTeams() {
   const box = document.getElementById('teams'); box.innerHTML = '';
   team.forEach((t, k) => {
     const d = document.createElement('div'); d.className = 'team'; d.style.background = COLORS[k];
-    d.innerHTML = (XM[k] ? '<img class="tm" src="' + XM[k] + '" alt="">' : '') + '<span class="tn" contenteditable="true" spellcheck="false" title="Tap to rename"></span><button class="m" aria-label="Minus one">&minus;</button><span class="sack"><span class="sk">🎅</span><b class="pts"></b></span><button class="p" aria-label="Plus one">+</button>';
+    d.innerHTML = (XM[k] ? '<img class="tm" src="' + XM[k] + '" alt="">' : '') + '<span class="tn" contenteditable="true" spellcheck="false" title="Tap to rename"></span><button class="m" aria-label="Minus one">&minus;</button><span class="sack"><span class="sk"><img src="xmas/sack.png" alt=""></span><b class="pts"></b></span><button class="p" aria-label="Plus one">+</button>';
     const pts = d.querySelector('.pts');
-    d.querySelector('.tn').textContent = t.n; pts.textContent = t.s;
+    d.querySelector('.tn').textContent = t.n; pts.textContent = t.s; if (window.sackUp) sackUp(d, t.s);
     d.querySelector('.tn').oninput = e => { t.n = e.target.textContent; save(); };
-    const bump = v => { if (v > 0 && window.giftFly) giftFly(d); t.s = Math.max(0, t.s + v); pts.textContent = t.s; d.classList.remove('bump'); void d.offsetWidth; d.classList.add('bump'); save(); };
+    const bump = v => { if (v > 0 && window.giftFly) giftFly(d); t.s = Math.max(0, t.s + v); pts.textContent = t.s; if (window.sackUp) sackUp(d, t.s); d.classList.remove('bump'); void d.offsetWidth; d.classList.add('bump'); save(); };
     d.querySelector('.p').onclick = () => bump(1); d.querySelector('.m').onclick = () => bump(-1);
     box.appendChild(d);
   });
@@ -528,7 +533,7 @@ document.addEventListener('keydown', e => { if ((e.key === 'm' || e.key === 'M')
 </script><script>
 (function(){
 const WG = [{"w": "award", "en": "a prize for doing something great", "t": "thing word", "e": "🏆", "g": "present-red"}, {"w": "hesitate", "en": "to stop for a moment because you are not sure", "t": "doing word", "e": "🤔", "g": "present-green"}, {"w": "inspire", "en": "to make someone want to do something good", "t": "doing word", "e": "✨", "g": "present-blue"}, {"w": "imagination", "en": "the part of your mind that makes up pictures and stories", "t": "thing word", "e": "💭", "g": "present-gold"}, {"w": "tell off", "en": "to talk angrily to someone who did something wrong", "t": "doing word", "e": "😠", "g": "present-red"}, {"w": "notify", "en": "to tell someone about something in an official way", "t": "doing word", "e": "📢", "g": "present-green"}, {"w": "financial", "en": "about money", "t": "describing word", "e": "💰", "g": "present-blue"}, {"w": "relative", "en": "a person in your family", "t": "thing word", "e": "👨‍👩‍👧", "g": "present-gold"}, {"w": "internationally", "en": "in many different countries", "t": "how word", "e": "🌏", "g": "present-red"}, {"w": "youth", "en": "young people", "t": "thing word", "e": "🧑‍🎓", "g": "present-green"}, {"w": "wealthy", "en": "rich; having lots of money", "t": "describing word", "e": "🤑", "g": "present-blue"}, {"w": "gadget", "en": "a small, clever machine or tool", "t": "thing word", "e": "🔧", "g": "present-gold"}]; const BONUS = 6;
-const cookieSrc = (document.querySelector('img.pic[src*="gingerbread"]') || {}).src || 'xmas/gingerbread.png';
+const cookieSrc = "xmas/cookie-bite.png";
 const gov = document.getElementById('gov'); if (!gov) return;
 const box = gov.querySelector('.gbox'), L = gov.querySelector('.gletters'), pts = gov.querySelector('.gpts');
 let cur = -1, order = [], shown = 0, timer = null, letters = 0;
@@ -574,21 +579,21 @@ window.giftFly = function (card) {
   setTimeout(() => el.remove(), 1200); if (window.ding) setTimeout(ding, 650);
 };
 const race = document.getElementById('race'); if (!race) return;
-const sledImg = (document.querySelector('img.pic[src*="sleigh"]') || {}).src || '';
+const sledImg = "xmas/sleigh.png"; const crownImg = "xmas/crown.png"; const flagImg = "xmas/flag.png";
 function build() {
   let T = []; try { T = JSON.parse(localStorage.getItem('fceTeamsXmas') || '[]'); } catch (e) {}
   if (typeof team !== 'undefined' && team.length) T = team;
   if (!T.length) T = [{ n: 'Reindeer', s: 0 }, { n: 'Snowmen', s: 0 }, { n: 'Elves', s: 0 }, { n: 'Cookies', s: 0 }];
   const XM = [...document.querySelectorAll('.team .tm')].map(i => i.src);
   const max = Math.max(1, ...T.map(t => t.s)), top = Math.max(...T.map(t => t.s));
-  race.innerHTML = T.map((t, k) => '<div class="rrow' + (t.s === top && top > 0 ? ' win' : '') + '"><div class="rname">' + (XM[k] ? '<img src="' + XM[k] + '" alt="">' : '') + '<span></span></div><div class="rtrack"><div class="rsled" data-p="' + (t.s / max) + '"><div class="rg">' + Array.from({ length: Math.min(t.s, 30) }, (_, j) => PR.length ? '<img src="' + PR[j % PR.length] + '" alt="">' : '🎁').join('') + '</div>' + (sledImg ? '<img class="rs" src="' + sledImg + '" alt="">' : '<span class="rs">🛷</span>') + '</div></div><div class="rpts">' + t.s + '</div></div>').join('');
-  race.querySelectorAll('.rname span').forEach((s, k) => s.textContent = T[k].n);
+  race.innerHTML = T.map((t, k) => '<div class="rrow' + (t.s === top && top > 0 ? ' win' : '') + '"><div class="rname">' + (XM[k] ? '<img src="' + XM[k] + '" alt="">' : '') + '<span></span></div><div class="rtrack"><div class="rsled" data-p="' + (t.s / max) + '"><div class="rg">' + Array.from({ length: Math.min(t.s, 30) }, (_, j) => PR.length ? '<img src="' + PR[j % PR.length] + '" alt="">' : '🎁').join('') + '</div>' + (sledImg ? '<img class="rs" src="' + sledImg + '" alt="">' : '<span class="rs">🛷</span>') + '</div>' + (flagImg ? '<img class="rflag" src="' + flagImg + '" alt="">' : '') + '</div><div class="rpts">' + t.s + '</div></div>').join('');
+  race.querySelectorAll('.rname span').forEach((s, k) => s.textContent = T[k].n); if (crownImg) race.querySelectorAll('.rrow.win .rname').forEach(n => n.insertAdjacentHTML('beforeend', '<img class="rcrown" src="' + crownImg + '" alt="">'));
   requestAnimationFrame(() => requestAnimationFrame(() => race.querySelectorAll('.rsled').forEach(s => s.style.left = 'calc(' + (+s.dataset.p * 100) + '% - ' + (+s.dataset.p * 160) + 'px)')));
   if (top > 0) setTimeout(() => { if (window.bells) bells(); if (window.burst) { burst(1200, 260, 160); burst(500, 260, 120); } }, 2300);
 }
 new MutationObserver(() => { const on = document.querySelector('.slide.on'); if (on && on.classList.contains('xrace')) { if (!on.dataset.live) { on.dataset.live = 1; build(); } } else document.querySelectorAll('.xrace').forEach(s => delete s.dataset.live); }).observe(document.getElementById('stage'), { subtree: true, attributes: true, attributeFilter: ['class'] });
 })();
-</script><style>/* site-patch */button,select,a{touch-action:manipulation}*{-webkit-tap-highlight-color:transparent}</style>
+</script><script>window.sackUp = function (card, n) { const i = card.querySelector('.sk img'); if (i) i.src = n > 0 ? "xmas/sack.png" : "xmas/sack-empty.png"; }; document.querySelectorAll('.team').forEach(c => { const p = c.querySelector('.pts'); if (p) sackUp(c, +p.textContent); });</script><style>/* site-patch */button,select,a{touch-action:manipulation}*{-webkit-tap-highlight-color:transparent}</style>
 <script>(function(){var x0=null,y0=0,t0=0;
 document.addEventListener('touchstart',function(e){var b=document.body;if(b.classList.contains('draw')||e.touches.length!==1||e.target.closest('#bar,#score,#textov,#wordov')){x0=null;return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();},{passive:true});
 document.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Date.now()-t0>800)return;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){var b=document.getElementById(dx<0?'next':'prev');if(b)b.click();}},{passive:true});})();</script>
