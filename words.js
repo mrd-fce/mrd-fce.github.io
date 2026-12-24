@@ -9,7 +9,7 @@ const SETS = [
  "words": [
   {
    "w": "industry",
-   "t": "thing word",
+   "t": "noun",
    "en": "all the companies that do one kind of work",
    "zh": "產業；行業",
    "ex": "Taiwan is famous for its computer chip **industry**.",
@@ -18,7 +18,7 @@ const SETS = [
   },
   {
    "w": "responsibility",
-   "t": "thing word",
+   "t": "noun",
    "en": "a job or duty you must do well",
    "zh": "責任",
    "ex": "Feeding the class fish is my **responsibility** this week.",
@@ -27,7 +27,7 @@ const SETS = [
   },
   {
    "w": "opportunity",
-   "t": "thing word",
+   "t": "noun",
    "en": "a chance to do something",
    "zh": "機會",
    "ex": "The school trip is a great **opportunity** to make friends.",
@@ -36,7 +36,7 @@ const SETS = [
   },
   {
    "w": "destination",
-   "t": "thing word",
+   "t": "noun",
    "en": "the place you are traveling to",
    "zh": "目的地",
    "ex": "Our **destination** today is Taipei 101.",
@@ -45,7 +45,7 @@ const SETS = [
   },
   {
    "w": "memorable",
-   "t": "describing word",
+   "t": "adjective",
    "en": "so special that you will remember it",
    "zh": "難忘的",
    "ex": "Seeing the sunrise at Alishan was **memorable**.",
@@ -54,7 +54,7 @@ const SETS = [
   },
   {
    "w": "relief",
-   "t": "thing word",
+   "t": "noun",
    "en": "the happy feeling when a worry is over",
    "zh": "鬆了一口氣",
    "ex": "It was a big **relief** when the test was finished.",
@@ -63,7 +63,7 @@ const SETS = [
   },
   {
    "w": "interpret",
-   "t": "doing word",
+   "t": "verb",
    "en": "to decide what something means",
    "zh": "理解；詮釋",
    "ex": "How do you **interpret** this picture?",
@@ -72,7 +72,7 @@ const SETS = [
   },
   {
    "w": "fearless",
-   "t": "describing word",
+   "t": "adjective",
    "en": "not afraid of anything",
    "zh": "無所畏懼的",
    "ex": "The **fearless** boy jumped off the high rock into the river.",
@@ -81,7 +81,7 @@ const SETS = [
   },
   {
    "w": "specialist",
-   "t": "thing word",
+   "t": "noun",
    "en": "a person who knows a lot about one thing",
    "zh": "專家",
    "ex": "Grandpa saw a heart **specialist** at the hospital.",
@@ -90,7 +90,7 @@ const SETS = [
   },
   {
    "w": "injury",
-   "t": "thing word",
+   "t": "noun",
    "en": "a hurt place on your body",
    "zh": "受傷；傷害",
    "ex": "He had a knee **injury** after the basketball game.",
@@ -99,7 +99,7 @@ const SETS = [
   },
   {
    "w": "reconstruct",
-   "t": "doing word",
+   "t": "verb",
    "en": "to build something again",
    "zh": "重建",
    "ex": "After the earthquake, they had to **reconstruct** the bridge.",
@@ -108,7 +108,7 @@ const SETS = [
   },
   {
    "w": "endless",
-   "t": "describing word",
+   "t": "adjective",
    "en": "with no end; going on and on",
    "zh": "無盡的",
    "ex": "Summer vacation feels **endless** at first.",
@@ -126,7 +126,7 @@ const SETS = [
  "words": [
   {
    "w": "award",
-   "t": "thing word",
+   "t": "noun",
    "en": "a prize for doing something great",
    "zh": "獎",
    "ex": "She won an **award** for her science project.",
@@ -135,7 +135,7 @@ const SETS = [
   },
   {
    "w": "hesitate",
-   "t": "doing word",
+   "t": "verb",
    "en": "to stop for a moment because you are not sure",
    "zh": "猶豫",
    "ex": "He didn't **hesitate**. He jumped in to help.",
@@ -144,7 +144,7 @@ const SETS = [
   },
   {
    "w": "inspire",
-   "t": "doing word",
+   "t": "verb",
    "en": "to make someone want to do something good",
    "zh": "激勵；啟發",
    "ex": "My teacher **inspires** me to read more books.",
@@ -153,7 +153,7 @@ const SETS = [
   },
   {
    "w": "imagination",
-   "t": "thing word",
+   "t": "noun",
    "en": "the part of your mind that makes up pictures and stories",
    "zh": "想像力",
    "ex": "Use your **imagination** and draw a dragon.",
@@ -162,7 +162,7 @@ const SETS = [
   },
   {
    "w": "tell off",
-   "t": "doing word",
+   "t": "phrasal verb",
    "en": "to talk angrily to someone who did something wrong",
    "zh": "責罵",
    "ex": "Mom **told me off** for playing games too late.",
@@ -171,7 +171,7 @@ const SETS = [
   },
   {
    "w": "notify",
-   "t": "doing word",
+   "t": "verb",
    "en": "to tell someone about something in an official way",
    "zh": "通知",
    "ex": "The school will **notify** parents about the typhoon day.",
@@ -180,7 +180,7 @@ const SETS = [
   },
   {
    "w": "financial",
-   "t": "describing word",
+   "t": "adjective",
    "en": "about money",
    "zh": "金錢上的；財務的",
    "ex": "Winning the contest was a big **financial** help to her family.",
@@ -189,7 +189,7 @@ const SETS = [
   },
   {
    "w": "relative",
-   "t": "thing word",
+   "t": "noun",
    "en": "a person in your family",
    "zh": "親戚",
    "ex": "All my **relatives** come for Chinese New Year.",
@@ -198,7 +198,7 @@ const SETS = [
   },
   {
    "w": "internationally",
-   "t": "how word",
+   "t": "adverb",
    "en": "in many different countries",
    "zh": "國際上",
    "ex": "Bubble tea is sold **internationally** now.",
@@ -207,7 +207,7 @@ const SETS = [
   },
   {
    "w": "youth",
-   "t": "thing word",
+   "t": "noun",
    "en": "young people",
    "zh": "年輕人；青年",
    "ex": "The **youth** of today use phones a lot.",
@@ -216,7 +216,7 @@ const SETS = [
   },
   {
    "w": "wealthy",
-   "t": "describing word",
+   "t": "adjective",
    "en": "rich; having lots of money",
    "zh": "富有的",
    "ex": "He became **wealthy** by selling his app.",
@@ -225,7 +225,7 @@ const SETS = [
   },
   {
    "w": "gadget",
-   "t": "thing word",
+   "t": "noun",
    "en": "a small, clever machine or tool",
    "zh": "小裝置；小工具",
    "ex": "Grandpa made a **gadget** that opens jars.",
@@ -243,7 +243,7 @@ const SETS = [
   "words": [
    {
     "w": "disaster",
-    "t": "thing word",
+    "t": "noun",
     "en": "something very bad that happens suddenly",
     "zh": "災難",
     "ex": "The typhoon was a **disaster** for the farmers.",
@@ -252,7 +252,7 @@ const SETS = [
    },
    {
     "w": "furious",
-    "t": "describing word",
+    "t": "adjective",
     "en": "very, very angry",
     "zh": "非常生氣的",
     "ex": "Mom was **furious** when I broke her cup.",
@@ -261,7 +261,7 @@ const SETS = [
    },
    {
     "w": "underestimate",
-    "t": "doing word",
+    "t": "verb",
     "en": "to think something is smaller or easier than it really is",
     "zh": "低估",
     "ex": "I **underestimated** the homework. It took three hours!",
@@ -270,7 +270,7 @@ const SETS = [
    },
    {
     "w": "serious",
-    "t": "describing word",
+    "t": "adjective",
     "en": "very bad; not small",
     "zh": "嚴重的",
     "ex": "The storm caused **serious** damage to the school.",
@@ -279,7 +279,7 @@ const SETS = [
    },
    {
     "w": "drill",
-    "t": "thing word",
+    "t": "noun",
     "en": "practice for what to do in an emergency",
     "zh": "演習",
     "ex": "We have an earthquake **drill** at school every month.",
@@ -288,7 +288,7 @@ const SETS = [
    },
    {
     "w": "rehearse",
-    "t": "doing word",
+    "t": "verb",
     "en": "to practice before the real thing",
     "zh": "排練；演練",
     "ex": "We **rehearsed** our class play many times.",
@@ -297,7 +297,7 @@ const SETS = [
    },
    {
     "w": "collapse",
-    "t": "doing word",
+    "t": "verb",
     "en": "to fall down suddenly",
     "zh": "倒塌",
     "ex": "The old bridge **collapsed** in the storm.",
@@ -306,7 +306,7 @@ const SETS = [
    },
    {
     "w": "flood",
-    "t": "doing word",
+    "t": "verb",
     "en": "to cover dry land with water",
     "zh": "淹水",
     "ex": "Heavy rain can **flood** the streets.",
@@ -315,7 +315,7 @@ const SETS = [
    },
    {
     "w": "shelter",
-    "t": "thing word",
+    "t": "noun",
     "en": "a safe place to stay",
     "zh": "避難所",
     "ex": "We stayed in a **shelter** during the typhoon.",
@@ -324,7 +324,7 @@ const SETS = [
    },
    {
     "w": "drought",
-    "t": "thing word",
+    "t": "noun",
     "en": "a long time with no rain",
     "zh": "乾旱",
     "ex": "During the **drought**, the rice plants died.",
@@ -333,7 +333,7 @@ const SETS = [
    },
    {
     "w": "extinction",
-    "t": "thing word",
+    "t": "noun",
     "en": "when an animal or plant is gone forever",
     "zh": "滅絕",
     "ex": "The **extinction** of the dinosaurs happened long ago.",
@@ -342,7 +342,7 @@ const SETS = [
    },
    {
     "w": "guilty",
-    "t": "describing word",
+    "t": "adjective",
     "en": "feeling bad because you did something wrong",
     "zh": "內疚的",
     "ex": "I felt **guilty** after I lied to my friend.",
@@ -360,7 +360,7 @@ const SETS = [
   "words": [
    {
     "w": "suspicious",
-    "t": "describing word",
+    "t": "adjective",
     "en": "feeling that something is wrong",
     "zh": "懷疑的",
     "ex": "Mom was **suspicious** when my room was suddenly clean.",
@@ -369,7 +369,7 @@ const SETS = [
    },
    {
     "w": "rumor",
-    "t": "thing word",
+    "t": "noun",
     "en": "a story that may not be true",
     "zh": "謠言",
     "ex": "There is a **rumor** that we have no homework tomorrow.",
@@ -378,7 +378,7 @@ const SETS = [
    },
    {
     "w": "wealth",
-    "t": "thing word",
+    "t": "noun",
     "en": "lots of money",
     "zh": "財富",
     "ex": "The king had great **wealth**.",
@@ -387,7 +387,7 @@ const SETS = [
    },
    {
     "w": "excuse",
-    "t": "thing word",
+    "t": "noun",
     "en": "a reason that is not the real reason",
     "zh": "藉口",
     "ex": "“My dog ate my homework” is an old **excuse**.",
@@ -396,7 +396,7 @@ const SETS = [
    },
    {
     "w": "benefit",
-    "t": "thing word",
+    "t": "noun",
     "en": "a good thing you get",
     "zh": "好處",
     "ex": "One **benefit** of the MRT is that it is fast.",
@@ -405,7 +405,7 @@ const SETS = [
    },
    {
     "w": "independent",
-    "t": "describing word",
+    "t": "adjective",
     "en": "able to do things by yourself",
     "zh": "獨立的",
     "ex": "My sister is **independent**. She takes the bus alone.",
@@ -414,7 +414,7 @@ const SETS = [
    },
    {
     "w": "participate",
-    "t": "doing word",
+    "t": "verb",
     "en": "to take part in something; to join",
     "zh": "參加",
     "ex": "Everyone can **participate** in the game.",
@@ -423,7 +423,7 @@ const SETS = [
    },
    {
     "w": "worthwhile",
-    "t": "describing word",
+    "t": "adjective",
     "en": "worth your time",
     "zh": "值得的",
     "ex": "The long hike was **worthwhile** for the view.",
@@ -432,7 +432,7 @@ const SETS = [
    },
    {
     "w": "afford",
-    "t": "doing word",
+    "t": "verb",
     "en": "to have enough money to buy something",
     "zh": "負擔得起",
     "ex": "I can't **afford** a new phone.",
@@ -441,7 +441,7 @@ const SETS = [
    },
    {
     "w": "recommend",
-    "t": "doing word",
+    "t": "verb",
     "en": "to tell someone that something is good",
     "zh": "推薦",
     "ex": "I **recommend** the mango shaved ice.",
@@ -450,7 +450,7 @@ const SETS = [
    },
    {
     "w": "vital",
-    "t": "describing word",
+    "t": "adjective",
     "en": "very, very important",
     "zh": "非常重要的",
     "ex": "Water is **vital** for plants.",
@@ -459,7 +459,7 @@ const SETS = [
    },
    {
     "w": "irreplaceable",
-    "t": "describing word",
+    "t": "adjective",
     "en": "so special that nothing can take its place",
     "zh": "無法取代的",
     "ex": "My grandma's old photo is **irreplaceable**.",
@@ -477,7 +477,7 @@ const SETS = [
   "words": [
    {
     "w": "concerned",
-    "t": "describing word",
+    "t": "adjective",
     "en": "worried",
     "zh": "擔心的",
     "ex": "Mom is **concerned** because I am sick.",
@@ -486,7 +486,7 @@ const SETS = [
    },
    {
     "w": "encourage",
-    "t": "doing word",
+    "t": "verb",
     "en": "to help someone feel brave to try",
     "zh": "鼓勵",
     "ex": "My coach **encourages** me to try again.",
@@ -495,7 +495,7 @@ const SETS = [
    },
    {
     "w": "attitude",
-    "t": "thing word",
+    "t": "noun",
     "en": "how you think or feel about something",
     "zh": "態度",
     "ex": "She has a good **attitude** about homework.",
@@ -504,7 +504,7 @@ const SETS = [
    },
    {
     "w": "complain",
-    "t": "doing word",
+    "t": "verb",
     "en": "to tell people you are not happy about something",
     "zh": "抱怨",
     "ex": "He **complained** that the soup was cold.",
@@ -513,7 +513,7 @@ const SETS = [
    },
    {
     "w": "traditional",
-    "t": "describing word",
+    "t": "adjective",
     "en": "old and usual; done for a long time",
     "zh": "傳統的",
     "ex": "We eat **traditional** food at Lunar New Year.",
@@ -522,7 +522,7 @@ const SETS = [
    },
    {
     "w": "result",
-    "t": "thing word",
+    "t": "noun",
     "en": "what happens because of something",
     "zh": "結果",
     "ex": "I studied hard. The **result** was a good score.",
@@ -531,7 +531,7 @@ const SETS = [
    },
    {
     "w": "destination",
-    "t": "thing word",
+    "t": "noun",
     "en": "the place you are going to",
     "zh": "目的地",
     "ex": "Our **destination** is Kenting.",
@@ -540,7 +540,7 @@ const SETS = [
    },
    {
     "w": "popular",
-    "t": "describing word",
+    "t": "adjective",
     "en": "liked by many people",
     "zh": "受歡迎的",
     "ex": "Bubble tea is **popular** in Taiwan.",
@@ -549,7 +549,7 @@ const SETS = [
    },
    {
     "w": "attraction",
-    "t": "thing word",
+    "t": "noun",
     "en": "a fun place that people visit",
     "zh": "景點",
     "ex": "Taipei 101 is a famous **attraction**.",
@@ -558,7 +558,7 @@ const SETS = [
    },
    {
     "w": "opportunity",
-    "t": "thing word",
+    "t": "noun",
     "en": "a chance to do something",
     "zh": "機會",
     "ex": "The trip is a great **opportunity** to use English.",
@@ -567,7 +567,7 @@ const SETS = [
    },
    {
     "w": "abroad",
-    "t": "tells where",
+    "t": "adverb",
     "en": "in another country",
     "zh": "在國外",
     "ex": "My cousin studies **abroad** in Canada.",
@@ -576,7 +576,7 @@ const SETS = [
    },
    {
     "w": "tournament",
-    "t": "thing word",
+    "t": "noun",
     "en": "a big contest with many games",
     "zh": "錦標賽",
     "ex": "Our school won the basketball **tournament**.",
@@ -585,7 +585,7 @@ const SETS = [
    },
    {
     "w": "controversial",
-    "t": "describing word",
+    "t": "adjective",
     "en": "makes people argue",
     "zh": "有爭議的",
     "ex": "Using phones in class is **controversial**.",
@@ -594,7 +594,7 @@ const SETS = [
    },
    {
     "w": "vandalism",
-    "t": "thing word",
+    "t": "noun",
     "en": "breaking or drawing on things that are not yours",
     "zh": "破壞公物",
     "ex": "Drawing on MRT seats is **vandalism**.",
@@ -603,7 +603,7 @@ const SETS = [
    },
    {
     "w": "identity",
-    "t": "thing word",
+    "t": "noun",
     "en": "who someone really is",
     "zh": "身分",
     "ex": "Nobody knows the artist's **identity**.",
@@ -612,7 +612,7 @@ const SETS = [
    },
    {
     "w": "anonymous",
-    "t": "describing word",
+    "t": "adjective",
     "en": "nobody knows who it is",
     "zh": "匿名的",
     "ex": "The gift came from an **anonymous** person.",
@@ -621,7 +621,7 @@ const SETS = [
    },
    {
     "w": "influence",
-    "t": "thing word",
+    "t": "noun",
     "en": "the power to change what people think or do",
     "zh": "影響",
     "ex": "My big sister has a big **influence** on me.",
@@ -630,7 +630,7 @@ const SETS = [
    },
    {
     "w": "deny",
-    "t": "doing word",
+    "t": "verb",
     "en": "to say something is not true",
     "zh": "否認",
     "ex": "He **denied** eating the cake.",
@@ -639,7 +639,7 @@ const SETS = [
    },
    {
     "w": "insist",
-    "t": "doing word",
+    "t": "verb",
     "en": "to say strongly that something must happen",
     "zh": "堅持",
     "ex": "Mom **insisted** that I wear a coat.",
@@ -648,7 +648,7 @@ const SETS = [
    },
    {
     "w": "confidence",
-    "t": "thing word",
+    "t": "noun",
     "en": "feeling sure you can do it",
     "zh": "自信",
     "ex": "She sings with **confidence**.",
@@ -657,7 +657,7 @@ const SETS = [
    },
    {
     "w": "lend",
-    "t": "doing word",
+    "t": "verb",
     "en": "to let someone use your thing for a short time",
     "zh": "借給（別人）",
     "ex": "Can you **lend** me a pencil?",
@@ -666,7 +666,7 @@ const SETS = [
    },
    {
     "w": "necessary",
-    "t": "describing word",
+    "t": "adjective",
     "en": "needed; you must have it",
     "zh": "必要的",
     "ex": "Sleep is **necessary** for good health.",
