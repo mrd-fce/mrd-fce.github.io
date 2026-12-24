@@ -803,7 +803,7 @@ function spkHide() { const lb = document.querySelector('.lbox'); if (lb) lb.clas
 // voices: one at a time, music ducks underneath
 let cur = null, seqId = 0;
 window.say = function (list, done) { if (muted()) return; const id = ++seqId; if (cur) { cur.pause(); cur = null; } let i = 0;
-  const next = () => { if (id !== seqId) return; if (i >= list.length) { duck(false); cur = null; spkHide(); if (done) done(); return; } const nm = list[i++]; const a = get(nm); a.currentTime = 0; a.volume = 1; cur = a; a.onended = next; if (nm.startsWith('person-')) duck(2); spkShow(nm); a.play().catch(() => { duck(false); spkHide(); }); };
+  const next = () => { if (id !== seqId) return; if (i >= list.length) { duck(false); cur = null; spkHide(); if (done) done(); return; } const nm = list[i++]; const a = get(nm); a.currentTime = 0; a.volume = 1; cur = a; a.onended = next; if (nm.startsWith('person-')) duck(2); a.play().then(() => { if (id === seqId) spkShow(nm); }).catch(() => { duck(false); spkHide(); }); };
   duck(true); next(); };
 window.hush = function () { spkHide(); seqId++; if (cur) { cur.pause(); cur = null; } duck(false); };
 // Santa cheers on question answers; punchlines on joke slides
@@ -818,7 +818,10 @@ const LINES = { 'Start': ['santa-intro'], 'The 12 Words of Christmas': ['elf-gam
 document.querySelectorAll('.slide.xfc').forEach(s => { LINES[s.dataset.label] = ['w-' + s.dataset.w.replace(/ /g, '-')]; });
 document.querySelectorAll('.slide.xj').forEach(s => { const m = /Joke break (\d)/.exec(s.dataset.label); if (m) { s.dataset.joke = m[1]; LINES[s.dataset.label] = ['elf-joke', 'joke' + m[1] + '-q']; } });
 document.querySelectorAll('.slide').forEach(s => { const l = LINES[s.dataset.label]; if (!l) return; const b = document.createElement('button'); b.className = 'replay'; b.textContent = '🔊'; b.title = 'Play voice'; b.onclick = e => { e.stopPropagation(); say(l); }; s.appendChild(b); });
-let last = null; const stage = document.getElementById('stage');
+let last = document.querySelector('.slide.on'); const stage = document.getElementById('stage');
+const sayHere = () => { const s = document.querySelector('.slide.on'); const l = s && LINES[s.dataset.label]; if (l && !cur) say(l); };
+setTimeout(sayHere, 900);
+let heard = false; addEventListener('pointerdown', e => { if (heard) return; heard = true; if (e.target.closest('.replay, #bar, #score')) return; setTimeout(sayHere, 150); }, true);
 new MutationObserver(() => { const s = document.querySelector('.slide.on'); if (!s || s === last) return; last = s; hush(); const l = LINES[s.dataset.label]; if (l) setTimeout(() => { if (document.querySelector('.slide.on') === s) say(l); }, 500); })
   .observe(stage, { subtree: true, attributes: true, attributeFilter: ['class'] });
 })();
