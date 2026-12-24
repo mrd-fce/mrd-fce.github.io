@@ -692,7 +692,7 @@ new MutationObserver(() => { if (gov.classList.contains('on') && !document.query
 (function(){
 // teams bar shows from the start
 const showTeams = () => { const tb = document.getElementById('teamBtn'); if (tb && !document.body.classList.contains('teams')) tb.click(); };
-if (document.readyState === 'complete') showTeams(); else addEventListener('load', showTeams);
+showTeams(); addEventListener('load', showTeams); setTimeout(showTeams, 1500);
 // tap an answer on the question slides: right = same as Show answer, wrong = buzz, shake, grey out
 let BA; function buzz() { try { if (localStorage.getItem('xmasMute') === '1') return; } catch (e) {}
   if (!BA) BA = new (window.AudioContext || window.webkitAudioContext)(); BA.resume(); const t = BA.currentTime;
