@@ -309,6 +309,10 @@ span.flygift{font-size:56px;line-height:64px;text-align:center}
 .rcrown{width:70px!important;height:auto!important;animation:pop .6s infinite alternate}
 .rsled{z-index:1}
 
+.replay{position:absolute;right:30px;bottom:26px;z-index:4;width:70px;height:70px;border-radius:50%;border:4px solid #F7C548;background:#fff;font-size:34px;cursor:pointer;pointer-events:auto;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.slide.dark .replay{background:rgba(255,255,255,.9)}
+.xg .replay{bottom:auto;top:96px}
+
 /* fit-fix */
 html,body{overflow:hidden}
 #stage{flex:none}
@@ -539,8 +543,8 @@ const box = gov.querySelector('.gbox'), L = gov.querySelector('.gletters'), pts 
 let cur = -1, order = [], shown = 0, timer = null, letters = 0;
 const muted = () => { try { return localStorage.getItem('xmasMute') === '1'; } catch (e) { return false; } };
 let A; const ac = () => { if (!A) A = new (window.AudioContext || window.webkitAudioContext)(); A.resume(); return A; };
-function pop() { if (muted()) return; const a = ac(), o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(900, a.currentTime); o.frequency.exponentialRampToValueAtTime(120, a.currentTime + .12); g.gain.setValueAtTime(.12, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .15); o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .2); }
-function crunch() { if (muted()) return; const a = ac(); for (let k = 0; k < 3; k++) { const b = a.createBuffer(1, a.sampleRate * .06, a.sampleRate), d = b.getChannelData(0); for (let j = 0; j < d.length; j++) d[j] = (Math.random() * 2 - 1) * (1 - j / d.length); const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); f.type = 'bandpass'; f.frequency.value = 1800 + Math.random() * 1500; g.gain.value = .18; s.buffer = b; s.connect(f); f.connect(g); g.connect(a.destination); s.start(a.currentTime + k * .08); } }
+function pop() { if (window.sfx) return sfx('sfx-pop'); if (muted()) return; const a = ac(), o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(900, a.currentTime); o.frequency.exponentialRampToValueAtTime(120, a.currentTime + .12); g.gain.setValueAtTime(.12, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .15); o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .2); }
+function crunch() { if (window.sfx) return sfx('sfx-crunch'); if (muted()) return; const a = ac(); for (let k = 0; k < 3; k++) { const b = a.createBuffer(1, a.sampleRate * .06, a.sampleRate), d = b.getChannelData(0); for (let j = 0; j < d.length; j++) d[j] = (Math.random() * 2 - 1) * (1 - j / d.length); const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); f.type = 'bandpass'; f.frequency.value = 1800 + Math.random() * 1500; g.gain.value = .18; s.buffer = b; s.connect(f); f.connect(g); g.connect(a.destination); s.start(a.currentTime + k * .08); } }
 function points() { const base = shown === 0 ? 3 : shown <= letters / 3 ? 2 : shown <= letters * 2 / 3 ? 1 : 0; const p = base * (cur === BONUS ? 2 : 1); pts.textContent = p ? '🍬'.repeat(Math.min(p, 6)) + (cur === BONUS && p ? ' ×2' : '') : '🍬 0'; }
 function open(k) {
   cur = k; const w = WG[k]; shown = 0; stop(); box.classList.toggle('bonus', k === BONUS); box.classList.remove('frozen');
@@ -552,13 +556,13 @@ function open(k) {
   L.innerHTML = chars.map(c => c === ' ' ? '<div class="lt sp open"></div>' : '<div class="lt"><span class="ch">' + c + '</span>' + (ck ? '<img class="cv ck" src="' + cookieSrc + '" alt="">' : '<span class="cv sb"></span>') + '</div>').join('');
   order = [...L.querySelectorAll('.lt:not(.sp)')]; for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   gov.querySelector('[data-a=go]').textContent = ck ? '🍪 Eat the cookies!' : '❄️ Melt the snowballs!';
-  points(); gov.classList.add('on'); if (window.ding) ding(); if (window.burst) burst(800, 300, 70);
+  points(); gov.classList.add('on'); if (window.sfx) sfx('sfx-unwrap'); else if (window.ding) ding(); if (window.burst) burst(800, 300, 70);
 }
-function revealOne(sound) { const el = order[shown]; if (!el) { stop(); return false; } el.classList.add('open'); shown++; points(); if (sound) (el.querySelector('.ck') ? crunch : pop)(); return true; }
+function revealOne(sound) { const el = order[shown]; if (!el) { stop(); done(); if (window.say) say(['w-' + WG[cur].w.replace(/ /g, '-')]); return false; } el.classList.add('open'); shown++; points(); if (sound) (el.querySelector('.ck') ? crunch : pop)(); return true; }
 function stop() { clearInterval(timer); timer = null; }
 function go() { box.classList.remove('frozen'); if (timer) return; if (!revealOne(true)) return; timer = setInterval(() => { if (!revealOne(true)) stop(); }, 1500); }
-function freeze() { if (!timer) return; stop(); box.classList.add('frozen'); if (window.ding) ding(); }
-function all() { stop(); box.classList.remove('frozen'); order.forEach(el => el.classList.add('open')); shown = letters; done(); if (window.bells) bells(); if (window.burst) burst(800, 520, 160); }
+function freeze() { if (!timer) return; stop(); box.classList.add('frozen'); if (window.say) say(['elf-freeze']); else if (window.ding) ding(); }
+function all() { stop(); box.classList.remove('frozen'); order.forEach(el => el.classList.add('open')); shown = letters; done(); if (window.bells) bells(); if (window.say) setTimeout(() => say(['w-' + WG[cur].w.replace(/ /g, '-')]), 500); if (window.burst) burst(800, 520, 160); }
 function done() { const g = document.querySelector('.gift[data-k="' + cur + '"]'); if (g) g.classList.add('done'); const s = [...document.querySelectorAll('.gl-words span')].find(x => x.dataset.w === WG[cur].w); if (s) s.classList.add('got'); }
 document.querySelectorAll('.gift[data-k]').forEach(g => g.addEventListener('click', () => { if (document.body.classList.contains('draw')) return; g.classList.remove('pop'); void g.offsetWidth; g.classList.add('pop'); setTimeout(() => open(+g.dataset.k), 380); }));
 gov.querySelector('[data-a=go]').onclick = go; gov.querySelector('[data-a=freeze]').onclick = freeze; gov.querySelector('[data-a=all]').onclick = all;
@@ -588,12 +592,48 @@ function build() {
   const max = Math.max(1, ...T.map(t => t.s)), top = Math.max(...T.map(t => t.s));
   race.innerHTML = T.map((t, k) => '<div class="rrow' + (t.s === top && top > 0 ? ' win' : '') + '"><div class="rname">' + (XM[k] ? '<img src="' + XM[k] + '" alt="">' : '') + '<span></span></div><div class="rtrack"><div class="rsled" data-p="' + (t.s / max) + '"><div class="rg">' + Array.from({ length: Math.min(t.s, 30) }, (_, j) => PR.length ? '<img src="' + PR[j % PR.length] + '" alt="">' : '🎁').join('') + '</div>' + (sledImg ? '<img class="rs" src="' + sledImg + '" alt="">' : '<span class="rs">🛷</span>') + '</div>' + (flagImg ? '<img class="rflag" src="' + flagImg + '" alt="">' : '') + '</div><div class="rpts">' + t.s + '</div></div>').join('');
   race.querySelectorAll('.rname span').forEach((s, k) => s.textContent = T[k].n); if (crownImg) race.querySelectorAll('.rrow.win .rname').forEach(n => n.insertAdjacentHTML('beforeend', '<img class="rcrown" src="' + crownImg + '" alt="">'));
-  requestAnimationFrame(() => requestAnimationFrame(() => race.querySelectorAll('.rsled').forEach(s => s.style.left = 'calc(' + (+s.dataset.p * 100) + '% - ' + (+s.dataset.p * 160) + 'px)')));
-  if (top > 0) setTimeout(() => { if (window.bells) bells(); if (window.burst) { burst(1200, 260, 160); burst(500, 260, 120); } }, 2300);
+  setTimeout(() => requestAnimationFrame(() => race.querySelectorAll('.rsled').forEach(s => s.style.left = 'calc(' + (+s.dataset.p * 100) + '% - ' + (+s.dataset.p * 160) + 'px)')), window.RACE_WAIT || 0);
+  if (window.raceSound) raceSound(); if (top > 0) setTimeout(() => { if (window.sfx) sfx('sfx-cheer'); if (window.bells) bells(); if (window.burst) { burst(1200, 260, 160); burst(500, 260, 120); } }, 2300 + (window.RACE_WAIT || 0));
 }
 new MutationObserver(() => { const on = document.querySelector('.slide.on'); if (on && on.classList.contains('xrace')) { if (!on.dataset.live) { on.dataset.live = 1; build(); } } else document.querySelectorAll('.xrace').forEach(s => delete s.dataset.live); }).observe(document.getElementById('stage'), { subtree: true, attributes: true, attributeFilter: ['class'] });
 })();
-</script><script>window.sackUp = function (card, n) { const i = card.querySelector('.sk img'); if (i) i.src = n > 0 ? "xmas/sack.png" : "xmas/sack-empty.png"; }; document.querySelectorAll('.team').forEach(c => { const p = c.querySelector('.pts'); if (p) sackUp(c, +p.textContent); });</script><style>/* site-patch */button,select,a{touch-action:manipulation}*{-webkit-tap-highlight-color:transparent}</style>
+</script><script>window.sackUp = function (card, n) { const i = card.querySelector('.sk img'); if (i) i.src = n > 0 ? "xmas/sack.png" : "xmas/sack-empty.png"; }; document.querySelectorAll('.team').forEach(c => { const p = c.querySelector('.pts'); if (p) sackUp(c, +p.textContent); });</script><script>
+(function(){
+const B = 'xmas/audio/';
+const muted = () => { try { return localStorage.getItem('xmasMute') === '1'; } catch (e) { return false; } };
+const cache = {}; const get = n => cache[n] || (cache[n] = Object.assign(new Audio(B + n + '.mp3'), { preload: 'auto' }));
+['sfx-bells', 'sfx-pop', 'sfx-crunch', 'sfx-unwrap', 'santa-yes1', 'santa-yes2', 'santa-yes3', 'santa-yes4'].forEach(get);
+// music: the real track replaces the built-in tunes
+const music = Object.assign(new Audio(B + 'music.mp3'), { loop: true, preload: 'auto' }); const MV = .28; music.volume = MV;
+const duck = on => { const to = on ? .08 : MV; const st = music.volume, t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 300); music.volume = st + (to - st) * k; if (k < 1) requestAnimationFrame(f); })(t0); };
+window.musicOn = function () { music.play().catch(() => {}); const b = document.getElementById('musBtn'); b.classList.add('on'); b.textContent = '🎵 Music on'; window._mOn = true; };
+window.musicOff = function () { music.pause(); const b = document.getElementById('musBtn'); b.classList.remove('on'); b.textContent = '🎵 Music off'; window._mOn = false; };
+const mb = document.getElementById('musBtn'); if (mb) mb.onclick = () => window._mOn ? musicOff() : musicOn();
+// sound effects
+window.sfx = function (n) { if (muted()) return; const a = get(n).cloneNode(); a.volume = .7; a.play().catch(() => {}); };
+window.bells = function () { sfx('sfx-bells'); };
+// voices: one at a time, music ducks underneath
+let cur = null, seqId = 0;
+window.say = function (list, done) { if (muted()) return; const id = ++seqId; if (cur) { cur.pause(); cur = null; } let i = 0;
+  const next = () => { if (id !== seqId) return; if (i >= list.length) { duck(false); cur = null; if (done) done(); return; } const a = get(list[i++]); a.currentTime = 0; a.volume = 1; cur = a; a.onended = next; a.play().catch(() => { duck(false); }); };
+  duck(true); next(); };
+window.hush = function () { seqId++; if (cur) { cur.pause(); cur = null; } duck(false); };
+// Santa cheers on question answers; punchlines on joke slides
+document.getElementById('ansBtn').addEventListener('click', () => { if (!document.body.classList.contains('show')) return; const s = document.querySelector('.slide.on'); if (!s) return;
+  if (s.classList.contains('xj')) { const k = s.dataset.joke; say(['joke' + k + '-a']); setTimeout(() => sfx('sfx-cheer'), 200); }
+  else if (s.dataset.wk) setTimeout(() => say(['santa-yes' + (1 + Math.floor(Math.random() * 4))]), 450); });
+// race: Santa announces, drumroll, then the sleighs go
+window.RACE_WAIT = 3600;
+window.raceSound = function () { setTimeout(() => say(['santa-race'], () => sfx('sfx-drumroll')), 150); };
+// talk when a slide opens (works after the first click on the page), plus 🔊 replay buttons
+const LINES = { 'Start': ['santa-intro'], 'The 12 Words of Christmas': ['elf-game'], 'Merry Christmas!': ['santa-bye'] };
+document.querySelectorAll('.slide.xj').forEach(s => { const m = /Joke break (\d)/.exec(s.dataset.label); if (m) { s.dataset.joke = m[1]; LINES[s.dataset.label] = ['elf-joke', 'joke' + m[1] + '-q']; } });
+document.querySelectorAll('.slide').forEach(s => { const l = LINES[s.dataset.label]; if (!l) return; const b = document.createElement('button'); b.className = 'replay'; b.textContent = '🔊'; b.title = 'Play voice'; b.onclick = e => { e.stopPropagation(); say(l); }; s.appendChild(b); });
+let last = null; const stage = document.getElementById('stage');
+new MutationObserver(() => { const s = document.querySelector('.slide.on'); if (!s || s === last) return; last = s; hush(); const l = LINES[s.dataset.label]; if (l) setTimeout(() => { if (document.querySelector('.slide.on') === s) say(l); }, 500); })
+  .observe(stage, { subtree: true, attributes: true, attributeFilter: ['class'] });
+})();
+</script><style>/* site-patch */button,select,a{touch-action:manipulation}*{-webkit-tap-highlight-color:transparent}</style>
 <script>(function(){var x0=null,y0=0,t0=0;
 document.addEventListener('touchstart',function(e){var b=document.body;if(b.classList.contains('draw')||e.touches.length!==1||e.target.closest('#bar,#score,#textov,#wordov')){x0=null;return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();},{passive:true});
 document.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Date.now()-t0>800)return;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){var b=document.getElementById(dx<0?'next':'prev');if(b)b.click();}},{passive:true});})();</script>
