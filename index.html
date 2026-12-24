@@ -45,6 +45,8 @@ a.pr span{font-size:28px}
 .tips b{color:var(--coral)}
 footer{color:#8A97A3;font-size:14px;text-align:center;padding:20px 20px 40px}
 @media (max-width:600px){h1{font-size:32px}.brand img.logo{width:110px}.tabs button{font-size:17px;padding:12px}a.tile{min-height:160px}}
+section.sec h2{font-size:20px;color:var(--navy);margin:18px 4px 10px}
+section.sec:first-of-type h2{margin-top:4px}
 /* fit-to-screen: laptops, monitors, smartboards, tablets (no scrolling) */
 @media (min-width:700px) and (min-height:480px){
 :root{--u:min(1vh,1vw)}
@@ -67,10 +69,19 @@ main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding:c
 .dates{flex:none;font-size:calc(2*var(--u));margin:0 4px calc(1.2*var(--u))}
 .lessons{flex:1;min-height:0;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:calc(1.8*var(--u))}
 a.tile{min-height:0;overflow:hidden;padding:calc(2*var(--u)) calc(2.4*var(--u));border-radius:calc(2.2*var(--u))}
-.tile .ic{font-size:calc(4.8*var(--u))}
-.tile .t{font-size:calc(2.9*var(--u));margin-top:calc(1*var(--u))}
-.tile .d{font-size:calc(2*var(--u));margin-top:calc(.4*var(--u))}
-.tile .go{font-size:calc(1.9*var(--u));padding:calc(.7*var(--u)) calc(1.8*var(--u));margin-top:calc(.8*var(--u))}
+.tile .ic{font-size:calc(4.8*var(--u)*var(--f,1))}
+.tile .t{font-size:calc(2.9*var(--u)*var(--f,1));margin-top:calc(1*var(--u))}
+.tile .d{font-size:calc(2*var(--u)*var(--f,1));margin-top:calc(.4*var(--u))}
+.tile .go{font-size:calc(1.9*var(--u)*var(--f,1));padding:calc(.7*var(--u)) calc(1.8*var(--u));margin-top:calc(.8*var(--u))}
+section.sec{flex:1;min-height:0;display:flex;flex-direction:column}
+section.sec h2{flex:none;font-size:calc(2.2*var(--u));margin:calc(1.2*var(--u)) 4px calc(.8*var(--u))}
+section.sec:first-of-type h2{margin-top:0}
+.sec .lessons{flex:1}
+.sec.home a.tile{padding:calc(1.4*var(--u)) calc(1.8*var(--u))}
+.sec.home .tile > div{display:grid;grid-template-columns:auto 1fr;column-gap:calc(1.2*var(--u));align-items:center}
+.sec.home .tile .ic{font-size:calc(3.6*var(--u)*var(--f,1));grid-row:span 2}
+.sec.home .tile .t{font-size:calc(2.3*var(--u)*var(--f,1));margin-top:0}
+.sec.home .tile .d{font-size:calc(1.75*var(--u)*var(--f,1))}
 h3{flex:none;font-size:calc(2.1*var(--u));margin:calc(1.6*var(--u)) 4px calc(.8*var(--u))}
 .prints{flex:none;display:flex;flex-wrap:wrap;gap:calc(1*var(--u))}
 a.pr{font-size:calc(1.9*var(--u));padding:calc(.8*var(--u)) calc(1.5*var(--u));border-radius:calc(1.2*var(--u));gap:calc(1*var(--u))}
@@ -89,12 +100,12 @@ footer{display:none}
 const WEEKS = [
   { name: "Week 4", dates: "December 22 & 24",
     lessons: [
-      { file: "christmas-award-winners.html", icon: "🎄", color: "#C62835", title: "Christmas Special: Award Winners", desc: "Test 8 Part 7 · Snow, presents and sleigh bells!" },
-      { file: "thursday-test8-part7.html", icon: "🏆", color: "#C0398A", title: "Thursday: Award Winners", desc: "Test 8 Part 7 · Which person?" },
-      { file: "test2-review-parts-1-4.html", icon: "🧩", color: "#E07A2E", title: "Test 2 Review: Parts 1–4", desc: "Monday 12/21 test · Let's take it together" },
-      { file: "wordlog.html#t8p7", icon: "🏆", color: "#C0398A", title: "Words for Thursday 12/24", desc: "Test 8 Part 7 · Learn them before Thursday!" },
-      { file: "wordlog.html#w4", icon: "📒", color: "#C98A00", title: "Word Log", desc: "Study the words from Test 2 Parts 1–4 · Monday 12/21 test" },
-      { file: "vocab.html#w4", icon: "🎮", color: "#7A4FB5", title: "Word Game", desc: "Play the words from Test 2 Parts 1–4 · Monday 12/21 test" },
+      { file: "test2-review-parts-1-4.html", icon: "🧩", color: "#E07A2E", title: "Test 2 Review: Parts 1–4", desc: "Tuesday 12/22 · Monday's test, checked together" },
+      { file: "christmas-award-winners.html", icon: "🎄", color: "#C62835", title: "Christmas Special: Award Winners", desc: "Thursday 12/24 · Test 8 Part 7" },
+      { file: "wordlog.html#t8p7", icon: "📒", color: "#C98A00", title: "Word Log: Award Words", desc: "The 12 words from Thursday's lesson" },
+      { file: "vocab.html#t8p7", icon: "🎮", color: "#7A4FB5", title: "Word Game: Award Words", desc: "The 12 words from Thursday's lesson" },
+      { file: "wordlog.html#w4", icon: "📒", color: "#C98A00", title: "Word Log: Test 2 Words", desc: "Words from Monday's test (Parts 1–4)" },
+      { file: "vocab.html#w4", icon: "🎮", color: "#7A4FB5", title: "Word Game: Test 2 Words", desc: "Words from Monday's test (Parts 1–4)" },
     ],
     prints: [
       { file: "word-log-test2-parts-1-4.pdf", title: "Word Log: Test 2 Parts 1–4" },
@@ -102,11 +113,12 @@ const WEEKS = [
     ] },
   { name: "Week 3", dates: "December 15 & 17",
     lessons: [
-      { file: "thursday-test7-part7.html", icon: "🌪️", color: "#2F6FB5", title: "Thursday: Natural Disasters", desc: "Test 7 Part 7 · Which person?" },
-      { file: "test1-review-parts-5-7.html", icon: "🔍", color: "#1F9E89", title: "Test 1 Review: Parts 5–7", desc: "Find the proof!" },
-      { file: "wordlog.html#t7p7", icon: "🌪️", color: "#3A7BD5", title: "Words for Thursday 12/17", desc: "Test 7 Part 7 · We read it together in class" },
-      { file: "wordlog.html#w3", icon: "📒", color: "#C98A00", title: "Word Log", desc: "Study the words from Test 1 Parts 5–7 · Monday 12/14 test" },
-      { file: "vocab.html#w3", icon: "🎮", color: "#7A4FB5", title: "Word Game", desc: "Play the words from Test 1 Parts 5–7 · Monday 12/14 test" },
+      { file: "test1-review-parts-5-7.html", icon: "🔍", color: "#1F9E89", title: "Test 1 Review: Parts 5–7", desc: "Tuesday 12/15 · Monday's test, checked together" },
+      { file: "thursday-test7-part7.html", icon: "🌪️", color: "#2F6FB5", title: "Natural Disasters", desc: "Thursday 12/17 · Test 7 Part 7" },
+      { file: "wordlog.html#t7p7", icon: "📒", color: "#C98A00", title: "Word Log: Disaster Words", desc: "The words from Thursday's lesson" },
+      { file: "vocab.html#t7p7", icon: "🎮", color: "#7A4FB5", title: "Word Game: Disaster Words", desc: "The words from Thursday's lesson" },
+      { file: "wordlog.html#w3", icon: "📒", color: "#C98A00", title: "Word Log: Test 1 Words", desc: "Words from Monday's test (Parts 5–7)" },
+      { file: "vocab.html#w3", icon: "🎮", color: "#7A4FB5", title: "Word Game: Test 1 Words", desc: "Words from Monday's test (Parts 5–7)" },
     ],
     prints: [
       { file: "word-log-test1-parts-5-7.pdf", title: "Word Log: Test 1 Parts 5–7" },
@@ -115,9 +127,9 @@ const WEEKS = [
   { name: "Week 2", dates: "December 8 & 10",
     lessons: [
       { file: "little-words-say-it.html", icon: "🎯", color: "#E0574B", title: "Little Words & Say It Another Way", desc: "Team practice game" },
-      { file: "test1-review-parts-1-4.html", icon: "📝", color: "#14324A", title: "Test 1 Review: Parts 1–4", desc: "One question at a time" },
-      { file: "wordlog.html#w2", icon: "📒", color: "#C98A00", title: "Word Log", desc: "Study the words from Test 1 Parts 1–4 · Monday 12/7 test" },
-      { file: "vocab.html#w2", icon: "🎮", color: "#7A4FB5", title: "Word Game", desc: "Play the words from Test 1 Parts 1–4 · Monday 12/7 test" },
+      { file: "test1-review-parts-1-4.html", icon: "📝", color: "#14324A", title: "Test 1 Review: Parts 1–4", desc: "Monday's test, checked together" },
+      { file: "wordlog.html#w2", icon: "📒", color: "#C98A00", title: "Word Log: Test 1 Words", desc: "Words from Monday's test (Parts 1–4)" },
+      { file: "vocab.html#w2", icon: "🎮", color: "#7A4FB5", title: "Word Game: Test 1 Words", desc: "Words from Monday's test (Parts 1–4)" },
     ],
     prints: [
       { file: "little-words-guide.pdf", title: "Little Words Guide" },
@@ -142,12 +154,21 @@ const tabs = document.getElementById('tabs'), main = document.getElementById('ma
 function show(k) {
   [...tabs.children].forEach((b, j) => b.classList.toggle('on', j === k));
   const w = WEEKS[k];
-  const n = w.lessons.length, tall = innerHeight > innerWidth;
-  main.style.setProperty('--c', tall ? Math.min(n, 2) : n <= 3 ? n : n === 4 ? 2 : n <= 6 ? 3 : 4);
+  const tall = innerHeight > innerWidth;
+  const home = l => l.where ? l.where === 'home' : /^(wordlog|vocab)\.html/.test(l.file);
+  const goWord = l => /^wordlog/.test(l.file) ? 'Study ▶' : /^vocab/.test(l.file) ? 'Play ▶' : 'Open ▶';
+  const tile = l => `<a class="tile" href="${encodeURI(l.file)}" style="background:${l.color}">
+      <div><div class="ic">${l.icon}</div><div class="t">${esc(l.title)}</div><div class="d">${esc(l.desc)}</div></div><span class="go">${goWord(l)}</span></a>`;
+  const sec = (label, list) => { const n = list.length; if (!n) return '';
+    const c = tall ? Math.min(n, 2) : Math.min(n, 4);
+    return `<section class="sec${label.includes('home') ? ' home' : ''}" style="--c:${c}"><h2>${label}</h2><div class="lessons">${list.map(tile).join('')}</div></section>`; };
   main.innerHTML = `<div class="dates">${esc(w.dates)}</div>
-    <div class="lessons">${w.lessons.map(l => `<a class="tile" href="${encodeURI(l.file)}" style="background:${l.color}">
-      <div><div class="ic">${l.icon}</div><div class="t">${esc(l.title)}</div><div class="d">${esc(l.desc)}</div></div><span class="go">Play ▶</span></a>`).join('')}</div>
+    ${sec('🏫 In class with Mr. D', w.lessons.filter(l => !home(l)))}
+    ${sec('🏠 Practice at home', w.lessons.filter(home))}
     ${w.prints.length ? `<h3>🖨️ Print</h3><div class="prints">${w.prints.map(p => `<a class="pr" href="${encodeURI(p.file)}" target="_blank" rel="noopener"><span>📄</span>${esc(p.title)}</a>`).join('')}</div>` : ''}`;
+  let f = 1; main.style.setProperty('--f', 1);
+  const over = () => [...main.querySelectorAll('a.tile')].some(t => t.scrollHeight > t.clientHeight + 1);
+  if (innerWidth >= 700 && innerHeight >= 480) while (f > .6 && over()) { f -= .05; main.style.setProperty('--f', f.toFixed(2)); }
   try { history.replaceState(null, '', '#w' + (WEEKS.length - k)); } catch (e) {}
 }
 WEEKS.forEach((w, k) => { const b = document.createElement('button'); b.innerHTML = esc(w.name) + (k === 0 ? '<span class="new">NEW</span>' : ''); b.onclick = () => show(k); tabs.appendChild(b); });
