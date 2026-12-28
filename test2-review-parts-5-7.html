@@ -738,7 +738,12 @@ const cache = {}; const get = n => cache[n] || (cache[n] = Object.assign(new Aud
 const music = Object.assign(new Audio(src('music')), { loop: true, preload: 'auto' }); const MV = .25; music.volume = MV;
 let ducks = 0; const duck = on => { const to = on === 2 ? 0 : on ? .07 : MV; const st = music.volume, t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 300); music.volume = Math.min(1, Math.max(0, st + (to - st) * k)); if (k < 1) requestAnimationFrame(f); })(t0); };
 const mb = document.getElementById('musBtn'), sb = document.getElementById('sndBtn');
-let mOn = false; mb.onclick = () => { mOn = !mOn; if (mOn) music.play().catch(() => {}); else music.pause(); mb.classList.toggle('on', mOn); mb.textContent = mOn ? '🎵 Music on' : '🎵 Music off'; };
+let mOn = false; const setMus = on => { mOn = on; if (mOn) music.play().catch(() => {}); else music.pause(); mb.classList.toggle('on', mOn); mb.textContent = mOn ? '🎵 Music on' : '🎵 Music off'; };
+mb.onclick = () => setMus(!mOn);
+// music zones: on for the opening and squads, off during the missions, back on at the end (the teacher can still switch it)
+let mZone = null; window.musZone = s => { const L = s.dataset.label, z = (L === 'Start' || L === 'Squads') ? 'in' : (L === 'Mission complete' || L === 'Mission report') ? 'end' : 'mid'; if (z !== mZone) { mZone = z; setMus(z !== 'mid'); } };
+setTimeout(() => { const s0 = document.querySelector('.slide.on'); if (s0) musZone(s0); }, 0);
+const kick = () => { if (mOn && music.paused) music.play().catch(() => {}); }; addEventListener('pointerdown', kick); addEventListener('keydown', kick);
 const sndUI = () => { sb.textContent = mute ? '🔇 Sound off' : '🔊 Sound on'; sb.classList.toggle('on', !mute); }; sndUI();
 sb.onclick = () => { mute = !mute; try { localStorage.setItem('spyMute', mute ? '1' : '0'); } catch (e) {} if (mute) hush(); sndUI(); };
 addEventListener('keydown', e => { if ((e.key === 'm' || e.key === 'M') && !e.target.isContentEditable) mb.click(); });
@@ -847,6 +852,10 @@ document.querySelectorAll('.xjoke .crate').forEach(cr => {
   cr._open = () => open(true);
 });
 document.getElementById('ansBtn').addEventListener('click', () => setTimeout(() => { const s = document.querySelector('.slide.on.xjoke'); if (s && document.body.classList.contains('show')) s.querySelector('.crate')._open(); }, 0));
+
+// ---------- squad roll call shows only the squads in play ----------
+function syncSq() { const n = squads().length || 4; document.querySelectorAll('.sqc').forEach((c, i) => c.style.display = i < n ? '' : 'none'); }
+new MutationObserver(syncSq).observe(document.getElementById('teams'), { childList: true }); setTimeout(syncSq, 0);
 // ---------- turns, taps and steals ----------
 const qs = slidesAll.filter(s => s.dataset.wk);
 qs.forEach(s => s.dataset.steal = 0);
@@ -900,7 +909,7 @@ function report(s) { const card = s.querySelector('.wcard'); card.classList.remo
 // ---------- what happens when a slide opens ----------
 const later = (l, ms) => { const s0 = document.querySelector('.slide.on'); setTimeout(() => { if (document.querySelector('.slide.on') === s0) say(l); }, ms); };
 const OPEN = { 'Intel break 1 😎': () => later(['j1q'], 600), 'Intel break 2 😎': () => later(['j2q'], 600), 'Intel break 3 😎': () => later(['j3q'], 600), 'Start': () => { sfx('sfx-power'); later(['mc-intro'], 900); },
-  'Squads': s => { s.classList.add('rolling'); say(['mc-rollcall', 'mc-sq-falcon', 'mc-sq-wolf', 'mc-sq-cobra', 'mc-sq-shark'], () => { s.classList.remove('rolling'); document.querySelectorAll('.sqc').forEach(c => c.classList.remove('lit')); }); },
+  'Squads': s => { syncSq(); s.classList.add('rolling'); say(['mc-rollcall', ...SQ.slice(0, squads().length || 4).map(q => 'mc-sq-' + q)], () => { s.classList.remove('rolling'); document.querySelectorAll('.sqc').forEach(c => c.classList.remove('lit')); }); },
   'Mission rules': () => say(['mc-proof']),
   'Mission 1: Part 5': () => { sfx('sfx-file'); later(['mc-part5', 'a-b5'], 700); },
   'Mission 2: Part 6': () => { sfx('sfx-file'); later(['mc-part6', 'a-b6'], 700); },
@@ -908,7 +917,7 @@ const OPEN = { 'Intel break 1 😎': () => later(['j1q'], 600), 'Intel break 2 �
   'Mission complete': () => { sfx('sfx-complete'); later(['mc-complete'], 1200); },
   'Mission report': s => report(s) };
 function opened(s) {
-  stopTick(); ivReset(s); { const cr = s.querySelector('.xjoke .crate'); if (cr) cr._reset(); } flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+  stopTick(); ivReset(s); if (window.musZone) musZone(s); { const cr = s.querySelector('.xjoke .crate'); if (cr) cr._reset(); } flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
   s.querySelectorAll('.dec').forEach(decrypt);
   squads().forEach(x => x.classList.remove('turn'));
   if (s.dataset.wk) { s.querySelectorAll('.rev').forEach(n => n.classList.remove('rev')); fitHunt(s); s.querySelectorAll('.got,.no').forEach(n => n.classList.remove('got', 'no')); dots(s); s.querySelector('.hnt').classList.remove('iv-go'); s.dataset.steal = 0; showTurn(s, false);
