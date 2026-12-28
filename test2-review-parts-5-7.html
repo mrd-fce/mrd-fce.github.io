@@ -465,9 +465,9 @@ body .xstart ~ * {}
 .slide.hunt{padding:30px 40px 26px}
 .hunt .qq{font-size:40px!important;line-height:1.22;margin:4px 0 14px;max-width:1500px}
 .hunt .hg{display:flex;gap:22px;flex:1;min-height:0}
-.hunt .hl{width:400px;flex:none;padding-bottom:295px;overflow:hidden;display:flex;flex-direction:column}
+.hunt .hl{width:470px;flex:none;padding-bottom:228px;overflow:hidden;display:flex;flex-direction:column}
 .hunt .hr{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;overflow:hidden}
-.ol{display:flex;flex-direction:column;gap:9px;font-size:22px;line-height:1.3}
+.ol{display:flex;flex-direction:column;gap:9px;font-size:26px;line-height:1.28}
 .ol>div{display:flex;gap:10px;align-items:flex-start;background:rgba(10,30,46,.82);border:2px solid var(--line);border-radius:12px;padding:8px 12px;color:#D5E6EF;position:relative;transition:all .35s}
 .ol>div>b{font:800 1.15em Consolas,monospace;color:var(--cy);flex:none;width:1.1em}
 .ol>div>span{flex:1;min-width:0}
@@ -576,6 +576,12 @@ body.show .hunt .why{display:block}
 .gtx span{display:none}.gtx .g0{display:inline;animation:gtP 1.4s ease-in-out infinite}
 @keyframes gtP{50%{opacity:.35}}
 .xgate.scn .g0,.xgate.ok .g0{display:none}.xgate.scn .g1{display:inline}.xgate.ok .g1{display:none}.xgate.ok .g2{display:inline;color:#3CF0A0;text-shadow:0 0 14px #3CF0A0}
+
+/* smaller characters on question slides, so the answers keep a good size */
+body:has(.slide.on.hunt) #cmd img{height:215px}
+body:has(.slide.on.hunt) #ana img{height:210px}
+body:has(.slide.on.hunt) #ana.left{flex-direction:row-reverse;align-items:center;gap:4px}
+body:has(.slide.on.hunt) #ana.left .sb{margin:0 0 60px 0}
 
 /* fit-fix */
 html,body{overflow:hidden}
@@ -911,7 +917,7 @@ function fitHunt(s) { const hr = s.querySelector('.hr'), pt = s.querySelector('.
   let f = 34, v = 24; while (over() && f > 24) pt.style.fontSize = --f + 'px';
   while (over() && v > 18) w.style.setProperty('font-size', --v + 'px', 'important');
   while (over() && f > 18) pt.style.fontSize = --f + 'px';
-  let g = 22; while (hl.scrollHeight > hl.clientHeight + 1 && g > 15) ol.style.fontSize = --g + 'px'; }
+  let g = 26; while (hl.scrollHeight > hl.clientHeight + 1 && g > 23) ol.style.fontSize = --g + 'px'; }
 function dots(s) { const n = s.querySelectorAll('.pt .s.got').length; s.querySelectorAll('.dots i').forEach((d, k) => d.classList.toggle('on', k < n)); return n; }
 document.querySelectorAll('.hunt .pt .s').forEach(d => d.addEventListener('click', () => {
   if (document.body.classList.contains('draw') || document.body.classList.contains('show') || d.classList.contains('got') || d.classList.contains('no')) return;
