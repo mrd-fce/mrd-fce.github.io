@@ -524,7 +524,7 @@ body.show .hunt .why{display:block}
 .qmk{position:absolute;inset:0;z-index:0;pointer-events:none}
 .qmk i{position:absolute;font:900 1em/1 'Segoe UI',Arial,sans-serif;font-style:normal;transform:rotate(var(--r));text-shadow:0 0 18px currentColor,0 0 40px currentColor;animation:qmF 10s ease-in-out infinite alternate}
 @keyframes qmF{to{transform:rotate(calc(var(--r) * -1)) translateY(-26px) scale(1.08)}}
-.crate{width:660px;height:540px;margin:0 auto;cursor:pointer;flex:none}
+.crate{width:660px;height:540px;margin:0 auto;left:40px;cursor:pointer;flex:none}
 .crate .cf{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.6))}
 .crate .cf.on{opacity:1}
 .crate:hover .cf.on{filter:drop-shadow(0 18px 24px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(63,224,208,.45))}
@@ -582,6 +582,12 @@ body:has(.slide.on.hunt) #cmd img{height:300px}
 body:has(.slide.on.hunt) #ana img{height:300px}
 body:has(.slide.on.hunt) #ana.left{flex-direction:row-reverse;align-items:center;gap:4px}
 body:has(.slide.on.hunt) #ana.left .sb{margin:0 0 60px 0}
+
+/* joke slides: nothing in the way, so both characters stand tall */
+body:has(.slide.on.xjoke) #cmd.big img{height:480px}
+body:has(.slide.on.xjoke) #cmd.big .sb{margin:0 0 -30px 210px}
+body:has(.slide.on.xjoke) #ana.big img{height:520px}
+body:has(.slide.on.xjoke) #ana.big .sb{margin:0 60px -24px 0}
 
 /* fit-fix */
 html,body{overflow:hidden}
@@ -800,7 +806,7 @@ let hideT = null;
 function cmdShow(nm) { clearTimeout(hideT); const s = document.querySelector('.slide.on');
   cmd.classList.remove('rt'); if (nm.startsWith('a-') || /^h\d/.test(nm) || /^j\d[qg]$/.test(nm)) { cmd.classList.remove('on'); ana.classList.toggle('left', !!(s && s.classList.contains('hunt'))); ana.classList.toggle('big', !!(s && s.classList.contains('xs'))); ivPose(IPOSE(nm)); ana.classList.add('on'); return; }
   ana.classList.remove('on');
-  cmd.classList.toggle('big', !!(s && s.classList.contains('xs') && !s.classList.contains('xj')));
+  cmd.classList.toggle('big', !!(s && s.classList.contains('xs') && (!s.classList.contains('xj') || s.classList.contains('xjoke'))));
   cmd.querySelector('img').src = 'spy/cmd-' + POSE(nm) + '.png'; cmd.classList.add('on');
   const sq = /mc-sq-(\w+)/.exec(nm); document.querySelectorAll('.sqc').forEach(c => c.classList.toggle('lit', !!sq && c.dataset.sq === sq[1])); }
 function cmdHide() { clearTimeout(hideT); hideT = setTimeout(() => { cmd.classList.remove('on'); ana.classList.remove('on'); }, 350); }
