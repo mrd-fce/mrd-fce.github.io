@@ -77,6 +77,7 @@ body.big{--fs:1.45}
 body.big .card{min-height:70vh}
 @media (max-width:600px){.w{grid-template-columns:52px 1fr 52px;gap:10px}.w .pic{font-size:40px}.know{width:48px;height:48px}.nav{width:48px;height:48px}.card{min-height:320px;padding:20px}.card .word{font-size:40px}.card .mean{font-size:24px}.card .ex{font-size:19px}.prog{margin-left:0}}
 @media print{.top,.row,.know,.cover,.say,#cards{display:none!important}body{background:#fff}.w{box-shadow:none;border:1px solid #999;break-inside:avoid}.w .ex{background:#fff;border:1px solid #ccc}.w .ex b{background:none;text-decoration:underline}.zh{color:#000}}
+.ex .sx{float:right;margin:0 0 4px 8px}
 </style>
 </head>
 <body>
@@ -111,8 +112,15 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const pic = w => w.img ? `<img src="${esc(w.img)}" alt="">` : (w.e || '📘');
+const plainEx = w => String(w.ex).replace(/\*\*/g, '');
 const exHtml = w => esc(w.ex).replace(/\*\*(.+?)\*\*/, '<b>$1</b>');
-function say(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .85; speechSynthesis.speak(u); } catch (e) {} }
+/* Ivy's recorded voice when a word has one (w.a = the word, w.ax = its example); otherwise the device voice */
+const VOX = {}; SETS.forEach(s => s.words.forEach(w => { if (w.a && !VOX[w.w]) VOX[w.w] = w.a; }));
+let vAu = null;
+function tts(t) { try { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .85; speechSynthesis.speak(u); } catch (e) {} }
+function hush() { try { speechSynthesis.cancel(); } catch (e) {} if (vAu) { vAu.pause(); vAu = null; } }
+function play(src, fallback) { hush(); if (!src) return tts(fallback); vAu = new Audio(src); vAu.play().catch(() => tts(fallback)); }
+function say(t) { play(VOX[t], t); }
 const ALL = { id: 'all', name: 'All words', words: SETS.flatMap(s => s.words), pdf: 'word-log.pdf' };
 let known = new Set(JSON.parse(store.get('mrdKnown') || '[]'));
 const saveKnown = () => store.set('mrdKnown', JSON.stringify([...known]));
@@ -139,9 +147,10 @@ function drawList() {
       ${hideMean ? `<button class="cover" data-show="mean">Tap to see the meaning</button>` : ''}
       <div class="mean"${hideMean ? ' hidden' : ''}>${esc(w.en)} · <span class="zh">${esc(w.zh)}</span></div>
       ${hideEx ? `<button class="cover" data-show="ex">Tap to see the example</button>` : ''}
-      <div class="ex"${hideEx ? ' hidden' : ''}>${exHtml(w)}<span class="zh">${esc(w.exzh)}</span></div></div>
+      <div class="ex"${hideEx ? ' hidden' : ''}>${w.ax ? `<button class="say sx" data-ax="${esc(w.ax)}" aria-label="Listen to the example">🔊</button>` : ''}${exHtml(w)}<span class="zh">${esc(w.exzh)}</span></div></div>
     <button class="know${known.has(w.w) ? ' on' : ''}" aria-label="I know it">✓</button></div>`).join('');
   $('list').querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say));
+  $('list').querySelectorAll('[data-ax]').forEach(b => b.onclick = () => play(b.dataset.ax, plainEx(set.words[+b.closest('.w').dataset.k])));
   $('list').querySelectorAll('.cover').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); });
   $('list').querySelectorAll('.know').forEach(b => b.onclick = () => { const row = b.closest('.w'), w = set.words[+row.dataset.k];
     known.has(w.w) ? known.delete(w.w) : known.add(w.w); saveKnown(); b.classList.toggle('on'); row.classList.toggle('known'); progress(); });
@@ -157,8 +166,9 @@ function drawCard() {
   if (!d.length) { $('card').innerHTML = `<div class="empty">🎉 You know all these words!</div>`; $('count').textContent = ''; progress(); return; }
   ci = Math.max(0, Math.min(ci, d.length - 1)); const w = d[ci];
   $('card').innerHTML = `<div class="pic">${pic(w)}</div><div class="word">${esc(w.w)} ${known.has(w.w) ? '<span style="color:var(--green)">✓</span>' : ''}</div><div class="type">${esc(w.t)}</div>
-    <div class="back"><div class="mean">${esc(w.en)}</div><div class="zh zhb">${esc(w.zh)}</div><div class="ex" style="margin:12px auto 0">${exHtml(w)}<span class="zh">${esc(w.exzh)}</span></div></div>
+    <div class="back"><div class="mean">${esc(w.en)}</div><div class="zh zhb">${esc(w.zh)}</div><div class="ex" style="margin:12px auto 0">${w.ax ? `<button class="say sx" data-ax="${esc(w.ax)}" aria-label="Listen to the example">🔊</button>` : ''}${exHtml(w)}<span class="zh">${esc(w.exzh)}</span></div></div>
     <div class="tap">Tap the card to flip</div>`;
+  $('card').querySelectorAll('[data-ax]').forEach(b => b.onclick = e => { e.stopPropagation(); play(b.dataset.ax, plainEx(w)); });
   $('count').textContent = `${ci + 1} / ${d.length}`; progress();
 }
 function flip() { const c = $('card'); c.classList.toggle('flip'); if (c.classList.contains('flip')) { const d = deck(); if (d[ci]) say(d[ci].w); } }

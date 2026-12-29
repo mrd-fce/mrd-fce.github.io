@@ -14,7 +14,9 @@ const SETS = [
    "zh": "表揚；認可",
    "ex": "Jay got **recognition** for his science project: his photo went on the school website.",
    "exzh": "Jay 的科學專題得到表揚：他的照片登上了學校網站。",
-   "e": "🏅"
+   "e": "🏅",
+   "a": "words/t9p7/recognition.mp3",
+   "ax": "words/t9p7/recognition-ex.mp3"
   },
   {
    "w": "celebrity",
@@ -23,7 +25,9 @@ const SETS = [
    "zh": "名人",
    "ex": "A **celebrity** visited Taipei 101, and fans took hundreds of photos.",
    "exzh": "一位名人參觀台北101，粉絲拍了好幾百張照片。",
-   "e": "⭐"
+   "e": "⭐",
+   "a": "words/t9p7/celebrity.mp3",
+   "ax": "words/t9p7/celebrity-ex.mp3"
   },
   {
    "w": "consent",
@@ -32,7 +36,9 @@ const SETS = [
    "zh": "同意；許可",
    "ex": "You need your parents' **consent** to go on the school trip.",
    "exzh": "你需要父母同意才能參加校外教學。",
-   "e": "✅"
+   "e": "✅",
+   "a": "words/t9p7/consent.mp3",
+   "ax": "words/t9p7/consent-ex.mp3"
   },
   {
    "w": "local authority",
@@ -41,7 +47,9 @@ const SETS = [
    "zh": "地方政府",
    "ex": "The **local authority** built a new park near our school.",
    "exzh": "地方政府在我們學校附近蓋了一座新公園。",
-   "e": "🏛️"
+   "e": "🏛️",
+   "a": "words/t9p7/local-authority.mp3",
+   "ax": "words/t9p7/local-authority-ex.mp3"
   },
   {
    "w": "outcome",
@@ -50,7 +58,9 @@ const SETS = [
    "zh": "結果",
    "ex": "We were nervous about the game, but the **outcome** was great: we won!",
    "exzh": "我們對比賽很緊張，但結果很棒：我們贏了！",
-   "e": "🎯"
+   "e": "🎯",
+   "a": "words/t9p7/outcome.mp3",
+   "ax": "words/t9p7/outcome-ex.mp3"
   },
   {
    "w": "expert",
@@ -59,7 +69,9 @@ const SETS = [
    "zh": "專家",
    "ex": "My uncle is a computer **expert**, so he fixed my laptop in five minutes.",
    "exzh": "我叔叔是電腦專家，所以他五分鐘就修好我的筆電。",
-   "e": "🧠"
+   "e": "🧠",
+   "a": "words/t9p7/expert.mp3",
+   "ax": "words/t9p7/expert-ex.mp3"
   },
   {
    "w": "fulfill",
@@ -68,7 +80,9 @@ const SETS = [
    "zh": "實現；滿足",
    "ex": "Seeing snow in Japan **fulfilled** my little sister's dream.",
    "exzh": "在日本看到雪，實現了我妹妹的夢想。",
-   "e": "🌠"
+   "e": "🌠",
+   "a": "words/t9p7/fulfill.mp3",
+   "ax": "words/t9p7/fulfill-ex.mp3"
   },
   {
    "w": "desire",
@@ -77,7 +91,9 @@ const SETS = [
    "zh": "渴望",
    "ex": "After a long, hot P.E. class, I have a strong **desire** for bubble tea.",
    "exzh": "上完又久又熱的體育課，我超想喝珍珠奶茶。",
-   "e": "💭"
+   "e": "💭",
+   "a": "words/t9p7/desire.mp3",
+   "ax": "words/t9p7/desire-ex.mp3"
   },
   {
    "w": "relative",
@@ -86,7 +102,9 @@ const SETS = [
    "zh": "親戚",
    "ex": "At Lunar New Year, all my **relatives** come to Grandma's house.",
    "exzh": "過農曆新年時，我所有的親戚都會來奶奶家。",
-   "e": "👨‍👩‍👧"
+   "e": "👨‍👩‍👧",
+   "a": "words/t9p7/relative.mp3",
+   "ax": "words/t9p7/relative-ex.mp3"
   },
   {
    "w": "career",
@@ -95,7 +113,9 @@ const SETS = [
    "zh": "職業；事業",
    "ex": "My cousin wants a **career** as a doctor, so she studies every night.",
    "exzh": "我表姊想當醫生，所以她每天晚上都在讀書。",
-   "e": "💼"
+   "e": "💼",
+   "a": "words/t9p7/career.mp3",
+   "ax": "words/t9p7/career-ex.mp3"
   },
   {
    "w": "unexpected",
@@ -104,7 +124,9 @@ const SETS = [
    "zh": "意外的",
    "ex": "We got an **unexpected** day off because of the typhoon!",
    "exzh": "因為颱風，我們意外放了一天假！",
-   "e": "😮"
+   "e": "😮",
+   "a": "words/t9p7/unexpected.mp3",
+   "ax": "words/t9p7/unexpected-ex.mp3"
   },
   {
    "w": "inspire",
@@ -113,7 +135,9 @@ const SETS = [
    "zh": "激勵；啟發",
    "ex": "An Olympic swimmer **inspired** me to join the swim team.",
    "exzh": "一位奧運游泳選手激勵我加入游泳隊。",
-   "e": "💡"
+   "e": "💡",
+   "a": "words/t9p7/inspire.mp3",
+   "ax": "words/t9p7/inspire-ex.mp3"
   }
  ]
 },
