@@ -1,6 +1,123 @@
 /* ===== Mr. D's word lists. Add each new set at the TOP. Used by the Word Log and the Word Game. ===== */
 const SETS = [
 {
+ "id": "t9p7",
+ "name": "Code words",
+ "sub": "Thursday 12/31 · Test 9 Part 7",
+ "color": "#0F5E6B",
+ "pdf": "word-log-test9-part7.pdf",
+ "words": [
+  {
+   "w": "recognition",
+   "t": "noun",
+   "en": "praise from people for something good you did",
+   "zh": "表揚；認可",
+   "ex": "Jay got **recognition** for his science project: his photo went on the school website.",
+   "exzh": "Jay 的科學專題得到表揚：他的照片登上了學校網站。",
+   "e": "🏅"
+  },
+  {
+   "w": "celebrity",
+   "t": "noun",
+   "en": "a famous person, like a movie star or a singer",
+   "zh": "名人",
+   "ex": "A **celebrity** visited Taipei 101, and fans took hundreds of photos.",
+   "exzh": "一位名人參觀台北101，粉絲拍了好幾百張照片。",
+   "e": "⭐"
+  },
+  {
+   "w": "consent",
+   "t": "noun",
+   "en": "saying yes, so someone is allowed to do something",
+   "zh": "同意；許可",
+   "ex": "You need your parents' **consent** to go on the school trip.",
+   "exzh": "你需要父母同意才能參加校外教學。",
+   "e": "✅"
+  },
+  {
+   "w": "local authority",
+   "t": "noun",
+   "en": "the group of people who run a city or town",
+   "zh": "地方政府",
+   "ex": "The **local authority** built a new park near our school.",
+   "exzh": "地方政府在我們學校附近蓋了一座新公園。",
+   "e": "🏛️"
+  },
+  {
+   "w": "outcome",
+   "t": "noun",
+   "en": "what happens at the end; the result",
+   "zh": "結果",
+   "ex": "We were nervous about the game, but the **outcome** was great: we won!",
+   "exzh": "我們對比賽很緊張，但結果很棒：我們贏了！",
+   "e": "🎯"
+  },
+  {
+   "w": "expert",
+   "t": "noun",
+   "en": "a person who knows a lot about one thing",
+   "zh": "專家",
+   "ex": "My uncle is a computer **expert**, so he fixed my laptop in five minutes.",
+   "exzh": "我叔叔是電腦專家，所以他五分鐘就修好我的筆電。",
+   "e": "🧠"
+  },
+  {
+   "w": "fulfill",
+   "t": "verb",
+   "en": "to make a wish or a dream come true",
+   "zh": "實現；滿足",
+   "ex": "Seeing snow in Japan **fulfilled** my little sister's dream.",
+   "exzh": "在日本看到雪，實現了我妹妹的夢想。",
+   "e": "🌠"
+  },
+  {
+   "w": "desire",
+   "t": "noun",
+   "en": "a strong wish for something",
+   "zh": "渴望",
+   "ex": "After a long, hot P.E. class, I have a strong **desire** for bubble tea.",
+   "exzh": "上完又久又熱的體育課，我超想喝珍珠奶茶。",
+   "e": "💭"
+  },
+  {
+   "w": "relative",
+   "t": "noun",
+   "en": "a person in your family, like a cousin or an aunt",
+   "zh": "親戚",
+   "ex": "At Lunar New Year, all my **relatives** come to Grandma's house.",
+   "exzh": "過農曆新年時，我所有的親戚都會來奶奶家。",
+   "e": "👨‍👩‍👧"
+  },
+  {
+   "w": "career",
+   "t": "noun",
+   "en": "the job you do for many years of your life",
+   "zh": "職業；事業",
+   "ex": "My cousin wants a **career** as a doctor, so she studies every night.",
+   "exzh": "我表姊想當醫生，所以她每天晚上都在讀書。",
+   "e": "💼"
+  },
+  {
+   "w": "unexpected",
+   "t": "adjective",
+   "en": "surprising; you didn't think it would happen",
+   "zh": "意外的",
+   "ex": "We got an **unexpected** day off because of the typhoon!",
+   "exzh": "因為颱風，我們意外放了一天假！",
+   "e": "😮"
+  },
+  {
+   "w": "inspire",
+   "t": "verb",
+   "en": "to give you the idea and the wish to do something",
+   "zh": "激勵；啟發",
+   "ex": "An Olympic swimmer **inspired** me to join the swim team.",
+   "exzh": "一位奧運游泳選手激勵我加入游泳隊。",
+   "e": "💡"
+  }
+ ]
+},
+{
  "id": "w4",
  "name": "Week 4 words",
  "sub": "Test 2 · Parts 1–4 · Monday 12/21",

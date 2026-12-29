@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operation: Midnight · Test 9 Part 7</title><link rel="icon" type="image/png" href="mrd-icon.png">
+<style>
+/* VOICE: calm exam-room clarity, big enough for the back row
+   IDEA: taking the test together, one gap at a time
+   PICTURE: the sentence with its gap, very large, center stage
+   COLOUR and TYPE: navy, yellow answer highlight, coral part tags; Arial
+   LAYOUT: fixed 1600x900 stage, toolbar below, full-text overlay on demand */
+:root{--navy:#14324A;--ink:#1E2B38;--yel:#FFC845;--coral:#F2665A;--teal:#1F9E89;--pale:#EDF3F7;--bg:#0b1118}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;font-family:Arial,Helvetica,sans-serif}
+#wrap{position:absolute;inset:0 0 60px 0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1600px;height:900px;transform-origin:center center;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5);overflow:hidden}
+.slide{position:absolute;inset:0;padding:40px 64px 92px;color:var(--ink);opacity:0;transition:opacity .3s;pointer-events:none;font-size:36px;line-height:1.4;display:flex;flex-direction:column}
+.slide.on{opacity:1;pointer-events:auto}
+.slide.dark{background:var(--navy);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.kick{font-size:26px;font-weight:700;color:#5B6B7A}.dark .kick{color:var(--yel)}
+.tag{font-size:26px;font-weight:700;background:var(--coral);color:#fff;padding:8px 24px;border-radius:999px}
+h1{font-size:72px;margin:0 0 30px;color:var(--navy);line-height:1.1}.dark h1{color:#fff;font-size:88px}
+.lead{font-size:40px;margin:0 0 30px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:#234A68;border-radius:18px;padding:26px 30px;font-size:34px;font-weight:700;color:#fff}
+.card span{display:block;font-size:28px;font-weight:400;color:#C9D8E4;margin-top:6px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10px}
+.how div{background:var(--pale);border-radius:16px;padding:24px;font-size:32px}
+.how b{display:flex;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;align-items:center;justify-content:center;margin-bottom:12px}
+.rules{font-size:34px;margin:0;padding-left:40px}.rules li{margin-bottom:14px}
+.ctx{background:var(--pale);border-radius:20px;padding:36px 44px;font-size:56px;line-height:1.5;margin-bottom:30px}
+.ctx.sm{font-size:40px}
+.gap{display:inline-block;min-width:230px;border-bottom:4px solid var(--navy);text-align:center;font-weight:700;color:var(--navy);padding:0 10px;line-height:1.2}
+.gap .n{font-size:.7em;color:var(--coral)}.gap .fill{display:none;color:var(--teal)}
+body.show .gap .n{display:none}body.show .gap .fill{display:inline}
+.clue{border-radius:6px;transition:background .3s}
+.clue{background:#FFE98A;box-shadow:0 0 0 4px #FFE98A}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.opt{border:3px solid #C9D5DE;border-radius:16px;padding:24px 16px;font-size:48px;font-weight:700;text-align:center;color:var(--navy);background:#fff}
+.opt b{color:var(--coral);margin-right:10px}
+body.show .opt.ok{background:var(--yel);border-color:#E0A800}
+body.show .opt:not(.ok){opacity:.45}
+.word{display:inline-block;background:var(--navy);color:#fff;font-weight:700;letter-spacing:3px;padding:12px 34px;border-radius:14px;font-size:56px}
+.row{display:flex;align-items:center;gap:24px;margin-bottom:24px;font-size:40px;font-weight:700;color:var(--navy)}
+.first{font-size:48px;margin:0 0 22px}
+.why{visibility:hidden;margin-top:auto;background:#FFF6D6;border:3px solid var(--yel);border-radius:18px;padding:22px 30px;font-size:40px;line-height:1.35}
+.why b{color:var(--navy)}
+body.show .why{visibility:visible}
+.track{display:flex;gap:10px;position:absolute;right:64px;bottom:22px}
+.track i{width:44px;height:44px;border-radius:50%;background:var(--pale);color:#7A8794;font:700 20px Arial;display:flex;align-items:center;justify-content:center;font-style:normal}
+.track i.cur{background:var(--navy);color:#fff}
+.hint{position:absolute;left:64px;bottom:30px;font-size:22px;color:#8A97A3}
+body.show .hint{visibility:hidden}
+.full{font-size:31px;line-height:1.6;background:var(--pale);border-radius:18px;padding:28px 34px}
+.full p{margin:0 0 14px}
+.full .gn{font-weight:700;color:var(--coral)}
+.pwords{display:grid;grid-template-columns:1fr 290px;gap:24px}
+.wlist{background:var(--navy);color:#fff;border-radius:18px;padding:24px;font-size:28px;font-weight:700;letter-spacing:1px;line-height:1.9}
+.wlist span{color:var(--yel);margin-right:10px}
+#textov{position:absolute;inset:0;background:rgba(11,17,24,.96);z-index:4;display:none;padding:40px 64px;overflow:auto;color:#fff}
+#textov.on{display:block}
+#textov h2{font-size:34px;margin:0 0 18px;color:var(--yel)}
+#textov .full{background:#fff;color:var(--ink)}
+canvas{position:absolute;inset:0;width:1600px;height:900px;pointer-events:none;z-index:5}
+body.draw canvas{pointer-events:auto;cursor:crosshair}
+canvas,body.draw #stage{touch-action:none;-ms-touch-action:none;user-select:none;-webkit-user-select:none}
+#bar{position:absolute;left:0;right:0;bottom:0;height:60px;background:var(--navy);display:flex;align-items:center;gap:6px;padding:0 10px;overflow-x:auto}
+#bar button,#bar select{height:44px;min-width:44px;padding:0 12px;border:0;border-radius:8px;background:#234A68;color:#fff;font:600 15px Arial,sans-serif;cursor:pointer;flex:none}
+#bar button.on{outline:3px solid var(--yel)}
+#bar button:focus-visible{outline:3px solid var(--yel)}
+#count{color:#fff;font:600 15px Arial;margin:0 6px;white-space:nowrap}
+.sw{width:22px;height:22px;border-radius:50%;display:inline-block;vertical-align:middle;border:2px solid #fff}
+.sep{width:1px;height:30px;background:#3b5f7c;margin:0 4px;flex:none}
+
+#score{position:absolute;left:0;right:0;top:0;height:84px;background:#0b1118;display:none;align-items:center;gap:10px;padding:0 12px;overflow-x:auto}
+body.teams #score{display:flex}
+body.teams #wrap{top:84px}
+#teams{display:flex;gap:10px;flex:1}
+.team{display:flex;align-items:center;gap:8px;border-radius:12px;padding:6px 10px;color:#fff;flex:1;min-width:170px;justify-content:space-between;transition:transform .15s,box-shadow .15s}
+.team .tn{font:700 18px Arial,sans-serif;outline:none;max-width:110px;overflow:hidden;white-space:nowrap}
+.team .pts{font:700 40px Arial,sans-serif;min-width:52px;text-align:center}
+.team button{width:44px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.28);color:#fff;font:700 26px Arial,sans-serif;cursor:pointer;flex:none}
+.team.pick{box-shadow:0 0 0 5px #fff;transform:scale(1.06)}
+.team.bump .pts{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.5)}}
+.sctl{display:flex;gap:6px;flex:none}
+.sctl button,.sctl select{height:44px;border:0;border-radius:8px;background:#234A68;color:#fff;font:600 15px Arial,sans-serif;padding:0 12px;cursor:pointer}
+#timer{position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:5;display:none;background:var(--navy);color:#fff;font:700 64px Arial,sans-serif;padding:6px 44px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer}
+#timer.on{display:block}
+#timer.low,#timer.up{background:var(--coral)}
+#timer.up{animation:pulse .6s 3}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.12)}}
+.bank{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.bank span{border:3px solid #C9D5DE;border-radius:12px;padding:6px 22px;font-size:34px;font-weight:700;color:var(--navy);background:#fff}
+body.show .bank span.used{background:var(--yel);border-color:#E0A800}
+.hintline{font-size:34px;color:#5B6B7A;font-style:italic;font-weight:400;margin-left:14px}
+.clueline{font-size:36px;color:#5B6B7A;font-style:italic;margin:-10px 0 24px 8px}
+.ex0{font-weight:700;text-decoration:underline}
+
+.q5{display:grid;grid-template-columns:44% 1fr;gap:34px;align-items:start}
+.qq{font-size:38px;font-weight:700;color:var(--navy);margin:0 0 18px;line-height:1.28}
+.olist{display:flex;flex-direction:column;gap:12px}
+.olist div{border:3px solid #C9D5DE;border-radius:14px;padding:10px 16px;font-size:28px;background:#fff;line-height:1.28}
+.olist div b{color:var(--coral);margin-right:8px}
+body.show .olist div.ok{background:var(--yel);border-color:#E0A800}
+body.show .olist div:not(.ok){opacity:.38}
+.para{background:var(--pale);border-radius:18px;padding:22px 28px;font-size:30px;line-height:1.5}
+.pf{border-radius:6px;transition:background .3s}
+body.show .pf{background:#FFE98A;box-shadow:0 0 0 4px #FFE98A}
+.why.sm{font-size:34px;padding:16px 26px}
+.ctx6{background:var(--pale);border-radius:20px;padding:28px 38px;font-size:38px;line-height:1.5}
+.g6{display:inline-block;border:3px dashed #9AAAB8;border-radius:12px;padding:0 18px;color:var(--coral);font-weight:700;min-width:140px;text-align:center}
+.g6 .f{display:none}
+body.show .g6{display:inline;border:0;padding:0;color:#11705F;font-weight:600;font-style:italic}
+body.show .g6 .n{display:none}
+body.show .g6 .f{display:inline}
+.chips{display:flex;gap:14px;justify-content:center;margin:24px 0 0}
+.chips span{width:70px;height:70px;border-radius:14px;border:3px solid #C9D5DE;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;color:var(--navy);background:#fff}
+body.show .chips span.ok{background:var(--yel);border-color:#E0A800}
+body.show .chips span:not(.ok){opacity:.35}
+.q7{font-size:52px;line-height:1.3;color:var(--ink);margin:10px 0 30px}
+.q7 b{color:var(--navy)}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.people div{border:3px solid #C9D5DE;border-radius:16px;padding:16px;font-size:40px;font-weight:700;text-align:center;color:var(--navy);background:#fff}
+.people div b{color:var(--coral);margin-right:10px}
+body.show .people div.ok{background:var(--yel);border-color:#E0A800}
+body.show .people div:not(.ok){opacity:.35}
+.quote{visibility:hidden;margin-top:26px;background:var(--pale);border-left:8px solid var(--teal);border-radius:12px;padding:18px 26px;font-size:32px;line-height:1.5;font-style:italic}
+.quote .who{font-style:normal;font-weight:700;color:var(--teal);margin-right:10px}
+body.show .quote{visibility:visible}
+.p6{display:grid;grid-template-columns:47% 1fr;gap:30px;align-items:start}
+.p6 .ctx6{font-size:31px;padding:22px 28px;line-height:1.45}
+.o6{gap:9px}
+.o6 div{display:flex;align-items:baseline;gap:10px;font-size:27px;padding:9px 16px;line-height:1.22}
+.o6 div span{flex:1}
+.o6 div.used{opacity:.35;background:#F4F6F8;border-style:dashed}
+.o6 div.used span{text-decoration:line-through}
+.o6 .u{font-style:normal;font-size:17px;font-weight:700;color:#5B6B7A;background:#E3E9EE;border-radius:999px;padding:2px 9px}
+.o6 .pf{background:transparent!important;box-shadow:none!important}
+body.show .o6 div.ok .pf{background:#FFE98A!important;box-shadow:0 0 0 3px #FFE98A!important}
+body.show .o6 div.used{opacity:.2}
+.people div small{display:block;font-size:24px;font-weight:600;color:#5B6B7A;margin-top:6px}
+body.show .people div.ok small{color:var(--navy)}
+.meet{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mt{display:flex;gap:20px;align-items:center;background:var(--pale);border-radius:20px;padding:22px 26px}
+.mi{font-size:72px;line-height:1}
+.mn{font-size:40px;font-weight:700;color:var(--navy)}
+.mn b{color:var(--coral);margin-right:6px}
+.ms{font-size:29px;line-height:1.4;margin-top:6px;color:var(--ink)}
+.full h3{margin:18px 0 6px;color:var(--navy);font-size:30px}
+.full .gx{font-weight:700;color:var(--coral)}
+.wtk{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.wtk div{background:var(--pale);border-radius:16px;padding:12px 24px;display:grid;grid-template-columns:1fr auto;row-gap:0}
+.wtk b{font-size:42px;color:var(--navy)}
+.wtk span{font-size:30px;color:#3D4B58;grid-column:1/3}
+.wtk i{font-style:normal;font-size:38px;color:var(--teal);font-weight:700;grid-row:1;grid-column:2;align-self:center}
+#wordov{position:absolute;inset:0;background:#0b1118;z-index:4;display:none;padding:50px 70px;color:#fff}
+#wordov.on{display:block}
+#wordov h2{color:var(--yel);font-size:40px;margin:0 0 26px}
+#wordov table{border-collapse:collapse;width:100%}
+#wordov td{padding:16px 18px;border-bottom:2px solid #2A3A4A;font-size:38px;vertical-align:baseline}
+#wordov td.w{font-weight:700;color:#fff;white-space:nowrap;font-size:46px}
+#wordov td.m{color:#D8E2EA}
+#wordov td.z{color:var(--yel);font-weight:700;white-space:nowrap}
+
+/* ---------- base: dark mission screen ---------- */
+:root{--cy:#3FE0D0;--cy2:#1BA8B8;--ok:#3CF0A0;--bad:#FF4D5E;--amb:#FFC24A;--glass:rgba(8,26,40,.78);--line:rgba(63,224,208,.38)}
+body{background:#02070c}
+#stage{background:#040b13;font-family:'Segoe UI',Arial,Helvetica,sans-serif}
+.slide{background:#06111c url(spy/bg.jpg) center/cover;color:#DCEBF3;font-family:'Segoe UI',Arial,sans-serif;transition:opacity .25s}
+.slide::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(6,20,32,.55),rgba(2,8,14,.92) 75%);pointer-events:none;z-index:-1}
+.slide.on{animation:sIn .6s cubic-bezier(.2,.9,.3,1)}
+@keyframes sIn{0%{opacity:0;transform:scale(1.035);filter:blur(7px) brightness(1.8) saturate(.4)}55%{filter:blur(0) brightness(1.25)}100%{opacity:1;transform:none;filter:none}}
+.slide.dark{background:#06111c url(spy/bg.jpg) center/cover}
+h1{color:#fff;text-transform:uppercase;letter-spacing:2px;text-shadow:0 0 22px rgba(63,224,208,.55)}
+.top{margin-bottom:22px}
+.top .kick{font:700 18px Consolas,'Courier New',monospace;letter-spacing:3px;color:rgba(63,224,208,.55)}
+.tag{background:rgba(63,224,208,.12);color:var(--cy);border:2px solid var(--cy);box-shadow:0 0 16px rgba(63,224,208,.45),inset 0 0 12px rgba(63,224,208,.2);text-transform:uppercase;letter-spacing:2px;display:flex;align-items:center;gap:10px;font-size:24px}
+.tag::before{content:"";width:12px;height:12px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;animation:blink 1.1s infinite}
+.tag img{height:42px;margin:-8px 0}
+@keyframes blink{50%{opacity:.2}}
+.track,.hint{display:none!important}
+/* ---------- panels ---------- */
+.para,.ctx6,.quote,.full,.mt{background:var(--glass)!important;border:2px solid var(--line);box-shadow:0 0 24px rgba(63,224,208,.12),inset 0 0 30px rgba(63,224,208,.05);color:#E4F1F7}
+.para,.ctx6{position:relative;overflow:hidden}
+.qq,.q7{color:#fff!important}
+.q7 b,.qq b{color:var(--cy)!important}
+.olist div,.people div{background:rgba(10,30,46,.85)!important;border:2px solid rgba(120,170,200,.35)!important;color:#E4F1F7!important;cursor:pointer;transition:transform .15s,box-shadow .2s,border-color .2s,opacity .3s,filter .3s}
+.olist div:hover,.people div:hover{border-color:var(--cy)!important;box-shadow:0 0 18px rgba(63,224,208,.45);transform:translateY(-2px)}
+.olist div b,.people div b{color:var(--cy)!important;text-shadow:0 0 10px rgba(63,224,208,.7)}
+.people div small{color:#93AFC0!important}
+body.show .olist div.ok,body.show .people div.ok{background:rgba(20,90,60,.85)!important;border-color:var(--ok)!important;box-shadow:0 0 0 3px rgba(60,240,160,.35),0 0 34px rgba(60,240,160,.55)!important;color:#fff!important;animation:okPop .5s}
+body.show .people div.ok small{color:#C9FFE6!important}
+@keyframes okPop{40%{transform:scale(1.05)}}
+body.show .olist div:not(.ok),body.show .people div:not(.ok){opacity:.28}
+.o6 div.used{opacity:.25!important;cursor:default}
+.nope{opacity:.3!important;filter:grayscale(1);border-color:var(--bad)!important;box-shadow:0 0 20px rgba(255,77,94,.5)!important;animation:nope .5s;text-decoration:line-through;cursor:default!important}
+@keyframes nope{0%,100%{transform:translateX(0)}15%{transform:translateX(-16px)}30%{transform:translateX(14px)}45%{transform:translateX(-10px)}60%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.pf{transition:background .4s,box-shadow .4s,color .4s}
+body.show .pf{background:rgba(63,224,208,.22)!important;box-shadow:0 0 0 3px rgba(63,224,208,.55),0 0 18px rgba(63,224,208,.5)!important;color:#fff;border-radius:6px}
+body.show .o6 div.ok .pf{background:rgba(63,224,208,.25)!important;box-shadow:0 0 0 3px rgba(63,224,208,.5)!important}
+.why{background:rgba(40,28,6,.85)!important;border:2px solid var(--amb)!important;color:#FFF3D6!important;box-shadow:0 0 26px rgba(255,194,74,.35)}
+.why b{color:var(--amb)!important}
+.why::before{content:"INTEL ▸ ";font:700 .7em Consolas,monospace;letter-spacing:2px;color:var(--amb)}
+body.show .why{animation:slideUp .45s}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}}
+.quote{border-left:8px solid var(--cy)!important}
+.quote .who{color:var(--cy)!important}
+.g6{border-color:var(--cy)!important;color:var(--cy)!important;box-shadow:0 0 12px rgba(63,224,208,.45);animation:gapGlow 1.6s infinite}
+@keyframes gapGlow{50%{box-shadow:0 0 26px rgba(63,224,208,.8)}}
+body.show .g6{color:var(--ok)!important;box-shadow:none;animation:none}
+.o6 .u{background:#173246!important;color:#93AFC0!important}
+.mn{color:#fff!important}.mn b{color:var(--cy)!important}.ms{color:#BFD3DF!important}
+#textov{background:rgba(2,8,14,.97)}#textov h2{color:var(--cy)}
+#textov .full{color:#E4F1F7}#textov .full h3{color:var(--cy)}
+/* scan sweep when the proof is shown */
+.scan::after{content:"";position:absolute;left:0;right:0;top:-30%;height:30%;background:linear-gradient(180deg,transparent,rgba(63,224,208,.35),transparent);animation:sweep 1.1s ease-in-out;pointer-events:none}
+@keyframes sweep{to{top:110%}}
+/* ---------- big mission slides ---------- */
+.xs{padding:56px 80px 80px}
+.xs:not(.xj){padding-left:500px}
+.xk{font:700 22px Consolas,'Courier New',monospace;letter-spacing:4px;color:var(--cy);text-shadow:0 0 10px rgba(63,224,208,.7);margin-bottom:18px}
+.xk::after{content:"▌";animation:blink .9s infinite;margin-left:6px}
+.xt{font-size:92px;line-height:1.02;margin:0 0 22px;font-weight:800}
+.xt span{color:var(--cy);text-shadow:0 0 30px rgba(63,224,208,.8)}
+.xsub{font-size:36px;color:#BFD3DF;margin:0 0 34px;letter-spacing:1px}
+.xmis{display:flex;gap:22px;width:1000px}
+.xmis div{flex:1;background:var(--glass);border:2px solid var(--line);border-radius:14px;padding:18px 22px;font-size:32px;font-weight:700;color:#fff;box-shadow:0 0 20px rgba(63,224,208,.15);animation:rise .6s backwards}
+.xmis div:nth-child(2){animation-delay:.15s}.xmis div:nth-child(3){animation-delay:.3s}
+.xmis b{display:block;font:700 26px Consolas,monospace;color:var(--cy);margin-bottom:4px}
+.xmis small{display:block;font-size:24px;font-weight:400;color:#93AFC0}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.xfold{position:absolute;left:70px;top:90px;width:340px;transform:rotate(-6deg);filter:drop-shadow(0 20px 30px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(63,224,208,.25));animation:fold 1s cubic-bezier(.2,1.4,.4,1) backwards,float 5s ease-in-out 1s infinite}
+.xfold.sm{width:280px;top:70px;left:80px}
+@keyframes fold{from{opacity:0;transform:translateY(-80px) rotate(-14deg) scale(.7)}}
+@keyframes float{50%{transform:rotate(-4deg) translateY(-10px)}}
+.xstamp{position:absolute;right:130px;bottom:130px;font:900 54px Impact,'Arial Black',sans-serif;letter-spacing:6px;color:var(--bad);border:6px solid var(--bad);padding:4px 22px;border-radius:10px;transform:rotate(-10deg);opacity:.85;text-shadow:0 0 14px rgba(255,77,94,.6);box-shadow:0 0 18px rgba(255,77,94,.4);animation:stamp .5s .9s cubic-bezier(.3,1.6,.5,1) backwards;z-index:2}
+.xstamp.ok{color:var(--ok);border-color:var(--ok);text-shadow:0 0 14px rgba(60,240,160,.7);box-shadow:0 0 18px rgba(60,240,160,.5);top:auto;bottom:150px;right:160px}
+@keyframes stamp{from{opacity:0;transform:rotate(-10deg) scale(2.6)}}
+.xtick{position:absolute;left:0;right:0;bottom:0;height:52px;background:rgba(63,224,208,.1);border-top:2px solid var(--line);overflow:hidden;font:600 22px Consolas,monospace;color:var(--cy);display:flex;align-items:center}
+.xtick span{flex:none;white-space:nowrap;padding-left:100%;animation:tick 38s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+.sqrow{display:flex;gap:20px;justify-content:flex-start;margin-top:10px;max-width:1000px}
+.sqc{width:235px;text-align:center;padding:16px;border-radius:20px;border:2px solid transparent;transition:all .3s;opacity:.55;filter:saturate(.6)}
+.sqc img{width:190px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+.sqc b{display:block;font-size:40px;letter-spacing:4px;color:#fff;margin-top:6px}
+.sqc.lit,.xs:not(.rolling) .sqc{opacity:1;filter:none}
+.sqc.lit{border-color:var(--cy);background:rgba(63,224,208,.1);box-shadow:0 0 40px rgba(63,224,208,.5);transform:scale(1.08)}
+.ranks{display:flex;align-items:center;justify-content:flex-start;gap:26px;margin-top:30px;max-width:1000px;padding-left:120px}
+.ranks div{text-align:center}.ranks img{height:110px;filter:drop-shadow(0 0 12px rgba(255,255,255,.2))}
+.ranks b{display:block;font-size:30px;color:#fff}.ranks small{font-size:22px;color:#93AFC0}
+.ranks i{font-style:normal;color:var(--cy);font-size:34px}
+.xsteps{display:flex;gap:22px;margin:20px 0 34px;max-width:1000px}
+.xsteps div{flex:1;background:var(--glass);border:2px solid var(--line);border-radius:18px;padding:22px 24px;font-size:36px;font-weight:700;color:#fff;animation:rise .6s backwards}
+.xsteps div:nth-child(2){animation-delay:.2s}.xsteps div:nth-child(3){animation-delay:.4s}
+.xsteps b{display:flex;width:62px;height:62px;border-radius:50%;border:3px solid var(--cy);color:var(--cy);align-items:center;justify-content:center;margin-bottom:14px;box-shadow:0 0 16px rgba(63,224,208,.5)}
+.xsteps span{font-size:32px;font-weight:400;color:#BFD3DF}.xsteps em{font-style:normal;color:var(--cy);font-weight:700}
+.xnote{font-size:30px;color:#BFD3DF;margin-top:auto;max-width:980px}.xnote b{color:var(--cy)}
+.xtips{font-size:38px;padding-left:44px;max-width:960px;margin:10px 0}.xtips li{margin-bottom:16px}.xtips li::marker{color:var(--cy)}
+.xtips b{color:var(--cy)}
+.xb .meet{width:980px;gap:16px}
+.xb .mt{padding:14px 18px;gap:14px}.xb .mi{font-size:56px}.xb .mn{font-size:34px}.xb .ms{font-size:25px}
+.xj .jq{font-size:64px;font-weight:700;color:#fff;margin:40px 0 40px;max-width:1360px;line-height:1.25}
+.xj .ja{margin-top:0;font-size:64px;text-align:center;padding:30px}
+.xj .ja::before{content:"DECODED ▸ "}
+.slide[data-label="Mission report"] .xt{font-size:68px}
+.win{display:flex;justify-content:flex-start;margin-top:20px;max-width:1000px}
+.wcard{display:flex;align-items:center;gap:36px;padding:22px 40px;border-radius:24px;background:var(--glass);border:3px solid var(--cy);box-shadow:0 0 60px rgba(63,224,208,.45);opacity:0;transform:scale(.6)}
+.wcard.on{opacity:1;transform:none;transition:all .7s cubic-bezier(.2,1.5,.4,1)}
+.wemb{width:200px;filter:drop-shadow(0 0 30px rgba(63,224,208,.6))}
+.wname{font-size:88px;letter-spacing:6px;color:#fff;text-shadow:0 0 30px rgba(63,224,208,.8)}
+.wrank{display:flex;align-items:center;gap:14px;font-size:40px;color:var(--amb);font-weight:700}.wrank img{height:90px}
+.wpts{font-size:34px;color:#BFD3DF;margin-top:6px}
+/* final mission: red alert */
+.slide[data-final].on{box-shadow:inset 0 0 0 6px rgba(255,77,94,.6),inset 0 0 120px rgba(255,77,94,.35);animation:sIn .6s,alert 1.2s infinite}
+@keyframes alert{50%{box-shadow:inset 0 0 0 6px rgba(255,77,94,.25),inset 0 0 60px rgba(255,77,94,.12)}}
+.slide[data-final] .tag{color:var(--bad);border-color:var(--bad);background:rgba(255,77,94,.15);box-shadow:0 0 18px rgba(255,77,94,.6)}
+.hot{position:absolute;left:50%;top:44px;transform:translateX(-50%);font:700 22px Consolas,monospace;letter-spacing:2px;color:#fff;background:rgba(255,120,40,.85);padding:6px 18px;border-radius:999px;box-shadow:0 0 18px rgba(255,120,40,.7)}
+/* ---------- HUD overlay ---------- */
+#hud{position:absolute;inset:0;pointer-events:none;z-index:3}
+#hud i{position:absolute;width:44px;height:44px;border:3px solid var(--cy);opacity:.7;filter:drop-shadow(0 0 6px var(--cy))}
+#hud i:nth-child(1){left:14px;top:14px;border-right:0;border-bottom:0}#hud i:nth-child(2){right:14px;top:14px;border-left:0;border-bottom:0}
+#hud i:nth-child(3){left:14px;bottom:14px;border-right:0;border-top:0}#hud i:nth-child(4){right:14px;bottom:14px;border-left:0;border-top:0}
+#hud .scanl{position:absolute;left:0;right:0;height:70px;top:-70px;background:linear-gradient(180deg,transparent,rgba(63,224,208,.03),transparent);animation:scanl 7s linear infinite}
+@keyframes scanl{to{top:100%}}
+#hud .lines{position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px);mix-blend-mode:overlay}
+#hud .live{position:absolute;left:50%;transform:translateX(-50%);top:16px;font:700 16px Consolas,monospace;letter-spacing:2px;color:rgba(63,224,208,.6)}
+#hud .live::before{content:"● ";color:var(--bad);animation:blink 1s infinite}
+#hud .flash{position:absolute;left:0;right:0;top:50%;height:3px;background:var(--cy);box-shadow:0 0 30px 6px var(--cy);opacity:0}
+#hud .flash.go{animation:flash .45s}
+@keyframes flash{0%{opacity:0;transform:scaleX(.1)}30%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleY(40)}}
+/* ---------- Commander Finn ---------- */
+#cmd{position:absolute;left:26px;bottom:0;z-index:8;display:flex;flex-direction:row-reverse;align-items:center;gap:6px;pointer-events:none;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,1.2,.4,1)}
+#cmd.on{transform:none}
+.slide[data-wk] .why{margin-left:230px}
+#cmd img{height:270px;filter:drop-shadow(0 0 16px rgba(63,224,208,.55)) drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+#cmd.big{flex-direction:column;align-items:flex-start;gap:0;left:30px}
+#cmd.big img{height:540px}
+#cmd.big .sb{margin:0 0 -30px 200px;z-index:1}
+#cmd .sb{align-self:center;background:rgba(4,16,26,.92);border:2px solid var(--cy);border-radius:16px;padding:10px 18px;box-shadow:0 0 20px rgba(63,224,208,.45);margin-bottom:40px}
+#cmd .sb b{display:block;font:700 20px Consolas,monospace;letter-spacing:3px;color:var(--cy)}
+#cmd .wv{display:flex;gap:5px;align-items:center;height:30px;margin-top:4px}
+#cmd .wv i{width:7px;border-radius:4px;background:var(--cy);box-shadow:0 0 8px var(--cy);animation:wv .5s ease-in-out infinite alternate}
+#cmd .wv i:nth-child(2){animation-delay:.1s}#cmd .wv i:nth-child(3){animation-delay:.22s}#cmd .wv i:nth-child(4){animation-delay:.06s}#cmd .wv i:nth-child(5){animation-delay:.3s}#cmd .wv i:nth-child(6){animation-delay:.15s}
+@keyframes wv{from{height:5px}to{height:30px}}
+/* ---------- Agent Ivy (analyst, right side) ---------- */
+#ana{position:absolute;right:26px;bottom:0;z-index:8;display:flex;flex-direction:column;align-items:flex-end;gap:0;pointer-events:none;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,1.2,.4,1)}
+#ana.on{transform:none}
+#ana img{height:250px;filter:drop-shadow(0 0 16px rgba(255,194,74,.5)) drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+#ana.noimg img{display:none}
+#ana.flip img{transform:scaleX(-1)}
+#ana.left{right:auto;left:26px;align-items:flex-start}#ana.left .sb{margin:0 0 -14px 10px}
+#ana img{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+#ana.big{flex-direction:column;align-items:flex-end}
+#ana.big img{height:340px}
+#ana.big .sb{margin:0 40px -20px 0;z-index:1}
+#ana .sb{margin:0 10px -14px 0;z-index:1;background:rgba(26,18,4,.92);border:2px solid var(--amb);border-radius:16px;padding:10px 18px;box-shadow:0 0 20px rgba(255,194,74,.45)}
+#ana .sb b{display:block;font:700 20px Consolas,monospace;letter-spacing:3px;color:var(--amb)}
+#ana .wv{display:flex;gap:5px;align-items:center;height:30px;margin-top:4px}
+#ana .wv i{width:7px;border-radius:4px;background:var(--amb);box-shadow:0 0 8px var(--amb);animation:wv .5s ease-in-out infinite alternate}
+#ana .wv i:nth-child(2){animation-delay:.1s}#ana .wv i:nth-child(3){animation-delay:.22s}#ana .wv i:nth-child(4){animation-delay:.06s}#ana .wv i:nth-child(5){animation-delay:.3s}#ana .wv i:nth-child(6){animation-delay:.15s}
+.slide[data-wk] .why{margin-right:200px;font-size:31px!important}
+.xb .xtips{max-width:820px}
+/* ---------- squads bar ---------- */
+#pick{display:none!important}
+.team{min-width:0!important;padding:4px 8px!important}
+.team .emb{height:54px!important}.team .rk{height:44px!important}
+.team .tn{font-size:18px!important;letter-spacing:1px!important}
+.team .pts{font-size:34px!important;min-width:40px!important}
+.team button{width:38px!important;height:38px!important;font-size:22px!important}
+#score{flex-wrap:nowrap!important;background:linear-gradient(180deg,#071521,#040b13);border-bottom:2px solid var(--line);box-shadow:0 0 20px rgba(63,224,208,.2)}
+.team{background:rgba(8,26,40,.9)!important;border:2px solid var(--tc,#3FE0D0);box-shadow:0 0 14px color-mix(in srgb,var(--tc) 50%,transparent),inset 0 0 18px color-mix(in srgb,var(--tc) 25%,transparent);gap:6px}
+.team .emb{height:62px;flex:none;filter:drop-shadow(0 0 6px rgba(0,0,0,.6))}
+.team .rk{height:52px;flex:none;transition:transform .3s}
+.team .tn{font:800 20px 'Segoe UI',Arial;letter-spacing:2px;text-transform:uppercase}
+.team .pts{color:#fff;text-shadow:0 0 12px var(--tc)}
+.team button{background:rgba(255,255,255,.12)}
+.team.turn{box-shadow:0 0 0 3px #fff,0 0 26px var(--tc)}
+.team.rankup{animation:rankup 1.2s}
+@keyframes rankup{20%{transform:scale(1.1);box-shadow:0 0 50px #FFC24A}}
+.sctl button,.sctl select{background:#0F2A3C;border:1px solid var(--line)}
+#bar #musBtn.on,#bar #sndBtn.on{box-shadow:inset 0 0 0 2px #3FE0D0}
+
+/* ===== Agent Ivy shows what she says ===== */
+#ret{position:absolute;z-index:7;pointer-events:none;opacity:0;left:800px;top:450px;width:0;height:0;transition:left .4s cubic-bezier(.3,1.25,.5,1),top .4s cubic-bezier(.3,1.25,.5,1),width .4s cubic-bezier(.3,1.25,.5,1),height .4s cubic-bezier(.3,1.25,.5,1),opacity .25s}
+#ret.on{opacity:1}
+#ret i{position:absolute;width:26px;height:26px;border:4px solid var(--amb);filter:drop-shadow(0 0 7px var(--amb));animation:retP .8s ease-in-out infinite alternate}
+#ret i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:8px}
+#ret i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:8px}
+#ret i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:8px}
+#ret i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:8px}
+@keyframes retP{to{opacity:.55}}
+.rv{transition:opacity .45s,transform .45s,filter .45s}
+.ivrun .rv:not(.iv-on){opacity:0!important;transform:translateY(14px) scale(.95);filter:blur(4px)}
+.ivrun .xtips li.rv:not(.iv-on){opacity:.1!important;transform:none;filter:blur(2px)}
+.rv.iv-on{animation:ivIn .7s}
+@keyframes ivIn{0%{filter:brightness(2.2) drop-shadow(0 0 14px rgba(255,194,74,.9))}100%{filter:none}}
+/* question reading */
+.olist div,.people div{position:relative}
+.olist div.iv-lit,.people div.iv-lit{border-color:var(--amb)!important;box-shadow:0 0 0 3px rgba(255,194,74,.35),0 0 30px rgba(255,194,74,.55)!important;transform:scale(1.03);opacity:1!important}
+.qq.iv-lit,.q7 b.iv-lit{text-shadow:0 0 22px rgba(255,194,74,.85);background:linear-gradient(var(--amb),var(--amb)) 0 100%/0 4px no-repeat;animation:ul 1.1s forwards}
+@keyframes ul{to{background-size:100% 4px}}
+.cb,.ca{transition:background .35s,box-shadow .35s;border-radius:6px}
+.cb.iv-lit,.ca.iv-lit{background:rgba(255,194,74,.16);box-shadow:0 0 0 3px rgba(255,194,74,.45);color:#fff}
+.g6.iv-lit{border-color:var(--amb)!important;color:var(--amb)!important;animation:gIvy .5s infinite alternate!important}
+@keyframes gIvy{to{box-shadow:0 0 0 4px rgba(255,194,74,.5),0 0 30px rgba(255,194,74,.8)}}
+.iv-go.o6>div,.iv-go.people>div{animation:rowS .7s both}
+.iv-go>div:nth-child(2){animation-delay:.12s}.iv-go>div:nth-child(3){animation-delay:.24s}.iv-go>div:nth-child(4){animation-delay:.36s}.iv-go>div:nth-child(5){animation-delay:.48s}.iv-go>div:nth-child(6){animation-delay:.6s}.iv-go>div:nth-child(7){animation-delay:.72s}
+@keyframes rowS{40%{border-color:var(--amb);box-shadow:0 0 24px rgba(255,194,74,.6)}}
+/* explanations */
+body.show .pf.iv-lit{animation:pfI .55s ease-in-out 4 alternate}
+@keyframes pfI{to{background:rgba(255,194,74,.3);box-shadow:0 0 0 4px rgba(255,194,74,.9),0 0 30px rgba(255,194,74,.8)}}
+body.show .olist div.iv-trap,body.show .people div.iv-trap{opacity:1!important;border:3px dashed #FF4D5E!important;box-shadow:0 0 24px rgba(255,77,94,.55)!important;animation:nope .5s}
+.iv-trap::after{content:"TRAP";position:absolute;top:-16px;right:-10px;background:#FF4D5E;color:#fff;font:800 19px Consolas,monospace;letter-spacing:3px;padding:3px 10px;border-radius:8px;transform:rotate(6deg);box-shadow:0 0 16px rgba(255,77,94,.8);z-index:2}
+.why .wn{color:#FFD3D7}
+/* briefing boards */
+.xbv .xt{font-size:80px;margin-bottom:8px}
+.xbv .xtips{font-size:36px;margin:4px 0 12px;max-width:none}
+.xbv .xtips li{margin-bottom:6px;width:fit-content;transition:opacity .45s,filter .45s,color .3s,text-shadow .3s}
+.xbv .xtips li.iv-lit{color:#fff;text-shadow:0 0 18px rgba(255,194,74,.6)}
+.xbv .xtips li.iv-lit::marker{color:var(--amb)}
+.ivb{position:relative;height:265px;width:650px;zoom:1.22}
+.dm{position:absolute;inset:0;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s;pointer-events:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
+.dm.iv-on,.ivb:not(:has(> .dm.iv-on)) .dm.dflt{opacity:1;transform:none}
+.dm .card,.cw,.steps div,.gd .sbf,.gd .saf,.exs,.xcard,.gc,.tc{background:rgba(10,30,46,.88);border:2px solid var(--line);border-radius:16px;color:#fff;box-shadow:0 0 20px rgba(63,224,208,.12)}
+.cw{padding:12px 20px;font-size:28px}.cw small{display:block;font:700 16px Consolas,monospace;letter-spacing:3px;color:#93AFC0;margin-bottom:4px}.cw b{color:var(--amb)}
+.cw.iv-lit{border-color:var(--amb)}
+.pair{display:flex;align-items:center;gap:18px}
+.ar{font-size:44px;color:var(--amb);text-shadow:0 0 12px var(--amb);font-style:normal}
+.stp{font:800 30px Consolas,monospace;letter-spacing:4px;color:var(--ok);border:4px solid var(--ok);padding:6px 18px;border-radius:10px;box-shadow:0 0 18px rgba(60,240,160,.5);margin-left:30px}
+.stp.iv-on{animation:stamp .4s}
+.cap{font-size:30px;color:#E4F1F7;margin:0}.cap b{color:var(--amb)}
+.ord{display:flex;align-items:center;gap:12px}
+.ord .lb{font:700 18px Consolas,monospace;letter-spacing:3px;color:#93AFC0}
+.ord i{font:800 30px/1 Consolas,monospace;width:66px;height:66px;display:grid;place-items:center;border-radius:14px;border:2px solid var(--cy);color:#fff;background:rgba(10,30,46,.88);box-shadow:0 0 14px rgba(63,224,208,.4)}
+.steps{display:flex;align-items:center;gap:10px}
+.steps div{padding:12px 14px;font-size:23px;width:170px}.steps div b{display:block;font:800 22px Consolas,monospace;color:var(--amb)}
+.steps i{font-style:normal;font-size:34px;color:var(--amb)}
+.c7{display:flex;gap:12px}
+.c7 i{width:84px;height:110px;border-radius:10px;background:rgba(10,30,46,.88);border:2px solid var(--cy);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 12px;position:relative;transition:border-color .3s,box-shadow .3s}
+.c7 i u,.xcard u{display:block;height:7px;border-radius:4px;background:rgba(63,224,208,.5)}
+.c7 .fk.iv-go{border-color:#FF4D5E;box-shadow:0 0 24px rgba(255,77,94,.7);animation:nope .6s}
+.c7 .fk.iv-go u{background:rgba(255,77,94,.6)}
+.c7 .fk.iv-go::after{content:"FAKE";position:absolute;left:50%;top:-18px;transform:translateX(-50%) rotate(-6deg);background:#FF4D5E;color:#fff;font:800 18px Consolas,monospace;letter-spacing:2px;padding:2px 8px;border-radius:6px}
+.gd{display:flex;align-items:center;gap:10px;font-size:25px}
+.gd .sbf,.gd .saf{padding:14px 16px;max-width:215px;transition:border-color .3s,box-shadow .3s}
+.gd .sbf b,.gd .saf b{color:var(--amb)}
+.gd .sbf.iv-lit,.gd .saf.iv-lit,.gd .gp.iv-lit{border-color:var(--amb);box-shadow:0 0 26px rgba(255,194,74,.5)}
+.gd .gp{width:90px;height:90px;display:grid;place-items:center;border:3px dashed var(--cy);border-radius:14px;font:800 48px Consolas,monospace;color:var(--cy)}
+.clw{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.clw span{font:800 34px Consolas,monospace;padding:8px 20px;border-radius:30px;border:2px solid var(--amb);color:var(--amb);background:rgba(40,28,6,.88);box-shadow:0 0 16px rgba(255,194,74,.4)}
+.clw em{font-style:normal;font-size:28px;color:#E4F1F7}
+.exs{font-size:28px;color:#E4F1F7;padding:12px 20px}
+.exs .tg{color:#fff;border-radius:6px;transition:all .3s}.exs .tg.iv-lit{color:#1a1204;background:var(--amb);box-shadow:0 0 18px var(--amb)}
+.exs .nw{color:var(--amb);font-weight:800}.exs .bk{display:inline-block;vertical-align:middle;color:var(--amb);font-size:40px;margin-left:12px;text-shadow:0 0 12px var(--amb)}
+.xcard{display:flex;align-items:center;gap:20px;width:440px;border-color:var(--cy);padding:22px 26px;position:relative}
+.xcard b{font:800 44px Consolas,monospace;color:var(--cy)}.xcard span{flex:1;display:flex;flex-direction:column;gap:10px}
+.xcard::after{content:"";position:absolute;left:14px;right:14px;top:50%;height:6px;border-radius:3px;background:#FF4D5E;box-shadow:0 0 12px #FF4D5E;transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.xcard.iv-go::after{transform:scaleX(1)}
+.xcard em{position:absolute;right:-22px;top:-22px;font:800 24px Consolas,monospace;letter-spacing:3px;color:#FF4D5E;border:3px solid #FF4D5E;padding:2px 12px;border-radius:8px;background:#1a0a0e;font-style:normal;transform:rotate(8deg) scale(0);transition:transform .3s .4s}
+.xcard.iv-go em{transform:rotate(8deg) scale(1)}
+.xbv .meet{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:650px}
+.xbv .mt{padding:10px 14px;gap:10px}.xbv .mi{font-size:40px}.xbv .mn{font-size:27px}.xbv .ms{font-size:19px}
+.one{display:flex;align-items:center;gap:16px}
+.gc{display:flex;align-items:center;gap:12px;padding:12px 22px;font-size:34px;border-color:var(--cy)}.gc span{font-size:46px}
+.qc{white-space:nowrap;font:700 24px Consolas,monospace;color:var(--ok);border:2px solid var(--ok);border-radius:30px;padding:8px 18px;background:rgba(20,90,60,.45);box-shadow:0 0 14px rgba(60,240,160,.35)}
+.dq{font-size:36px;color:#fff;margin:0}.dq b{color:var(--amb)}
+.two{display:flex;gap:14px;width:650px}
+.tc{flex:1;position:relative;padding:12px 16px;font-size:23px;color:#E4F1F7;transition:border-color .3s,box-shadow .3s}
+.tc b{display:block;color:var(--cy);font-size:30px}
+.tc i{position:absolute;right:14px;top:4px;font:800 46px Consolas,monospace;font-style:normal}
+.tc .x{color:#FF4D5E;text-shadow:0 0 12px #FF4D5E}.tc .v{color:var(--ok);text-shadow:0 0 12px var(--ok)}
+.tc.iv-lit{border-color:var(--ok);box-shadow:0 0 26px rgba(60,240,160,.45)}
+
+#cmd.rt{left:auto;right:26px;flex-direction:row}
+#cmd.rt img{transform:scaleX(-1)}
+
+#bar,#score,#teams{flex-wrap:nowrap!important}
+#bar{overflow:hidden!important;justify-content:center}
+#score{overflow:hidden!important}
+.team{flex:1 1 0!important;min-width:max-content!important}
+
+/* ===== Start: centered; the folder arrives with Finn and opens ===== */
+.xstart{padding:56px 60px 90px 240px!important;align-items:center;justify-content:center;text-align:center}
+.xstart .xt{font-size:100px}
+.xstart .xbox{position:relative;width:960px;height:230px;display:flex;align-items:center;justify-content:center;perspective:1200px}
+.xstart .xmis{width:960px;position:relative;z-index:1}.xstart .xmis div{font-size:30px;white-space:nowrap}
+body:has(.slide.on.xstart) #cmd.big img{height:400px}body:has(.slide.on.xstart) #cmd.big .sb{margin:0 0 -20px 150px}
+.xstart .xmis div{animation:none;text-align:left}
+.ivrun.xstart .xmis div:not(.iv-on){opacity:0!important;transform:translateY(-10px) scale(.25)!important;filter:blur(6px)}
+.xstart .xmis div.iv-on{animation:outF .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes outF{from{opacity:0;transform:translateY(-10px) scale(.25);filter:blur(6px) brightness(2)}}
+.xstart .xfold.sf{position:absolute;left:50%;top:50%;width:300px;margin:-105px 0 0 -150px;z-index:2;opacity:0;transform:scale(.3) rotate(-20deg);animation:none;transition:none;pointer-events:none}
+.xstart .xfold.sf.iv-on{opacity:1;transform:rotate(-6deg);animation:foldIn .7s cubic-bezier(.2,1.5,.4,1),float 5s ease-in-out .7s infinite}
+@keyframes foldIn{from{opacity:0;transform:scale(.3) rotate(-25deg) translateX(-300px)}}
+.xstart .xfold.sf.iv-go{animation:foldOpen .9s ease-in forwards}
+@keyframes foldOpen{0%{opacity:1;transform:rotate(-6deg)}30%{opacity:1;transform:rotate(0) scale(1.15);filter:brightness(1.6) drop-shadow(0 0 30px rgba(63,224,208,.9))}100%{opacity:0;transform:rotateX(70deg) scale(1.5) translateY(-60px);filter:brightness(2) drop-shadow(0 0 40px rgba(63,224,208,1))}}
+.xstart .xflash{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:radial-gradient(circle,rgba(160,255,245,.9),rgba(63,224,208,0) 70%);opacity:0;pointer-events:none;z-index:3}
+.xstart .xflash.iv-go{animation:xfl .9s ease-out}
+@keyframes xfl{0%{opacity:0;transform:scale(1)}25%{opacity:1}100%{opacity:0;transform:scale(60)}}
+.xstart .xt span.iv-lit{text-shadow:0 0 30px rgba(63,224,208,1),0 0 60px rgba(63,224,208,.6)}
+body .xstart ~ * {}
+
+/* ===== Proof Hunt v2: answers left, evidence file right ===== */
+.slide.hunt{padding:30px 40px 26px}
+.hunt .qq{font-size:40px!important;line-height:1.22;margin:4px 0 14px;max-width:1500px}
+.hunt .hg{display:flex;gap:22px;flex:1;min-height:0}
+.hunt .hl{width:530px;flex:none;padding-bottom:300px;overflow:hidden;display:flex;flex-direction:column}
+.hunt .hr{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.ol{display:flex;flex-direction:column;gap:9px;font-size:26px;line-height:1.28}
+.ol>div{display:flex;gap:10px;align-items:flex-start;background:rgba(10,30,46,.82);border:2px solid var(--line);border-radius:12px;padding:8px 12px;color:#D5E6EF;position:relative;transition:all .35s}
+.ol>div>b{font:800 1.15em Consolas,monospace;color:var(--cy);flex:none;width:1.1em}
+.ol>div>span{flex:1;min-width:0}
+.ol small{color:#93AFC0;font-size:.85em;margin-left:4px}
+.ol6{gap:7px}.ol6>div{padding:6px 12px}.ol6>div>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ol>div.ok{background:rgba(20,90,60,.6);border-color:var(--ok);color:#fff;box-shadow:0 0 18px rgba(60,240,160,.35)}
+.ol>div.ok>b{color:var(--ok);text-shadow:0 0 10px var(--ok)}
+.ol>div.ok::after{content:"✓";position:absolute;right:10px;top:4px;font:800 26px Consolas,monospace;color:var(--ok)}
+.ol>div.ok>span{padding-right:22px}
+.ivrun .ol>div.ok:not(.rev){background:rgba(10,30,46,.82);border-color:var(--line);color:#D5E6EF;box-shadow:none}
+.ivrun .ol>div.ok:not(.rev)>b{color:var(--cy);text-shadow:none}.ivrun .ol>div.ok:not(.rev)::after{opacity:0}
+.ol>div.ok.rev{animation:okPop .5s}
+.ol>div.iv-lit{border-color:var(--amb)!important;box-shadow:0 0 0 3px rgba(255,194,74,.35),0 0 26px rgba(255,194,74,.5)!important}
+.ol>div.iv-trap{border:3px dashed #FF4D5E!important;box-shadow:0 0 22px rgba(255,77,94,.5)!important;animation:nope .5s}
+.ol>div.iv-trap::before{content:"TRAP";position:absolute;top:-13px;right:-8px;background:#FF4D5E;color:#fff;font:800 15px Consolas,monospace;letter-spacing:2px;padding:2px 8px;border-radius:6px;transform:rotate(6deg);z-index:2}
+.psg{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--glass)!important;border:2px solid var(--line);border-radius:18px;padding:0;overflow:hidden;box-shadow:0 0 24px rgba(63,224,208,.12),inset 0 0 30px rgba(63,224,208,.05);position:relative}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 22px;border-bottom:2px solid var(--line);background:rgba(63,224,208,.07)}
+.pl{font:700 18px Consolas,monospace;letter-spacing:3px;color:#93AFC0;white-space:nowrap}
+.hnt{display:flex;align-items:center;gap:12px;font:700 24px Consolas,monospace;color:var(--amb);white-space:nowrap;transition:opacity .4s}
+.hnt b{font-size:30px;color:#fff}
+.ivrun .hnt:not(.rev){opacity:0}
+.hnt.iv-go{animation:hintP 1s ease-in-out 3}
+@keyframes hintP{50%{text-shadow:0 0 18px var(--amb);transform:scale(1.05)}}
+.dots{display:flex;gap:8px;margin-left:4px}.dots i{width:24px;height:24px;border-radius:50%;border:3px solid var(--amb);transition:all .3s}
+.dots i.on{background:var(--ok);border-color:var(--ok);box-shadow:0 0 14px var(--ok)}
+.pt{padding:16px 26px 18px;font-size:34px;line-height:1.55;color:#E4F1F7;overflow:hidden;flex:1}
+.pt .who{color:var(--cy);font-weight:800}
+.pt .s{cursor:pointer;border-radius:8px;padding:2px 3px;transition:background .25s,color .25s,box-shadow .25s,opacity .3s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pt .s:hover{background:rgba(63,224,208,.14);box-shadow:0 0 0 2px rgba(63,224,208,.35)}
+.pt .s.got{background:rgba(60,240,160,.2);box-shadow:0 0 0 2px rgba(60,240,160,.75),0 0 18px rgba(60,240,160,.35);color:#fff;animation:okPop .45s}
+.pt .s.got .pf{color:var(--ok);font-weight:700}
+.pt .s.no{opacity:.32;text-decoration:line-through;text-decoration-color:#FF4D5E;text-decoration-thickness:3px;animation:nope .45s;cursor:default}
+.pt .pf{background:none!important;box-shadow:none!important;border-radius:4px}
+body.show .pt .pf.iv-lit{animation:pfI .55s ease-in-out 4 alternate}
+.pt .g6x{color:#93AFC0;font-style:italic;border:2px dashed rgba(120,170,200,.4);border-radius:8px;padding:0 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pt .g6x em{font:800 .6em Consolas,monospace;font-style:normal;color:#93AFC0;margin-right:6px}
+.pt .g6x b{font-style:normal;color:#93AFC0}
+.pt .g6x.cur{color:#fff;border-color:var(--ok);background:rgba(20,90,60,.45);font-style:normal}
+.pt .g6x.cur em,.pt .g6x.cur b{color:var(--ok)}
+.pt .g6x .gt{transition:opacity .5s}
+.ivrun .pt .g6x.cur:not(.rev) .gt{opacity:0}
+.ivrun .pt .g6x.cur:not(.rev){border-color:var(--amb);background:rgba(40,28,6,.5)}
+.hunt .why{overflow:hidden;display:none;margin:0!important;font-size:24px!important;line-height:1.4;padding:12px 18px!important;flex:none}
+body.show .hunt .why{display:block}
+.hunt .ivb{display:none}
+
+/* ===== Intel break: the joke crate ===== */
+.xjoke{align-items:center;text-align:center;padding:44px 80px 40px!important;overflow:hidden}
+.jbg{position:absolute;inset:-2%;background:url(spy/bg-joke.jpg) center/cover;z-index:0;animation:jbgZ 16s ease-in-out infinite alternate;pointer-events:none}
+@keyframes jbgZ{to{transform:scale(1.05);filter:brightness(1.15)}}
+.xjoke .xk,.xjoke .jq,.xjoke .crate,.xjoke .jtap{position:relative;z-index:2}
+.xjoke .jq{font-size:58px;max-width:1150px;margin:6px auto 0;line-height:1.2;text-shadow:0 0 18px #02070c,0 0 36px #02070c,0 3px 8px #000}
+.xjoke::after{content:'';position:absolute;left:18%;right:18%;top:0;height:300px;background:radial-gradient(ellipse at 50% 30%,rgba(2,8,14,.85),rgba(2,8,14,0) 70%);z-index:1;pointer-events:none}
+.qmk{position:absolute;inset:0;z-index:0;pointer-events:none}
+.qmk i{position:absolute;font:900 1em/1 'Segoe UI',Arial,sans-serif;font-style:normal;transform:rotate(var(--r));text-shadow:0 0 18px currentColor,0 0 40px currentColor;animation:qmF 10s ease-in-out infinite alternate}
+@keyframes qmF{to{transform:rotate(calc(var(--r) * -1)) translateY(-26px) scale(1.08)}}
+.crate{width:660px;height:540px;margin:0 auto;left:40px;cursor:pointer;flex:none}
+.crate .cf{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.6))}
+.crate .cf.on{opacity:1}
+.crate:hover .cf.on{filter:drop-shadow(0 18px 24px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(63,224,208,.45))}
+.crate.shk{animation:crShk .35s}
+@keyframes crShk{20%{transform:translate(-8px,2px) rotate(-1.2deg)}40%{transform:translate(7px,-2px) rotate(1deg)}60%{transform:translate(-5px,1px) rotate(-.6deg)}80%{transform:translate(3px,0) rotate(.3deg)}}
+.crate .glow{position:absolute;left:12%;right:12%;top:12%;height:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(160,255,240,.95),rgba(63,224,208,.45) 55%,rgba(63,224,208,0));opacity:0;transition:opacity .4s,transform .4s;filter:blur(6px)}
+.crate[data-step="2"] .glow{opacity:.55;transform:scale(.8)}
+.crate[data-step="3"] .glow{opacity:1;transform:scale(1.4)}
+.crate .beam{position:absolute;left:16%;right:16%;bottom:55%;height:140%;background:linear-gradient(0deg,rgba(160,255,240,.6),rgba(63,224,208,.15) 60%,transparent);clip-path:polygon(18% 100%,82% 100%,100% 0,0 0);opacity:0;transform-origin:bottom;transform:scaleY(.2);transition:opacity .5s,transform .7s cubic-bezier(.2,1.3,.4,1);filter:blur(2px)}
+.crate[data-step="3"] .beam{opacity:1;transform:none;animation:beamP 2.4s ease-in-out .8s infinite alternate}
+@keyframes beamP{to{opacity:.65}}
+.spl{position:absolute;left:50%;top:22%}
+.spl u{position:absolute;width:26px;height:7px;border-radius:3px;background:linear-gradient(90deg,#C08A4E,#8A5A2B);opacity:0}
+.crate[data-step="3"] .spl u{animation:splF .9s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes splF{0%{opacity:1;transform:translate(0,0) rotate(0)}80%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 260px)) rotate(var(--r))}}
+.xj .crate .ja{position:absolute;left:50%;top:44%;width:max-content;max-width:1100px;white-space:nowrap;margin:0;font-size:62px;font-weight:800;color:#fff;padding:22px 40px;border-radius:20px;background:rgba(6,24,34,.92);border:3px solid var(--cy);box-shadow:0 0 40px rgba(63,224,208,.7),inset 0 0 30px rgba(63,224,208,.25);transform:translate(-50%,40px) scale(.2);opacity:0;z-index:3;transition:transform .8s cubic-bezier(.2,1.5,.4,1),opacity .3s;text-align:center;visibility:visible!important}
+.xj .crate .ja b{color:var(--cy);text-shadow:0 0 16px var(--cy)}
+.xj .crate .ja::before{content:"DECODED ▸";display:block;font:700 20px Consolas,monospace;letter-spacing:4px;color:#93AFC0;margin-bottom:6px}
+.crate.out .ja{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.jtap{font-size:28px;color:#BFD3DF;margin:0;text-shadow:0 2px 8px #000;display:flex;gap:16px;align-items:center;justify-content:center;transition:opacity .4s}
+.pips{display:flex;gap:8px}.pips i{width:22px;height:22px;border-radius:50%;border:3px solid var(--cy);transition:all .3s}
+.pips i.on{background:var(--cy);box-shadow:0 0 12px var(--cy)}
+.xjoke.done .jtap{opacity:0}
+
+/* ===== Start: fingerprint scanner gate ===== */
+.xstart .xbox{height:340px}
+.xgate{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:4;cursor:pointer}
+.xstart.gate .xgate{display:flex}
+.xstart.gate .xmis{opacity:0!important}
+.xgate.bye{animation:gBye .5s ease-in forwards}
+@keyframes gBye{to{opacity:0;transform:scale(1.25);filter:blur(6px)}}
+.xgate .pad{position:relative;width:236px;height:280px;display:grid;place-items:center;border-radius:28px;background:radial-gradient(circle at 50% 45%,rgba(63,224,208,.14),rgba(6,24,34,.75) 70%);border:2px solid rgba(63,224,208,.35);box-shadow:0 0 30px rgba(63,224,208,.25),inset 0 0 26px rgba(63,224,208,.15);overflow:hidden;animation:padP 2.4s ease-in-out infinite}
+@keyframes padP{50%{box-shadow:0 0 54px rgba(63,224,208,.55),inset 0 0 34px rgba(63,224,208,.25)}}
+.xgate .pad>i{position:absolute;width:26px;height:26px;border:3px solid var(--cy);filter:drop-shadow(0 0 6px var(--cy))}
+.xgate .c1{left:10px;top:10px;border-right:0!important;border-bottom:0!important}.xgate .c2{right:10px;top:10px;border-left:0!important;border-bottom:0!important}
+.xgate .c3{left:10px;bottom:10px;border-right:0!important;border-top:0!important}.xgate .c4{right:10px;bottom:10px;border-left:0!important;border-top:0!important}
+.fp{width:190px;height:228px;overflow:visible}
+.fp .rg{stroke:#3FE0D0;opacity:.38;filter:drop-shadow(0 0 3px rgba(63,224,208,.7));animation:rgI 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * .12s);transition:stroke .3s,opacity .3s}
+@keyframes rgI{50%{opacity:.75}}
+.xgate .sl{position:absolute;left:8%;right:8%;top:0;height:4px;border-radius:2px;background:#9FFFF2;box-shadow:0 0 14px 4px rgba(63,224,208,.85),0 0 40px 10px rgba(63,224,208,.35);opacity:0}
+.xgate.scn .sl{opacity:1;animation:slS .8s ease-in-out 2 alternate}
+@keyframes slS{from{top:6%}to{top:92%}}
+.xgate.scn .rg{animation:rgS .25s forwards;animation-delay:calc(var(--i) * .1s)}
+@keyframes rgS{to{opacity:1;stroke:#BFFFF6;filter:drop-shadow(0 0 6px #3FE0D0)}}
+.xgate.ok .rg{stroke:#3CF0A0!important;opacity:1!important;filter:drop-shadow(0 0 8px #3CF0A0)!important;animation:none}
+.xgate.ok .pad{border-color:#3CF0A0;box-shadow:0 0 60px rgba(60,240,160,.7),inset 0 0 34px rgba(60,240,160,.3);animation:none}
+.xgate.ok .pad>i{border-color:#3CF0A0}
+.gtx{font:700 26px Consolas,monospace;letter-spacing:4px;color:var(--cy);text-shadow:0 0 12px rgba(63,224,208,.8);height:34px}
+.gtx span{display:none}.gtx .g0{display:inline;animation:gtP 1.4s ease-in-out infinite}
+@keyframes gtP{50%{opacity:.35}}
+.xgate.scn .g0,.xgate.ok .g0{display:none}.xgate.scn .g1{display:inline}.xgate.ok .g1{display:none}.xgate.ok .g2{display:inline;color:#3CF0A0;text-shadow:0 0 14px #3CF0A0}
+
+/* smaller characters on question slides, so the answers keep a good size */
+body:has(.slide.on.hunt) #cmd img{height:300px}
+body:has(.slide.on.hunt) #ana img{height:300px}
+body:has(.slide.on.hunt) #ana.left{flex-direction:row-reverse;align-items:center;gap:4px}
+body:has(.slide.on.hunt) #ana.left .sb{margin:0 0 60px 0}
+
+/* joke slides: nothing in the way, so both characters stand tall */
+body:has(.slide.on.xjoke) #cmd.big img{height:480px}
+body:has(.slide.on.xjoke) #cmd.big .sb{margin:0 0 -30px 210px}
+body:has(.slide.on.xjoke) #ana.big img{height:520px}
+body:has(.slide.on.xjoke) #ana.big .sb{margin:0 60px -24px 0}
+
+/* ===== Operation: Midnight ===== */
+#mclk{position:absolute;left:28px;top:20px;z-index:6;display:flex;align-items:baseline;gap:8px;padding:6px 16px;border-radius:12px;background:rgba(6,24,34,.85);border:2px solid var(--line);font:800 34px Consolas,monospace;color:var(--cy);text-shadow:0 0 12px rgba(63,224,208,.8);pointer-events:none}
+#mclk i{font-style:normal;font-size:24px}#mclk small{font-size:16px;color:#93AFC0}
+#mclk.red{color:#FF5A66;border-color:#FF5A66;text-shadow:0 0 14px #FF5A66;animation:clkR 1s ease-in-out infinite alternate}
+@keyframes clkR{to{box-shadow:0 0 24px rgba(255,90,102,.6)}}
+#mclk.jump{animation:clkJ .9s}
+@keyframes clkJ{0%{transform:scale(1)}30%{transform:scale(1.6);filter:brightness(2)}100%{transform:scale(1)}}
+.xstart #mclk{display:none}
+#fwg{position:absolute;inset:0;z-index:9;pointer-events:none}
+.xcb .cbrow{display:flex;gap:14px;flex-wrap:wrap;max-width:900px;margin-top:20px}
+.xcb .cbrow i{font-style:normal;font-size:56px;width:84px;height:84px;display:grid;place-items:center;border-radius:16px;background:rgba(6,24,34,.8);border:2px solid var(--line);animation:cbI .5s backwards}
+.xcb .cbrow i:nth-child(n){animation-delay:calc(var(--d,0) * 1s)}
+@keyframes cbI{from{opacity:0;transform:scale(.3) rotate(-20deg)}}
+.xcb .xsub b{color:var(--amb)}
+/* flashcards */
+.xfc{align-items:center;text-align:center;padding:50px 80px 40px!important}
+.fc{position:relative;width:1000px;margin:8px auto 0;padding:34px 50px 30px;border-radius:28px;background:linear-gradient(160deg,rgba(10,40,56,.95),rgba(4,16,26,.95));border:3px solid var(--cy);box-shadow:0 0 50px rgba(63,224,208,.35),inset 0 0 40px rgba(63,224,208,.12);cursor:pointer}
+.fc::before{content:"TOP SECRET";position:absolute;right:26px;top:18px;font:800 18px Consolas,monospace;letter-spacing:4px;color:#FF5A66;border:2px solid #FF5A66;padding:2px 10px;border-radius:6px;transform:rotate(6deg);opacity:.85}
+.fe{font-size:84px;line-height:1}
+.fw{font:900 104px/1.1 'Segoe UI',Arial,sans-serif;color:#fff;text-shadow:0 0 26px rgba(63,224,208,.8);margin:4px 0}
+.ft{font:700 26px Consolas,monospace;letter-spacing:4px;color:var(--amb);text-transform:uppercase}
+.fm{font-size:44px;color:#E4F1F7;margin-top:22px;line-height:1.3}
+.fx{font-size:36px;color:#BFD3DF;margin-top:18px;font-style:italic;line-height:1.35}
+.fx .kw{color:var(--cy);font-style:normal;text-shadow:0 0 10px rgba(63,224,208,.7)}
+.fs{display:inline-block;margin-top:22px;font:700 30px 'Segoe UI',Arial,sans-serif;color:#1a1204;background:var(--amb);padding:8px 26px;border-radius:40px;box-shadow:0 0 24px rgba(255,194,74,.6)}
+.fs.rev{animation:sayP 1s ease-in-out 3}
+@keyframes sayP{50%{transform:scale(1.08)}}
+.fm,.fx,.fs{transition:opacity .5s,transform .5s,filter .5s}
+.xfc .fm:not(.rev),.xfc .fx:not(.rev),.xfc .fs:not(.rev){opacity:0;transform:translateY(16px);filter:blur(6px)}
+.ftap{font-size:24px;color:#93AFC0;margin:14px 0 0;transition:opacity .4s}
+.xfc.open .ftap{opacity:0}
+/* vault */
+.xvault{padding:28px 44px 24px!important}
+.clue{display:flex;align-items:center;gap:18px;margin:4px auto 16px;width:1300px;padding:12px 22px;border-radius:16px;background:rgba(40,28,6,.85);border:2px solid var(--amb);box-shadow:0 0 26px rgba(255,194,74,.3);min-height:86px;cursor:pointer;max-width:1300px}
+.clue small{font:800 18px Consolas,monospace;letter-spacing:3px;color:var(--amb);white-space:nowrap}
+.clue .ct{flex:1;font-size:38px;font-weight:700;color:#fff;line-height:1.2}
+.clue .cgo{font:800 26px 'Segoe UI',Arial,sans-serif;padding:10px 26px;border-radius:12px;border:0;background:var(--amb);color:#1a1204;cursor:pointer}
+.clue.new .ct{animation:ctI .5s}
+@keyframes ctI{from{opacity:0;filter:blur(8px)}}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:1080px;margin:0 auto;flex:1;min-height:0;padding-bottom:6px}
+.sf{position:relative;border-radius:16px;perspective:900px;cursor:pointer}
+.sf .in{position:absolute;inset:0;border-radius:16px;background:radial-gradient(circle,rgba(255,215,120,.95),rgba(255,160,40,.35) 60%,rgba(40,20,0,.9));display:grid;place-items:center;font-size:64px;box-shadow:inset 0 0 30px rgba(0,0,0,.6)}
+.sf .door{position:absolute;inset:0;z-index:1;border-radius:16px;background:linear-gradient(145deg,#5d6b78,#2c353f 55%,#46525e);border:3px solid #8a99a8;box-shadow:inset 0 0 0 6px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transform-origin:left center;transition:transform .9s cubic-bezier(.3,1.3,.5,1),box-shadow .3s}
+.sf .dial{width:46px;height:46px;border-radius:50%;background:conic-gradient(#c9d4de,#6c7a88,#c9d4de,#6c7a88,#c9d4de);border:3px solid #263039;box-shadow:0 0 0 4px #9aa8b6;transition:transform .8s}
+.sf .door b{font:800 30px 'Segoe UI',Arial,sans-serif;color:#fff;text-shadow:0 2px 4px #000;text-align:center;line-height:1.05;padding:0 6px}
+.sf:hover .door{box-shadow:inset 0 0 0 6px rgba(0,0,0,.25),0 0 22px rgba(63,224,208,.6)}
+.sf.open .dial{transform:rotate(540deg)}
+.sf.open .door{animation:dOpen 1.3s .3s forwards}
+@keyframes dOpen{0%{transform:none}60%{transform:rotateY(-85deg);opacity:1}100%{transform:rotateY(-85deg);opacity:0}}
+.sf.open .door b{opacity:.0}
+.sf.open::after{content:attr(data-w);position:absolute;left:0;right:0;bottom:8px;z-index:2;text-align:center;font:800 26px 'Segoe UI',Arial,sans-serif;color:#1a1204;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.sf.bad .door{animation:nope .5s;box-shadow:0 0 0 4px #FF4D5E,0 0 30px rgba(255,77,94,.8)}
+.vdone{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);z-index:5;font:900 90px 'Segoe UI',Arial,sans-serif;color:var(--ok);text-shadow:0 0 30px var(--ok);border:8px solid var(--ok);padding:10px 40px;border-radius:24px;background:rgba(2,20,14,.85);animation:stamp .5s}
+.xvault.done .vdone{display:block}
+.xvault.alarm{animation:alarmF .25s 4}
+@keyframes alarmF{50%{box-shadow:inset 0 0 0 1000px rgba(255,40,60,.18)}}
+/* case files */
+.xcase .vrow{display:flex;gap:18px;margin-top:18px}
+.vc{width:200px;padding:14px 10px;border-radius:16px;background:rgba(6,24,34,.85);border:2px solid var(--line);text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.vc .pp{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--cy)}
+.vc .pp.em{display:grid;place-items:center;font-size:64px;background:rgba(63,224,208,.1)}
+.vc b{font:800 22px Consolas,monospace;color:var(--cy)}.vc span{font-size:30px;font-weight:800;color:#fff}.vc small{font-size:19px;color:#93AFC0}
+.xread{padding:30px 60px 30px!important}
+.rhead{display:flex;align-items:center;gap:22px;margin:0 0 14px}
+.rhead .rp{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--cy);box-shadow:0 0 24px rgba(63,224,208,.5)}
+.rhead .rp.em{display:grid;place-items:center;font-size:70px;background:rgba(63,224,208,.1)}
+.rhead small{display:block;font:700 18px Consolas,monospace;letter-spacing:4px;color:#93AFC0}
+.rhead b{display:block;font-size:56px;color:#fff;line-height:1.05}.rhead span{font-size:24px;color:var(--cy)}
+.rplay{margin-left:auto;font:800 26px 'Segoe UI',Arial,sans-serif;padding:12px 28px;border-radius:14px;border:2px solid var(--cy);background:rgba(63,224,208,.15);color:#fff;cursor:pointer}
+.rtext{flex:1;min-height:0;overflow:hidden;font-size:34px;line-height:1.6;color:#C9DCE6;padding:22px 30px;border-radius:18px;background:var(--glass);border:2px solid var(--line)}
+.rtext .ss{border-radius:8px;padding:2px 3px;transition:background .3s,color .3s,box-shadow .3s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rtext .ss.iv-lit{background:rgba(255,194,74,.2);color:#fff;box-shadow:0 0 0 2px rgba(255,194,74,.6)}
+.xread .rtext .ss.iv-lit + #ret{}
+/* paper */
+.ptimer{display:flex;align-items:center;gap:30px;margin-top:24px}
+.pt0{font:900 120px Consolas,monospace;color:#fff;text-shadow:0 0 30px rgba(63,224,208,.8);padding:6px 36px;border-radius:24px;border:3px solid var(--cy);background:rgba(6,24,34,.85);cursor:pointer;min-width:420px;text-align:center}
+.pt0.run{color:var(--cy)}.pt0.low{color:#FF5A66;border-color:#FF5A66;text-shadow:0 0 30px #FF5A66}
+.pbtns{display:flex;flex-direction:column;gap:10px}.pbtns button{font:800 24px 'Segoe UI',Arial,sans-serif;padding:10px 22px;border-radius:12px;border:2px solid var(--line);background:rgba(63,224,208,.12);color:#fff;cursor:pointer}
+/* the ten cases */
+.xcq{padding:28px 44px 26px!important}
+.cqq{font-size:46px!important;line-height:1.22;margin:4px 0 22px;max-width:1500px}
+.cqq b{color:var(--cy)}
+.p4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;width:1200px;margin:0 auto}
+.pc4{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 10px 16px;border-radius:20px;background:rgba(6,24,34,.88);border:3px solid var(--line);cursor:pointer;transition:all .3s}
+.pc4:hover{border-color:var(--cy);box-shadow:0 0 22px rgba(63,224,208,.45)}
+.pc4 .cf4{width:190px;height:190px;border-radius:50%;object-fit:cover;border:3px solid var(--cy)}
+.pc4 .cf4.em{display:grid;place-items:center;font-size:104px;background:rgba(63,224,208,.1)}
+.pc4 b{font:800 26px Consolas,monospace;color:var(--cy)}.pc4 span{font-size:44px;font-weight:800;color:#fff}
+.pc4 em{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-12deg) scale(0);font:900 26px Consolas,monospace;font-style:normal;letter-spacing:2px;color:var(--ok);border:4px solid var(--ok);padding:4px 10px;border-radius:8px;background:rgba(2,20,14,.88);white-space:nowrap;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+.pc4.win{border-color:var(--ok);background:rgba(20,90,60,.55);box-shadow:0 0 34px rgba(60,240,160,.55)}
+.pc4.win em{transform:translate(-50%,-50%) rotate(-12deg) scale(1)}
+.pc4.no{opacity:.3;filter:grayscale(1);animation:nope .45s;cursor:default}
+.xcq.solved .pc4:not(.win){opacity:.35}
+.pc4.iv-trap{opacity:1!important;filter:none;border:3px dashed #FF4D5E!important;box-shadow:0 0 24px rgba(255,77,94,.55)!important}
+.pc4.iv-trap::after{content:"TRAP";position:absolute;top:-14px;right:-8px;background:#FF4D5E;color:#fff;font:800 17px Consolas,monospace;letter-spacing:2px;padding:2px 9px;border-radius:6px;transform:rotate(6deg)}
+.proof{display:none;margin:22px 250px 0 350px;gap:16px;flex-direction:column}
+.xcq.solved .proof{display:flex;animation:ctI .6s}
+.pq{font-size:30px;line-height:1.4;color:#fff;padding:14px 22px;border-radius:14px;background:rgba(20,90,60,.4);border:2px solid var(--ok)}
+.pq small{display:block;font:700 16px Consolas,monospace;letter-spacing:3px;color:#C9FFE6;margin-bottom:4px}
+.pw{font-size:28px;line-height:1.4;color:#E4F1F7;padding:12px 22px;border-radius:14px;background:rgba(40,28,6,.75);border:2px solid var(--amb)}
+.pw b{color:var(--amb)}
+.xcq.final .cqq{color:#FFB3BA}
+/* midnight */
+.xmid{align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.xmid .fwc{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.xmid>*:not(.fwc){position:relative;z-index:1}
+.bigclk{font:900 150px Consolas,monospace;color:#FF5A66;text-shadow:0 0 40px #FF5A66;padding:4px 40px;border-radius:30px;border:4px solid #FF5A66;background:rgba(30,6,10,.7);transition:all .6s}
+.cnum{height:230px;font:900 220px/1 'Segoe UI',Arial,sans-serif;color:#fff;text-shadow:0 0 50px rgba(63,224,208,.9)}
+.cnum.pop{animation:cnP .9s}
+@keyframes cnP{0%{transform:scale(2.4);opacity:0}25%{opacity:1}100%{transform:scale(1);opacity:.9}}
+.hny{display:none;flex-direction:column;align-items:center}
+.hny b{white-space:nowrap;font:900 110px/1 'Segoe UI',Arial,sans-serif;background:linear-gradient(90deg,#3FE0D0,#FFC24A,#FF6FA8,#3FE0D0);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hnyG 3s linear infinite;filter:drop-shadow(0 0 20px rgba(255,194,74,.5))}
+.hny span{font:900 160px/1 Consolas,monospace;color:#fff;text-shadow:0 0 40px #FFC24A}
+.hny small{font-size:32px;color:#E4F1F7;margin-top:10px}
+@keyframes hnyG{to{background-position:300%}}
+.xmid.boom .bigclk{color:var(--ok);border-color:var(--ok);text-shadow:0 0 40px var(--ok);background:rgba(2,20,14,.7);font-size:90px}
+.xmid.boom .cnum{display:none}.xmid.boom .hny{display:flex;animation:stamp .6s}
+
+/* fit-fix */
+html,body{overflow:hidden}
+#stage{flex:none}
+#bar{--bs:1;height:auto;min-height:60px;flex-wrap:wrap;justify-content:center;row-gap:6px;column-gap:calc(6px*var(--bs));padding:6px 10px;overflow:visible}
+#bar button,#bar select{font-size:calc(15px*var(--bs));padding:0 calc(12px*var(--bs));min-width:calc(44px*var(--bs))}
+#bar .sep{margin:0 calc(4px*var(--bs))}
+#score{height:auto;min-height:84px;flex-wrap:wrap;row-gap:6px;padding:6px 12px;overflow:visible}
+#teams{flex-wrap:wrap;row-gap:6px;flex:1 1 auto;min-width:0}
+.team{flex:1 1 auto;min-width:max-content}
+.opts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opt{min-width:0;overflow:hidden;white-space:nowrap}
+@media (max-width:1300px){.team{gap:5px;padding:4px 8px}.team button{width:38px;height:38px;font-size:22px}.team .pts{font-size:32px;min-width:40px}.team .tn{font-size:16px;max-width:90px}.sctl button,.sctl select{padding:0 8px;font-size:14px}}
+</style></head><body>
+<div id="score"><div id="teams"></div><div class="sctl"><select id="nteams" aria-label="Number of teams"><option value="2">2 squads</option><option value="3">3 squads</option><option value="4">4 squads</option></select><button id="pick">&#127922; Pick a team</button><button id="sreset">Reset</button></div></div><div id="wrap"><div id="stage"><div id="textov"></div><div id="wordov"></div><div id="timer" title="Tap to hide"></div><canvas id="ink" width="1600" height="900"></canvas></div></div>
+<div id="bar"><button id="homeBtn" onclick="location.href='index.html'" aria-label="Home" style="display:inline-flex;align-items:center;gap:6px"><img src="mrd-icon.png" alt="" style="width:30px;height:30px;border-radius:50%;background:#fff">Home</button>
+<button id="prev" aria-label="Previous slide">&#9664;</button><button id="next" aria-label="Next slide">&#9654;</button>
+<span id="count"></span><select id="jump" aria-label="Go to slide"></select>
+<span class="sep"></span>
+<button id="ansBtn">Show answer</button><button id="musBtn">🎵 Music off</button><button id="sndBtn">🔊 Sound on</button><button id="textBtn">Full text</button><button id="wordBtn">Word help</button><span class="sep"></span><button id="teamBtn">Teams</button><button id="t30">&#9201; 30s</button><button id="t60">&#9201; 60s</button>
+<span class="sep"></span>
+<button data-tool="hl" title="Highlighter (H)"><span class="sw" style="background:#FFE14D"></span> Highlight</button>
+<button data-tool="red" title="Red pen (P)"><span class="sw" style="background:#E23B2E"></span></button>
+<button data-tool="blue" title="Blue pen"><span class="sw" style="background:#1D5FD1"></span></button>
+<button data-tool="black" title="Black pen"><span class="sw" style="background:#111"></span></button>
+<button data-tool="erase" title="Eraser (E)">Eraser</button>
+<button id="undo" title="Undo (Z)">Undo</button>
+<button id="clear" title="Clear this slide">Clear</button>
+<button data-tool="none" title="Stop drawing (Esc)">&#10005; Pen off</button>
+<span class="sep"></span>
+<button id="fullBtn">Full screen</button>
+</div>
+<script>
+{
+const S = ["<div class=\"slide xs xstart gate\" data-label=\"Start\" data-clock=\"11:50\">\n<div class=\"xk\">\u25b8 INCOMING TRANSMISSION \u00b7 CLASS D \u00b7 ROOM A610</div>\n<h1 class=\"xt dec\">Operation:<br><span>Midnight</span></h1>\n<p class=\"xsub dec\">New Year\u2019s Eve \u00b7 Test 9 \u00b7 Part 7</p>\n<div class=\"xbox\"><div class=\"xgate\"><div class=\"pad\"><i class=\"c1\"></i><i class=\"c2\"></i><i class=\"c3\"></i><i class=\"c4\"></i><svg class=\"fp\" viewBox=\"0 0 200 240\" aria-hidden=\"true\"><defs><clipPath id=\"fpc\"><ellipse cx=\"100\" cy=\"122\" rx=\"84\" ry=\"108\"/></clipPath></defs><g clip-path=\"url(#fpc)\" fill=\"none\" stroke-width=\"4.2\" stroke-linecap=\"round\"><ellipse class=\"rg\" style=\"--i:0\" cx=\"100\" cy=\"118.0\" rx=\"6.0\" ry=\"9.0\" stroke-dasharray=\"10.4 11.4 12.3 13.4 11.7 13.2\" stroke-dashoffset=\"1\"/><ellipse class=\"rg\" style=\"--i:1\" cx=\"100\" cy=\"119.2\" rx=\"13.2\" ry=\"18.4\" stroke-dasharray=\"18.4 13.4 22.4 13.0 10.6 8.7 13.5 9.4\" stroke-dashoffset=\"58\"/><ellipse class=\"rg\" style=\"--i:2\" cx=\"100\" cy=\"120.4\" rx=\"20.4\" ry=\"27.8\" stroke-dasharray=\"12.7 6.2 21.7 13.2 38.1 5.6 39.1 5.4 33.1 5.3\" stroke-dashoffset=\"0\"/><ellipse class=\"rg\" style=\"--i:3\" cx=\"100\" cy=\"121.6\" rx=\"27.6\" ry=\"37.2\" stroke-dasharray=\"55.9 6.1 26.2 13.8 56.0 6.9 60.0 9.4\" stroke-dashoffset=\"139\"/><ellipse class=\"rg\" style=\"--i:4\" cx=\"100\" cy=\"122.8\" rx=\"34.8\" ry=\"46.6\" stroke-dasharray=\"32.3 13.4 59.9 13.7 71.5 7.0 41.2 5.7 29.0 4.7\" stroke-dashoffset=\"78\"/><ellipse class=\"rg\" style=\"--i:5\" cx=\"100\" cy=\"124.0\" rx=\"42.0\" ry=\"56.0\" stroke-dasharray=\"66.1 4.0 71.3 7.4 46.1 12.2 57.8 7.2 57.8 11.0\" stroke-dashoffset=\"18\"/><ellipse class=\"rg\" style=\"--i:6\" cx=\"100\" cy=\"125.2\" rx=\"49.2\" ry=\"65.4\" stroke-dasharray=\"107.1 4.2 89.1 12.4 30.5 11.9 58.4 9.8 29.8 4.5 43.6 13.6\" stroke-dashoffset=\"71\"/><ellipse class=\"rg\" style=\"--i:7\" cx=\"100\" cy=\"126.4\" rx=\"56.4\" ry=\"74.8\" stroke-dasharray=\"102.5 13.3 119.6 7.4 65.8 9.2 104.3 5.1\" stroke-dashoffset=\"311\"/><ellipse class=\"rg\" style=\"--i:8\" cx=\"100\" cy=\"127.6\" rx=\"63.6\" ry=\"84.2\" stroke-dasharray=\"119.7 12.6 41.3 13.5 46.9 7.4 100.5 13.2 72.6 13.2 93.7 7.1\" stroke-dashoffset=\"149\"/><ellipse class=\"rg\" style=\"--i:9\" cx=\"100\" cy=\"128.8\" rx=\"70.8\" ry=\"93.6\" stroke-dasharray=\"62.1 4.8 58.8 10.9 156.1 5.6 47.3 13.9 102.9 8.1 68.9 9.9\" stroke-dashoffset=\"431\"/><ellipse class=\"rg\" style=\"--i:10\" cx=\"100\" cy=\"130.0\" rx=\"78.0\" ry=\"103.0\" stroke-dasharray=\"103.5 8.2 53.0 13.2 50.1 8.9 151.8 5.3 138.3 13.5 125.5 11.9\" stroke-dashoffset=\"61\"/><ellipse class=\"rg\" style=\"--i:11\" cx=\"100\" cy=\"131.2\" rx=\"85.2\" ry=\"112.4\" stroke-dasharray=\"110.0 5.5 166.6 6.9 112.6 14.0 167.6 13.8 112.7 8.9\" stroke-dashoffset=\"457\"/><ellipse class=\"rg\" style=\"--i:12\" cx=\"100\" cy=\"132.4\" rx=\"92.4\" ry=\"121.8\" stroke-dasharray=\"125.9 6.9 114.7 5.5 110.7 13.9 197.8 10.3 129.0 7.4\" stroke-dashoffset=\"61\"/><ellipse class=\"rg\" style=\"--i:13\" cx=\"100\" cy=\"133.6\" rx=\"99.6\" ry=\"131.2\" stroke-dasharray=\"102.4 11.8 198.2 7.6 185.1 11.7 170.4 10.6 180.9 7.6\" stroke-dashoffset=\"516\"/></g></svg><div class=\"sl\"></div></div><div class=\"gtx\"><span class=\"g0\">\ud83d\udc46 TOUCH TO SCAN &amp; START</span><span class=\"g1\">SCANNING\u2026 <b>0</b>%</span><span class=\"g2\">\u2713 ACCESS GRANTED</span></div></div><img class=\"xfold sf\" src=\"spy/folder.png\" alt=\"\"><div class=\"xflash\"></div>\n<div class=\"xmis\"><div class=\"rv\"><b>01</b>The codebook<small>12 code words</small></div><div class=\"rv\"><b>02</b>Crack the vault<small>Word game</small></div><div class=\"rv\"><b>03</b>Case files<small>Part 7</small></div></div></div>\n<div class=\"xtick\"><span>INTEL: A top secret file self-destructs at MIDNIGHT. \u23f0 &nbsp;\u00b7&nbsp; INTEL: Commander Finn ate all the New Year snacks. All of them. \ud83d\udc1f &nbsp;\u00b7&nbsp; INTEL: Agent Ivy has had 4 coffees today. \u2615 &nbsp;\u00b7&nbsp; INTEL: Same idea, different words. Always.</span></div></div>", "<div class=\"slide xs\" data-label=\"Squads\"><div class=\"xk\">\u25b8 SQUAD ROLL CALL</div><h1 class=\"xt dec\">Meet your squads</h1>\n<div class=\"sqrow\"><div class=\"sqc\" data-sq=\"falcon\"><img src=\"spy/squad-falcon.png\" alt=\"\"><b>FALCON</b></div><div class=\"sqc\" data-sq=\"wolf\"><img src=\"spy/squad-wolf.png\" alt=\"\"><b>WOLF</b></div><div class=\"sqc\" data-sq=\"cobra\"><img src=\"spy/squad-cobra.png\" alt=\"\"><b>COBRA</b></div><div class=\"sqc\" data-sq=\"shark\"><img src=\"spy/squad-shark.png\" alt=\"\"><b>SHARK</b></div></div>\n<div class=\"ranks\"><div><img src=\"spy/rank-recruit.png\" alt=\"\"><b>Recruit</b><small>start</small></div><i>\u25b6</i><div><img src=\"spy/rank-agent.png\" alt=\"\"><b>Agent</b><small>3 points</small></div><i>\u25b6</i><div><img src=\"spy/rank-elite.png\" alt=\"\"><b>Elite</b><small>6 points</small></div></div></div>", "<div class=\"slide xs xcb\" data-label=\"Mission 1: The codebook\" data-clock=\"11:51\"><div class=\"xk\">\u25b8 MISSION 01 // THE CODEBOOK</div>\n<h1 class=\"xt dec\">The<br><span>Codebook</span></h1><p class=\"xsub\">12 code words. The questions use them\u2026 the texts say them <b>differently</b>.</p>\n<div class=\"cbrow\"><i>\ud83c\udfc5</i><i>\u2b50</i><i>\u2705</i><i>\ud83c\udfdb\ufe0f</i><i>\ud83c\udfaf</i><i>\ud83e\udde0</i><i>\ud83c\udf20</i><i>\ud83d\udcad</i><i>\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67</i><i>\ud83d\udcbc</i><i>\ud83d\ude2e</i><i>\ud83d\udca1</i></div></div>", "<div class=\"slide xs xfc\" data-label=\"Code word 1: recognition\" data-w=\"W01\"><div class=\"xk\">\u25b8 CODEBOOK // WORD 01 OF 12</div>\n<div class=\"fc\"><div class=\"fe\">\ud83c\udfc5</div><div class=\"fw dec\">recognition</div><div class=\"ft\">noun</div>\n<div class=\"fm\">Praise from people for something good you did</div>\n<div class=\"fx\">\u201cJay got <b class=\"kw\">recognition</b> for his science project: his photo went on the school website.\u201d</div>\n<div class=\"fs\">\ud83c\udf99\ufe0f Now you say it: <b>recognition</b>!</div></div>\n<p class=\"ftap\">\ud83d\udc46 Tap the card to show the meaning</p></div>", "<div class=\"slide xs xfc\" data-label=\"Code word 2: celebrity\" data-w=\"W02\"><div class=\"xk\">\u25b8 CODEBOOK // WORD 02 OF 12</div>\n<div class=\"fc\"><div class=\"fe\">\u2b50</div><div class=\"fw dec\">celebrity</div><div class=\"ft\">noun</div>\n<div class=\"fm\">A famous person, like a movie star or a singer</div>\n<div class=\"fx\">\u201cA <b class=\"kw\">celebrity</b> visited Taipei 101, and fans took hundreds of photos.\u201d</div>\n<div class=\"fs\">\ud83c\udf99\ufe0f Now you say it: <b>celebrity</b>!</div></div>\n<p class=\"ftap\">\ud83d\udc46 Tap the card to show the meaning</p></div>", "<div class=\"slide xs xfc\" data-label=\"Code word 3: consent\" data-w=\"W03\"><div class=\"xk\">\u25b8 CODEBOOK // WORD 03 OF 12</div>\n<div class=\"fc\"><div class=\"fe\">\u2705</div><div class=\"fw dec\">consent</div><div class=\"ft\">noun</div>\n<div class=\"fm\">Saying yes, so someone is allowed to do something</div>\n<div class=\"fx\">\u201cYou need your parents' <b class=\"kw\">consent</b> to go on the school trip.\u201d</div>\n<div class=\"fs\">\ud83c\udf99\ufe0f Now you say it: <b>consent</b>!</div></div>\n<p class=\"ftap\">\ud83d\udc46 Tap the card to show the meaning</p></div>", "<div class=\"slide xs xfc\" data-label=\"Code word 4: local authority\" data-w=\"W04\"><div class=\"xk\">\u25b8 CODEBOOK // WORD 04 OF 12</div>\n<div class=\"fc\"><div class=\"fe\">\ud83c\udfdb\ufe0f</div><div class=\"fw dec\">local authority</div><div class=\"ft\">noun</div>\n<div class=\"fm\">The group of people who run a city or town</div>\n<div class=\"fx\">\u201cThe <b class=\"kw\">local authority</b> built a new park near our school.\u201d</div>\n<div class=\"fs\">\ud83c\udf99\ufe0f Now you say it: <b>local authority</b>!</div></div>\n<p class=\"ftap\">\ud83d\udc46 Tap the card to show the meaning</p></div>", "<div class=\"slide xs xfc\" data-label=\"Code word 5: outcome\" data-w=\"W05\"><div class=\"xk\">\u25b8 CODEBOOK // WORD 05 OF 12</div>\n<div class=\"fc\"><div class=\"fe\">\ud83c\udfaf</div><div class=\"fw dec\">outcome</div><div class=\"ft\">noun</div>\n<div class=\"fm\">What happens at the end; the result</div>\n<div class=\"fx\">\u201cWe were nervous about the game, but the <b class=\"kw\">outcome</b> was great: we won!\u201d</div>\n<div class=\"fs\">\ud83c\udf99\ufe0f Now you say it: <b>outcome</b>!</div></div>\n<p class=\"ftap\">\ud83d\udc46 Tap the card to show the meaning</p></div>", "<div class=\"slide xs xfc\" data-label=\"Code word 6: expert\" data-w=\"W06\"><div class=\"xk\">\u25b8 CODEBOOK // WORD 06 OF 12</div>\n<div class=\"fc\"><div class=\"fe\">\ud83e\udde0</div><div class=\"fw dec\">expert</div><div class=\"ft\">noun</div>\n<div class=\"fm\">A person who knows a lot about one thing</div>\n<div class=\"fx\">\u201cMy uncle is a computer <b class=\"kw\">expert</b>, so he fixed my laptop in five minutes.\u201d</div>\n<div class=\"fs\">\ud83c\udf99\ufe0f Now you say it: <b>expert</b>!</div></div>\n<p class=\"ftap\">\ud83d\udc46 Tap the card to show the meaning</p></div>", "<div class=\"slide xs xfc\" data-label=\"Code word 7: fulfill\" data-w=\"W07\"><div class=\"xk\">\u25b8 CODEBOOK // WORD 07 OF 12</div>\n<div class=\"fc\"><div class=\"fe\">\ud83c\udf20</div><div class=\"fw dec\">fulfill</div><div class=\"ft\">verb</div>\n<div class=\"fm\">To make a wish or a dream come true</div>\n<div class=\"fx\">\u201cSeeing snow in Japan <b class=\"kw\">fulfilled</b> my little sister's dream.\u201d</div>\n<div class=\"fs\">\ud83c\udf99\ufe0f Now you say it: <b>fulfill</b>!</div></div>\n<p class=\"ftap\">\ud83d\udc46 Tap the card to show the meaning</p></div>", "<div class=\"slide xs xfc\" data-label=\"Code word 8: desire\" data-w=\"W08\"><div class=\"xk\">\u25b8 CODEBOOK // WORD 08 OF 12</div>\n<div class=\"fc\"><div class=\"fe\">\ud83d\udcad</div><div class=\"fw dec\">desire</div><div class=\"ft\">noun</div>\n<div class=\"fm\">A strong wish for something</div>\n<div class=\"fx\">\u201cAfter a long, hot P.E. class, I have a strong <b class=\"kw\">desire</b> for bubble tea.\u201d</div>\n<div class=\"fs\">\ud83c\udf99\ufe0f Now you say it: <b>desire</b>!</div></div>\n<p class=\"ftap\">\ud83d\udc46 Tap the card to show the meaning</p></div>", "<div class=\"slide xs xfc\" data-label=\"Code word 9: relative\" data-w=\"W09\"><div class=\"xk\">\u25b8 CODEBOOK // WORD 09 OF 12</div>\n<div class=\"fc\"><div class=\"fe\">\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67</div><div class=\"fw dec\">relative</div><div class=\"ft\">noun</div>\n<div class=\"fm\">A person in your family, like a cousin or an aunt</div>\n<div class=\"fx\">\u201cAt Lunar New Year, all my <b class=\"kw\">relatives</b> come to Grandma's house.\u201d</div>\n<div class=\"fs\">\ud83c\udf99\ufe0f Now you say it: <b>relative</b>!</div></div>\n<p class=\"ftap\">\ud83d\udc46 Tap the card to show the meaning</p></div>", "<div class=\"slide xs xfc\" data-label=\"Code word 10: career\" data-w=\"W10\"><div class=\"xk\">\u25b8 CODEBOOK // WORD 10 OF 12</div>\n<div class=\"fc\"><div class=\"fe\">\ud83d\udcbc</div><div class=\"fw dec\">career</div><div class=\"ft\">noun</div>\n<div class=\"fm\">The job you do for many years of your life</div>\n<div class=\"fx\">\u201cMy cousin wants a <b class=\"kw\">career</b> as a doctor, so she studies every night.\u201d</div>\n<div class=\"fs\">\ud83c\udf99\ufe0f Now you say it: <b>career</b>!</div></div>\n<p class=\"ftap\">\ud83d\udc46 Tap the card to show the meaning</p></div>", "<div class=\"slide xs xfc\" data-label=\"Code word 11: unexpected\" data-w=\"W11\"><div class=\"xk\">\u25b8 CODEBOOK // WORD 11 OF 12</div>\n<div class=\"fc\"><div class=\"fe\">\ud83d\ude2e</div><div class=\"fw dec\">unexpected</div><div class=\"ft\">adjective</div>\n<div class=\"fm\">Surprising; you didn&#x27;t think it would happen</div>\n<div class=\"fx\">\u201cWe got an <b class=\"kw\">unexpected</b> day off because of the typhoon!\u201d</div>\n<div class=\"fs\">\ud83c\udf99\ufe0f Now you say it: <b>unexpected</b>!</div></div>\n<p class=\"ftap\">\ud83d\udc46 Tap the card to show the meaning</p></div>", "<div class=\"slide xs xfc\" data-label=\"Code word 12: inspire\" data-w=\"W12\"><div class=\"xk\">\u25b8 CODEBOOK // WORD 12 OF 12</div>\n<div class=\"fc\"><div class=\"fe\">\ud83d\udca1</div><div class=\"fw dec\">inspire</div><div class=\"ft\">verb</div>\n<div class=\"fm\">To give you the idea and the wish to do something</div>\n<div class=\"fx\">\u201cAn Olympic swimmer <b class=\"kw\">inspired</b> me to join the swim team.\u201d</div>\n<div class=\"fs\">\ud83c\udf99\ufe0f Now you say it: <b>inspire</b>!</div></div>\n<p class=\"ftap\">\ud83d\udc46 Tap the card to show the meaning</p></div>", "<div class=\"slide xvault mq\" data-label=\"Crack the Vault \ud83d\udd10\" data-clock=\"11:53\"><div class=\"top\"><span class=\"kick\">CLASSIFIED // CLASS D</span><span class=\"tag\">Crack the Vault</span></div>\n<div class=\"clue\"><small>\ud83d\udd0a CLUE</small><span class=\"ct\">Tap \u201cStart\u201d to get the first clue!</span><button class=\"cgo\">\u25b6 Start</button></div>\n<div class=\"vgrid\"><div class=\"sf\" data-k=\"1\"><div class=\"door\"><span class=\"dial\"></span><b>recognition</b></div><div class=\"in\">\ud83c\udfc5</div></div><div class=\"sf\" data-k=\"2\"><div class=\"door\"><span class=\"dial\"></span><b>celebrity</b></div><div class=\"in\">\u2b50</div></div><div class=\"sf\" data-k=\"3\"><div class=\"door\"><span class=\"dial\"></span><b>consent</b></div><div class=\"in\">\u2705</div></div><div class=\"sf\" data-k=\"4\"><div class=\"door\"><span class=\"dial\"></span><b>local authority</b></div><div class=\"in\">\ud83c\udfdb\ufe0f</div></div><div class=\"sf\" data-k=\"5\"><div class=\"door\"><span class=\"dial\"></span><b>outcome</b></div><div class=\"in\">\ud83c\udfaf</div></div><div class=\"sf\" data-k=\"6\"><div class=\"door\"><span class=\"dial\"></span><b>expert</b></div><div class=\"in\">\ud83e\udde0</div></div><div class=\"sf\" data-k=\"7\"><div class=\"door\"><span class=\"dial\"></span><b>fulfill</b></div><div class=\"in\">\ud83c\udf20</div></div><div class=\"sf\" data-k=\"8\"><div class=\"door\"><span class=\"dial\"></span><b>desire</b></div><div class=\"in\">\ud83d\udcad</div></div><div class=\"sf\" data-k=\"9\"><div class=\"door\"><span class=\"dial\"></span><b>relative</b></div><div class=\"in\">\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67</div></div><div class=\"sf\" data-k=\"10\"><div class=\"door\"><span class=\"dial\"></span><b>career</b></div><div class=\"in\">\ud83d\udcbc</div></div><div class=\"sf\" data-k=\"11\"><div class=\"door\"><span class=\"dial\"></span><b>unexpected</b></div><div class=\"in\">\ud83d\ude2e</div></div><div class=\"sf\" data-k=\"12\"><div class=\"door\"><span class=\"dial\"></span><b>inspire</b></div><div class=\"in\">\ud83d\udca1</div></div></div><div class=\"vdone\">VAULT CRACKED! \ud83d\udd13</div></div>", "<div class=\"slide xs xj xjoke\" data-label=\"Intel break 1 \ud83d\ude0e\" data-j=\"4\"><div class=\"xk\">\u25b8 INTEL BREAK // CLASSIFIED JOKE</div><p class=\"jq dec\">Why was the calendar so nervous on New Year\u2019s Eve?</p><div class=\"crate\" data-step=\"0\"><div class=\"glow\"></div><div class=\"beam\"></div><img class=\"cf on\" src=\"spy/crate-1.webp\" alt=\"\"><img class=\"cf\" src=\"spy/crate-2.webp\" alt=\"\"><img class=\"cf\" src=\"spy/crate-3.webp\" alt=\"\"><img class=\"cf\" src=\"spy/crate-4.webp\" alt=\"\"><img class=\"cf\" src=\"spy/crate-5.webp\" alt=\"\"><img class=\"cf\" src=\"spy/crate-6.webp\" alt=\"\"><div class=\"spl\"><u style=\"--dx:-260px;--dy:-180px;--r:200deg\"></u><u style=\"--dx:-180px;--dy:-260px;--r:-160deg\"></u><u style=\"--dx:-90px;--dy:-300px;--r:120deg\"></u><u style=\"--dx:40px;--dy:-320px;--r:-220deg\"></u><u style=\"--dx:150px;--dy:-270px;--r:180deg\"></u><u style=\"--dx:250px;--dy:-200px;--r:-140deg\"></u><u style=\"--dx:300px;--dy:-90px;--r:240deg\"></u><u style=\"--dx:-300px;--dy:-60px;--r:-200deg\"></u><u style=\"--dx:-200px;--dy:-120px;--r:90deg\"></u><u style=\"--dx:200px;--dy:-140px;--r:-90deg\"></u><u style=\"--dx:90px;--dy:-220px;--r:300deg\"></u><u style=\"--dx:-40px;--dy:-250px;--r:-260deg\"></u></div><div class=\"ja\">Its days were <b>numbered</b>! \ud83d\udcc5</div></div><p class=\"jtap\">\ud83d\udc46 Tap the crate to open it!</p></div>", "<div class=\"slide xs xcase\" data-part=\"p7\" data-label=\"Mission 3: Case files\" data-clock=\"11:54\"><div class=\"xk\">\u25b8 MISSION 03 // CASE FILES</div>\n<h1 class=\"xt dec\">Four young<br><span>volunteers</span></h1>\n<ul class=\"xtips\"><li class=\"rv\" data-t=\"1\">Use your <b>code words</b>: consent = <b>permission</b>.</li><li class=\"rv\" data-t=\"2\">One person can be the answer <b>more than once</b>.</li><li class=\"rv\" data-t=\"3\">Watch out for <b>traps</b>!</li></ul>\n<div class=\"vrow\"><div class=\"vc rv g0\"><span class=\"pp em\">\ud83d\udc74</span><b>A</b><span>Mario</span><small>older people</small></div><div class=\"vc rv g1\"><span class=\"pp em\">\ud83c\udf33</span><b>B</b><span>Sandra</span><small>plants trees</small></div><div class=\"vc rv g2\"><span class=\"pp em\">\u267f</span><b>C</b><span>George</span><small>disabled-friendly</small></div><div class=\"vc rv g3\"><span class=\"pp em\">\ud83d\udc15</span><b>D</b><span>Angela</span><small>walks dogs</small></div></div></div>", "<div class=\"slide xread\" data-part=\"p7\" data-label=\"File A: Mario \ud83c\udfa7\" data-v=\"V1\"><div class=\"top\"><span class=\"kick\">CLASSIFIED // CLASS D</span><span class=\"tag\">Listen and read</span></div>\n<div class=\"rhead\"><span class=\"rp em\">\ud83d\udc74</span><div><small>CASE FILE A</small><b>Mario</b><span>\ud83d\udc74 older people</span></div><button class=\"rplay\">\u25b6 Play</button></div>\n<div class=\"rtext\"><span class=\"ss\">I was always very close to my grandfather, so when he died I was really upset for a long time.</span> <span class=\"ss\">I missed our walks in the park together and our long chats about our lives.</span> <span class=\"ss\">We had a very special relationship.</span> <span class=\"ss\">He&#x27;d been living in a care home for the last three years of his life and I&#x27;d got to know some of the other older people who lived there, too.</span> <span class=\"ss\">After I lost granddad I went back to the care home and started to have a coffee and a chat with some of the other people that lived there.</span> <span class=\"ss\">They told me how much they enjoyed talking to a young person and I persuaded some of my school friends to join me.</span> <span class=\"ss\">I now run a scheme where young people visit older people on a regular basis, especially those that are alone and lonely.</span> <span class=\"ss\">Imagine my surprise last year when I won an award for my scheme for services to the community.</span> <span class=\"ss\">I was even interviewed on local TV.</span> <span class=\"ss\">I couldn&#x27;t believe how my simple idea became so successful.</span></div></div>", "<div class=\"slide xread\" data-part=\"p7\" data-label=\"File B: Sandra \ud83c\udfa7\" data-v=\"V2\"><div class=\"top\"><span class=\"kick\">CLASSIFIED // CLASS D</span><span class=\"tag\">Listen and read</span></div>\n<div class=\"rhead\"><span class=\"rp em\">\ud83c\udf33</span><div><small>CASE FILE B</small><b>Sandra</b><span>\ud83c\udf33 plants trees</span></div><button class=\"rplay\">\u25b6 Play</button></div>\n<div class=\"rtext\"><span class=\"ss\">I&#x27;ve always been interested in the environment and remember doing a project at school on endangered plants and wildlife in general.</span> <span class=\"ss\">Our town has been developed a lot over the last ten years, which has meant that many more houses have been built and trees have been cut down as the land has been cleared by the builders.</span> <span class=\"ss\">I always thought that was a shame and then I heard one of my favorite actors talking on the radio about how they have campaigned to stop developers destroying woodland.</span> <span class=\"ss\">It gave me the idea to organize a project to plant new trees around the town.</span> <span class=\"ss\">I had to get permission from the local council and some homeowners but everyone seemed really positive about the idea.</span> <span class=\"ss\">Then, to my surprise, several local businesses gave money to buy the trees and there are up to 30 of us who are still working on the project.</span></div></div>", "<div class=\"slide xread\" data-part=\"p7\" data-label=\"File C: George \ud83c\udfa7\" data-v=\"V3\"><div class=\"top\"><span class=\"kick\">CLASSIFIED // CLASS D</span><span class=\"tag\">Listen and read</span></div>\n<div class=\"rhead\"><span class=\"rp em\">\u267f</span><div><small>CASE FILE C</small><b>George</b><span>\u267f disabled-friendly</span></div><button class=\"rplay\">\u25b6 Play</button></div>\n<div class=\"rtext\"><span class=\"ss\">My next-door neighbor is a couple of years younger than me and he is disabled, so uses a wheelchair.</span> <span class=\"ss\">I realized how there are still places that are difficult for him to access and he hadn&#x27;t got the confidence to try new things in case his disability was a problem.</span> <span class=\"ss\">I decided to do some research in our neighborhood of the places that were easy for him to go to and those that weren&#x27;t.</span> <span class=\"ss\">I spent a lot of time online reading blogs that people were writing about the problems that disabled people face on a daily basis.</span> <span class=\"ss\">I got chatting to an engineer and architect that work together on new developments to ensure they are disabled-friendly and they gave me loads of brilliant information and advice.</span> <span class=\"ss\">Actually, I got on so well with them that they offered me an apprenticeship, which I am going to start next year when I finish school.</span></div></div>", "<div class=\"slide xread\" data-part=\"p7\" data-label=\"File D: Angela \ud83c\udfa7\" data-v=\"V4\"><div class=\"top\"><span class=\"kick\">CLASSIFIED // CLASS D</span><span class=\"tag\">Listen and read</span></div>\n<div class=\"rhead\"><span class=\"rp em\">\ud83d\udc15</span><div><small>CASE FILE D</small><b>Angela</b><span>\ud83d\udc15 walks dogs</span></div><button class=\"rplay\">\u25b6 Play</button></div>\n<div class=\"rtext\"><span class=\"ss\">I have always had a love of animals from a tiny child.</span> <span class=\"ss\">My parents bought me a rabbit when I was three and then we got a kitten a few years later, and I dreamed of being a vet one day or working in a zoo.</span> <span class=\"ss\">Actually, I have changed my mind about my career goals since then and now I want to be a teacher.</span> <span class=\"ss\">But I still have a love of animals which is why I started to volunteer to walk dogs for people who couldn&#x27;t do it themselves for whatever reason.</span> <span class=\"ss\">Actually, my cousin broke his leg and I said I would walk his dog while he recovered and then I heard about Pet Pals, which is a local charity that helps people in similar situations.</span> <span class=\"ss\">I do about 5 dog walks a week and I love it.</span> <span class=\"ss\">I can&#x27;t really afford to have a dog of my own so it means I get to spend lots of time with other people&#x27;s pups.</span></div></div>", "<div class=\"slide xs xpaper\" data-part=\"p7\" data-label=\"Your turn: Part 7 \u270f\ufe0f\" data-clock=\"11:55\"><div class=\"xk\">\u25b8 SOLO MISSION // NO TALKING</div>\n<h1 class=\"xt dec\">Your turn:<br><span>Part 7</span></h1><p class=\"xsub\">Book page 166 \u00b7 Questions 43\u201352 \u00b7 Choose Mario, Sandra, George or Angela</p>\n<div class=\"ptimer\"><div class=\"pt0\">8:00</div><div class=\"pbtns\"><button data-m=\"6\">6 min</button><button data-m=\"8\">8 min</button><button data-m=\"10\">10 min</button></div></div></div>", "<div class=\"slide xs xj xjoke\" data-label=\"Intel break 2 \ud83d\ude0e\" data-j=\"5\"><div class=\"xk\">\u25b8 INTEL BREAK // CLASSIFIED JOKE</div><p class=\"jq dec\">Why can\u2019t you tell a secret on a farm?</p><div class=\"crate\" data-step=\"0\"><div class=\"glow\"></div><div class=\"beam\"></div><img class=\"cf on\" src=\"spy/crate-1.webp\" alt=\"\"><img class=\"cf\" src=\"spy/crate-2.webp\" alt=\"\"><img class=\"cf\" src=\"spy/crate-3.webp\" alt=\"\"><img class=\"cf\" src=\"spy/crate-4.webp\" alt=\"\"><img class=\"cf\" src=\"spy/crate-5.webp\" alt=\"\"><img class=\"cf\" src=\"spy/crate-6.webp\" alt=\"\"><div class=\"spl\"><u style=\"--dx:-260px;--dy:-180px;--r:200deg\"></u><u style=\"--dx:-180px;--dy:-260px;--r:-160deg\"></u><u style=\"--dx:-90px;--dy:-300px;--r:120deg\"></u><u style=\"--dx:40px;--dy:-320px;--r:-220deg\"></u><u style=\"--dx:150px;--dy:-270px;--r:180deg\"></u><u style=\"--dx:250px;--dy:-200px;--r:-140deg\"></u><u style=\"--dx:300px;--dy:-90px;--r:240deg\"></u><u style=\"--dx:-300px;--dy:-60px;--r:-200deg\"></u><u style=\"--dx:-200px;--dy:-120px;--r:90deg\"></u><u style=\"--dx:200px;--dy:-140px;--r:-90deg\"></u><u style=\"--dx:90px;--dy:-220px;--r:300deg\"></u><u style=\"--dx:-40px;--dy:-250px;--r:-260deg\"></u></div><div class=\"ja\">The corn has <b>ears</b>\u2026 and the potatoes have <b>eyes</b>! \ud83c\udf3d</div></div><p class=\"jtap\">\ud83d\udc46 Tap the crate to open it!</p></div>", "<div class=\"slide xs\" data-label=\"Check your answers\" data-clock=\"11:56\"><div class=\"xk\">\u25b8 DEBRIEF // CASE BY CASE</div><h1 class=\"xt dec\">Close<br><span>the cases</span></h1>\n<div class=\"xsteps\"><div><b>1</b>Ivy reads<br><span>the question.</span></div><div><b>2</b>Your squad's turn?<br><span>Tap the <em>person</em>.</span></div><div><b>3</b>Wrong?<br><span>The next squad can <em>steal</em>!</span></div></div>\n<p class=\"xnote\">Case closed = <b>+1</b> &nbsp;\u00b7&nbsp; Final case at <b>11:59</b>\u2026 don't be late!</p></div>", "<div class=\"slide xcq mq\" data-part=\"p7\" data-cq=\"43\" data-label=\"Case 43\" data-clock=\"11:56\"><div class=\"top\"><span class=\"kick\">CLASSIFIED // CLASS D</span><span class=\"tag\">Case 43</span></div>\n<p class=\"cqq dec\">Which person <b>received public recognition for their voluntary work</b>?</p><div class=\"p4\"><div class=\"pc4\" data-l=\"A\" data-ok=\"1\"><span class=\"cf4 em\">\ud83d\udc74</span><b>A</b><span>Mario</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"B\"><span class=\"cf4 em\">\ud83c\udf33</span><b>B</b><span>Sandra</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"C\"><span class=\"cf4 em\">\u267f</span><b>C</b><span>George</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"D\"><span class=\"cf4 em\">\ud83d\udc15</span><b>D</b><span>Angela</span><em>CASE CLOSED</em></div></div>\n<div class=\"proof\"><div class=\"pq\"><small>THE PROOF \u00b7 MARIO</small>\u201cI won an award for my scheme for services to the community. I was even interviewed on local TV.\u201d</div><div class=\"pw\"><b>Public recognition</b> = he won an <b>award</b> and was on <b>local TV</b>.</div></div></div>", "<div class=\"slide xcq mq\" data-part=\"p7\" data-cq=\"44\" data-label=\"Case 44\" data-clock=\"11:56\"><div class=\"top\"><span class=\"kick\">CLASSIFIED // CLASS D</span><span class=\"tag\">Case 44</span></div>\n<p class=\"cqq dec\">Which person <b>mentions the influence of a celebrity</b>?</p><div class=\"p4\"><div class=\"pc4\" data-l=\"A\"><span class=\"cf4 em\">\ud83d\udc74</span><b>A</b><span>Mario</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"B\" data-ok=\"1\"><span class=\"cf4 em\">\ud83c\udf33</span><b>B</b><span>Sandra</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"C\"><span class=\"cf4 em\">\u267f</span><b>C</b><span>George</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"D\"><span class=\"cf4 em\">\ud83d\udc15</span><b>D</b><span>Angela</span><em>CASE CLOSED</em></div></div>\n<div class=\"proof\"><div class=\"pq\"><small>THE PROOF \u00b7 SANDRA</small>\u201cI heard one of my favorite actors talking on the radio\u201d</div><div class=\"pw\"><b>Celebrity</b> = a famous <b>actor</b>. The actor gave her the idea.</div></div></div>", "<div class=\"slide xcq mq\" data-part=\"p7\" data-cq=\"45\" data-label=\"Case 45\" data-clock=\"11:57\"><div class=\"top\"><span class=\"kick\">CLASSIFIED // CLASS D</span><span class=\"tag\">Case 45</span></div>\n<p class=\"cqq dec\">Which person <b>says they had to get the consent of a local authority</b>?</p><div class=\"p4\"><div class=\"pc4\" data-l=\"A\"><span class=\"cf4 em\">\ud83d\udc74</span><b>A</b><span>Mario</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"B\" data-ok=\"1\"><span class=\"cf4 em\">\ud83c\udf33</span><b>B</b><span>Sandra</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"C\"><span class=\"cf4 em\">\u267f</span><b>C</b><span>George</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"D\"><span class=\"cf4 em\">\ud83d\udc15</span><b>D</b><span>Angela</span><em>CASE CLOSED</em></div></div>\n<div class=\"proof\"><div class=\"pq\"><small>THE PROOF \u00b7 SANDRA</small>\u201cI had to get permission from the local council\u201d</div><div class=\"pw\"><b>Consent</b> = <b>permission</b>. <b>Local authority</b> = <b>local council</b>.</div></div></div>", "<div class=\"slide xcq mq\" data-part=\"p7\" data-cq=\"46\" data-label=\"Case 46\" data-clock=\"11:57\"><div class=\"top\"><span class=\"kick\">CLASSIFIED // CLASS D</span><span class=\"tag\">Case 46</span></div>\n<p class=\"cqq dec\">Which person <b>was surprised at the outcome of their idea</b>?</p><div class=\"p4\"><div class=\"pc4\" data-l=\"A\" data-ok=\"1\"><span class=\"cf4 em\">\ud83d\udc74</span><b>A</b><span>Mario</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"B\"><span class=\"cf4 em\">\ud83c\udf33</span><b>B</b><span>Sandra</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"C\"><span class=\"cf4 em\">\u267f</span><b>C</b><span>George</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"D\"><span class=\"cf4 em\">\ud83d\udc15</span><b>D</b><span>Angela</span><em>CASE CLOSED</em></div></div>\n<div class=\"proof\"><div class=\"pq\"><small>THE PROOF \u00b7 MARIO</small>\u201cI couldn&#x27;t believe how my simple idea became so successful.\u201d</div><div class=\"pw\"><b>Surprised</b> = <b>couldn't believe</b>. The <b>outcome</b> = his idea became <b>successful</b>. Watch out: Sandra was surprised by the money, not by how her idea turned out.</div></div></div>", "<div class=\"slide xcq mq\" data-part=\"p7\" data-cq=\"47\" data-label=\"Case 47\" data-clock=\"11:57\"><div class=\"top\"><span class=\"kick\">CLASSIFIED // CLASS D</span><span class=\"tag\">Case 47</span></div>\n<p class=\"cqq dec\">Which person <b>mentions how an expert helped them</b>?</p><div class=\"p4\"><div class=\"pc4\" data-l=\"A\"><span class=\"cf4 em\">\ud83d\udc74</span><b>A</b><span>Mario</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"B\"><span class=\"cf4 em\">\ud83c\udf33</span><b>B</b><span>Sandra</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"C\" data-ok=\"1\"><span class=\"cf4 em\">\u267f</span><b>C</b><span>George</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"D\"><span class=\"cf4 em\">\ud83d\udc15</span><b>D</b><span>Angela</span><em>CASE CLOSED</em></div></div>\n<div class=\"proof\"><div class=\"pq\"><small>THE PROOF \u00b7 GEORGE</small>\u201can engineer and architect that work together on new developments to ensure they are disabled-friendly and they gave me loads of brilliant information and advice\u201d</div><div class=\"pw\"><b>Experts</b> = an <b>engineer</b> and an <b>architect</b>. <b>Helped</b> = gave him <b>information and advice</b>.</div></div></div>", "<div class=\"slide xcq mq\" data-part=\"p7\" data-cq=\"49\" data-label=\"Case 49\" data-clock=\"11:58\"><div class=\"top\"><span class=\"kick\">CLASSIFIED // CLASS D</span><span class=\"tag\">Case 49</span></div>\n<p class=\"cqq dec\">Which person <b>wanted to improve things for a relative</b>?</p><div class=\"p4\"><div class=\"pc4\" data-l=\"A\"><span class=\"cf4 em\">\ud83d\udc74</span><b>A</b><span>Mario</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"B\"><span class=\"cf4 em\">\ud83c\udf33</span><b>B</b><span>Sandra</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"C\"><span class=\"cf4 em\">\u267f</span><b>C</b><span>George</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"D\" data-ok=\"1\"><span class=\"cf4 em\">\ud83d\udc15</span><b>D</b><span>Angela</span><em>CASE CLOSED</em></div></div>\n<div class=\"proof\"><div class=\"pq\"><small>THE PROOF \u00b7 ANGELA</small>\u201cmy cousin broke his leg and I said I would walk his dog while he recovered\u201d</div><div class=\"pw\"><b>Relative</b> = her <b>cousin</b>. She walked his dog to help him. Watch out: Mario's grandfather is a relative too, but Mario helped other people.</div></div></div>", "<div class=\"slide xcq mq\" data-part=\"p7\" data-cq=\"50\" data-label=\"Case 50\" data-clock=\"11:58\"><div class=\"top\"><span class=\"kick\">CLASSIFIED // CLASS D</span><span class=\"tag\">Case 50</span></div>\n<p class=\"cqq dec\">Which person <b>says that the voluntary work led to a career</b>?</p><div class=\"p4\"><div class=\"pc4\" data-l=\"A\"><span class=\"cf4 em\">\ud83d\udc74</span><b>A</b><span>Mario</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"B\"><span class=\"cf4 em\">\ud83c\udf33</span><b>B</b><span>Sandra</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"C\" data-ok=\"1\"><span class=\"cf4 em\">\u267f</span><b>C</b><span>George</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"D\"><span class=\"cf4 em\">\ud83d\udc15</span><b>D</b><span>Angela</span><em>CASE CLOSED</em></div></div>\n<div class=\"proof\"><div class=\"pq\"><small>THE PROOF \u00b7 GEORGE</small>\u201cthey offered me an apprenticeship, which I am going to start next year when I finish school\u201d</div><div class=\"pw\">An <b>apprenticeship</b> = learning a job, the start of a <b>career</b>. Watch out: Angela talks about career goals, but volunteering didn't lead to her job.</div></div></div>", "<div class=\"slide xcq mq\" data-part=\"p7\" data-cq=\"51\" data-label=\"Case 51\" data-clock=\"11:58\"><div class=\"top\"><span class=\"kick\">CLASSIFIED // CLASS D</span><span class=\"tag\">Case 51</span></div>\n<p class=\"cqq dec\">Which person <b>was given help from an unexpected source</b>?</p><div class=\"p4\"><div class=\"pc4\" data-l=\"A\"><span class=\"cf4 em\">\ud83d\udc74</span><b>A</b><span>Mario</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"B\" data-ok=\"1\"><span class=\"cf4 em\">\ud83c\udf33</span><b>B</b><span>Sandra</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"C\"><span class=\"cf4 em\">\u267f</span><b>C</b><span>George</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"D\"><span class=\"cf4 em\">\ud83d\udc15</span><b>D</b><span>Angela</span><em>CASE CLOSED</em></div></div>\n<div class=\"proof\"><div class=\"pq\"><small>THE PROOF \u00b7 SANDRA</small>\u201cThen, to my surprise, several local businesses gave money to buy the trees\u201d</div><div class=\"pw\"><b>Unexpected</b> = <b>to my surprise</b>. The <b>help</b> = businesses <b>gave money</b>.</div></div></div>", "<div class=\"slide xcq mq\" data-part=\"p7\" data-cq=\"52\" data-label=\"Case 52\" data-clock=\"11:58\"><div class=\"top\"><span class=\"kick\">CLASSIFIED // CLASS D</span><span class=\"tag\">Case 52</span></div>\n<p class=\"cqq dec\">Which person <b>was inspired to help because they missed someone</b>?</p><div class=\"p4\"><div class=\"pc4\" data-l=\"A\" data-ok=\"1\"><span class=\"cf4 em\">\ud83d\udc74</span><b>A</b><span>Mario</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"B\"><span class=\"cf4 em\">\ud83c\udf33</span><b>B</b><span>Sandra</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"C\"><span class=\"cf4 em\">\u267f</span><b>C</b><span>George</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"D\"><span class=\"cf4 em\">\ud83d\udc15</span><b>D</b><span>Angela</span><em>CASE CLOSED</em></div></div>\n<div class=\"proof\"><div class=\"pq\"><small>THE PROOF \u00b7 MARIO</small>\u201cI missed our walks in the park together and our long chats about our lives.\u201d</div><div class=\"pw\">He <b>missed</b> his grandfather, so he started visiting other older people.</div></div></div>", "<div class=\"slide xcq mq\" data-part=\"p7\" data-cq=\"48\" data-final=\"1\" data-label=\"Final case \u26a0\" data-clock=\"11:59\"><div class=\"top\"><span class=\"kick\">CLASSIFIED // CLASS D</span><span class=\"tag\">Case 48</span></div>\n<p class=\"cqq dec\">Which person <b>mentions their voluntary work fulfills their own desire for something they can&#x27;t have</b>?</p><div class=\"p4\"><div class=\"pc4\" data-l=\"A\"><span class=\"cf4 em\">\ud83d\udc74</span><b>A</b><span>Mario</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"B\"><span class=\"cf4 em\">\ud83c\udf33</span><b>B</b><span>Sandra</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"C\"><span class=\"cf4 em\">\u267f</span><b>C</b><span>George</span><em>CASE CLOSED</em></div><div class=\"pc4\" data-l=\"D\" data-ok=\"1\"><span class=\"cf4 em\">\ud83d\udc15</span><b>D</b><span>Angela</span><em>CASE CLOSED</em></div></div>\n<div class=\"proof\"><div class=\"pq\"><small>THE PROOF \u00b7 ANGELA</small>\u201cI can&#x27;t really afford to have a dog of my own so it means I get to spend lots of time with other people&#x27;s pups.\u201d</div><div class=\"pw\">She <b>can't have</b> a dog (<b>can't afford</b> it). Walking other people's dogs <b>fulfills</b> her <b>desire</b> for one.</div></div></div>", "<div class=\"slide xs xmid\" data-label=\"Mission complete\" data-clock=\"11:59\"><canvas class=\"fwc\" width=\"1600\" height=\"900\"></canvas>\n<div class=\"xk\">\u25b8 STATUS: ALL CASES CLOSED</div><div class=\"bigclk\"><span class=\"bc\">11:59:50</span></div><div class=\"cnum\"></div>\n<div class=\"hny\"><b>HAPPY NEW YEAR</b><span>2027</span><small>File saved. Mission accomplished, agents! \ud83c\udf86</small></div></div>", "<div class=\"slide xs\" data-label=\"Mission report\"><div class=\"xk\">\u25b8 MISSION REPORT // TOP SQUAD</div><h1 class=\"xt dec\">Tonight's top squad is\u2026</h1>\n<div class=\"win\"><div class=\"wcard\"><img class=\"wemb\" alt=\"\"><div><b class=\"wname\">?</b><div class=\"wrank\"><img alt=\"\"><span></span></div><div class=\"wpts\"></div></div></div></div>\n<p class=\"xnote wmore\">Happy New Year, agents! Commander Finn is proud of you. (He will never say that out loud.)</p></div>"];
+const stage = document.getElementById('stage'), cv = document.getElementById('ink'), cx = cv.getContext('2d');
+S.forEach(h => stage.insertAdjacentHTML('beforeend', h));
+const slides = [...stage.querySelectorAll('.slide')];
+const jump = document.getElementById('jump');
+slides.forEach((s, i) => { const o = document.createElement('option'); o.value = i; const t = s.querySelector('.tag'); const k = s.querySelector('.kick'); o.textContent = s.dataset.label || ((s.querySelector('h1') || {}).textContent || 'Slide'); jump.appendChild(o); });
+let i = 0, tool = 'none';
+const ink = slides.map(() => []);
+let cur = null;
+function barFit() {
+  for (const el of [document.getElementById('score'), document.getElementById('bar')]) { if (!el) continue;
+    el.style.setProperty('--bs', 1); el.style.zoom = 1; el.style.paddingLeft = el.style.paddingRight = '';
+    const r0 = el.style.right; el.style.right = 'auto'; el.style.width = 'max-content'; const W = el.offsetWidth + 4; el.style.width = ''; el.style.right = r0;
+    el.style.zoom = Math.min(1, innerWidth / W).toFixed(3); }
+}
+function fit() { barFit(); fitStage(); }
+function fitStage() { const bar = document.getElementById('bar'), sc = document.getElementById('score'), wrap = document.getElementById('wrap');
+  const bh = bar ? bar.getBoundingClientRect().height : 60, sh = (sc && document.body.classList.contains('teams')) ? sc.getBoundingClientRect().height : 0;
+  wrap.style.top = sh + 'px'; wrap.style.bottom = bh + 'px'; const k = Math.min(innerWidth / 1600, (innerHeight - bh - sh) / 900) * 0.98; stage.style.transform = 'scale(' + k + ')'; }
+if (window.ResizeObserver) { const ro = new ResizeObserver(() => fitStage()); ['bar', 'score'].forEach(id => { const el = document.getElementById(id); if (el) ro.observe(el); }); }
+addEventListener('load', fit); setTimeout(fit, 300);
+function fitOpts() { document.querySelectorAll('.slide.on .opts').forEach(g => { const os = [...g.querySelectorAll('.opt')]; os.forEach(o => o.style.fontSize = ''); let f = parseFloat(getComputedStyle(os[0] || g).fontSize); while (f > 20 && os.some(o => o.scrollWidth > o.clientWidth + 1)) { f -= 2; os.forEach(o => o.style.fontSize = f + 'px'); } }); }
+new MutationObserver(fitOpts).observe(document.getElementById('stage'), { subtree: true, attributes: true, attributeFilter: ['class'] }); addEventListener('load', fitOpts); setTimeout(fitOpts, 300);
+addEventListener('resize', fit);
+function show() { slides.forEach((s, k) => s.classList.toggle('on', k === i)); document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length; jump.value = i; document.body.classList.remove('show'); document.getElementById('ansBtn').textContent = 'Show answer'; document.getElementById('textov').classList.remove('on'); document.getElementById('wordov').classList.remove('on'); document.getElementById('wordBtn').classList.remove('on'); redraw(); try { history.replaceState(null, '', '#s' + (i + 1)); } catch (e) {} }
+function go(k) { i = Math.max(0, Math.min(slides.length - 1, k)); show(); }
+function redraw() { cx.clearRect(0, 0, 1600, 900); for (const st of ink[i]) drawStroke(st); }
+function drawStroke(st) { if (st.pts.length < 1) return; cx.save(); cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.strokeStyle = st.c; cx.lineWidth = st.w; cx.globalAlpha = st.a; if (st.hl) cx.globalCompositeOperation = 'multiply'; cx.beginPath(); cx.moveTo(st.pts[0][0], st.pts[0][1]); for (const p of st.pts) cx.lineTo(p[0], p[1]); if (st.pts.length === 1) cx.lineTo(st.pts[0][0] + .1, st.pts[0][1]); cx.stroke(); cx.restore(); }
+const TOOLS = { hl: { c: '#FFE14D', w: 36, a: .45, hl: true }, red: { c: '#E23B2E', w: 5, a: 1 }, blue: { c: '#1D5FD1', w: 5, a: 1 }, black: { c: '#111111', w: 5, a: 1 } };
+function setTool(t) { tool = t; document.body.classList.toggle('draw', t !== 'none'); document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t && t !== 'none')); }
+function pt(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 1600 / r.width, (e.clientY - r.top) * 900 / r.height]; }
+function eraseAt(p) { const before = ink[i].length; ink[i] = ink[i].filter(st => !st.pts.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 24)); if (ink[i].length !== before) redraw(); }
+let lastEnd = 0, lastStroke = null;
+function addPoint(st, p) { if (st.hl) { st.pts = [st.pts[0], p]; } else st.pts.push(p); }
+cv.addEventListener('pointerdown', e => {
+  if (tool === 'none') return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+  const p = pt(e);
+  if (tool === 'erase') { eraseAt(p); cur = 'erase'; return; }
+  const T = TOOLS[tool];
+  // bridge short contact losses: continue the previous stroke if we come back quickly and nearby
+  if (lastStroke && ink[i].includes(lastStroke) && lastStroke.c === T.c && Date.now() - lastEnd < 450) {
+    const q = lastStroke.pts[lastStroke.pts.length - 1];
+    if (Math.hypot(q[0] - p[0], q[1] - p[1]) < 140) { cur = lastStroke; addPoint(cur, p); redraw(); return; }
+  }
+  cur = { c: T.c, w: T.w, a: T.a, hl: !!T.hl, pts: [p] }; ink[i].push(cur); redraw();
+});
+cv.addEventListener('pointermove', e => { if (!cur) return; e.preventDefault(); const p = pt(e); if (cur === 'erase') { eraseAt(p); return; } addPoint(cur, p); redraw(); });
+const end = () => { if (cur && cur !== 'erase') { lastStroke = cur; lastEnd = Date.now(); } cur = null; };
+cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end); cv.addEventListener('pointerleave', end);
+// stop old touch screens from scrolling or zooming while drawing
+['touchstart', 'touchmove'].forEach(t => cv.addEventListener(t, e => { if (tool !== 'none') e.preventDefault(); }, { passive: false }));
+document.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => setTool(tool === b.dataset.tool ? 'none' : b.dataset.tool));
+document.getElementById('undo').onclick = () => { ink[i].pop(); redraw(); };
+document.getElementById('clear').onclick = () => { ink[i] = []; redraw(); };
+const hasAns = () => !!slides[i].querySelector('.why,.ok,.fill');
+function next() { go(i + 1); }
+function prev() { go(i - 1); }
+document.getElementById('prev').onclick = prev;
+document.getElementById('next').onclick = next;
+const TX = {"p7": "<h2>Part 7 \u00b7 Young Volunteers</h2><div class='full'><h3>A Mario</h3><p>I was always very close to my grandfather, so when he died I was really upset for a long time. I missed our walks in the park together and our long chats about our lives. We had a very special relationship. He&#x27;d been living in a care home for the last three years of his life and I&#x27;d got to know some of the other older people who lived there, too. After I lost granddad I went back to the care home and started to have a coffee and a chat with some of the other people that lived there. They told me how much they enjoyed talking to a young person and I persuaded some of my school friends to join me. I now run a scheme where young people visit older people on a regular basis, especially those that are alone and lonely. Imagine my surprise last year when I won an award for my scheme for services to the community. I was even interviewed on local TV. I couldn&#x27;t believe how my simple idea became so successful.</p><h3>B Sandra</h3><p>I&#x27;ve always been interested in the environment and remember doing a project at school on endangered plants and wildlife in general. Our town has been developed a lot over the last ten years, which has meant that many more houses have been built and trees have been cut down as the land has been cleared by the builders. I always thought that was a shame and then I heard one of my favorite actors talking on the radio about how they have campaigned to stop developers destroying woodland. It gave me the idea to organize a project to plant new trees around the town. I had to get permission from the local council and some homeowners but everyone seemed really positive about the idea. Then, to my surprise, several local businesses gave money to buy the trees and there are up to 30 of us who are still working on the project.</p><h3>C George</h3><p>My next-door neighbor is a couple of years younger than me and he is disabled, so uses a wheelchair. I realized how there are still places that are difficult for him to access and he hadn&#x27;t got the confidence to try new things in case his disability was a problem. I decided to do some research in our neighborhood of the places that were easy for him to go to and those that weren&#x27;t. I spent a lot of time online reading blogs that people were writing about the problems that disabled people face on a daily basis. I got chatting to an engineer and architect that work together on new developments to ensure they are disabled-friendly and they gave me loads of brilliant information and advice. Actually, I got on so well with them that they offered me an apprenticeship, which I am going to start next year when I finish school.</p><h3>D Angela</h3><p>I have always had a love of animals from a tiny child. My parents bought me a rabbit when I was three and then we got a kitten a few years later, and I dreamed of being a vet one day or working in a zoo. Actually, I have changed my mind about my career goals since then and now I want to be a teacher. But I still have a love of animals which is why I started to volunteer to walk dogs for people who couldn&#x27;t do it themselves for whatever reason. Actually, my cousin broke his leg and I said I would walk his dog while he recovered and then I heard about Pet Pals, which is a local charity that helps people in similar situations. I do about 5 dog walks a week and I love it. I can&#x27;t really afford to have a dog of my own so it means I get to spend lots of time with other people&#x27;s pups.</p></div>"};
+document.getElementById('textBtn').onclick = () => { const o = document.getElementById('textov'); if (o.classList.contains('on')) { o.classList.remove('on'); return; } const p = slides[i].dataset.part; o.innerHTML = TX[p] || '<h2>Choose a question slide first</h2>'; o.classList.add('on'); };
+jump.onchange = () => go(+jump.value);
+document.getElementById('ansBtn').onclick = () => { const on = document.body.classList.toggle('show'); document.getElementById('ansBtn').textContent = on ? 'Hide answer' : 'Show answer'; };
+function full() { const d = document.documentElement; if (!document.fullscreenElement) { (d.requestFullscreen ? d.requestFullscreen() : Promise.reject()).catch(() => { document.body.classList.toggle('full'); fit(); }); } else document.exitFullscreen(); }
+document.getElementById('fullBtn').onclick = full;
+document.addEventListener('fullscreenchange', () => { document.body.classList.toggle('full', !!document.fullscreenElement); fit(); });
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT' || e.target.isContentEditable) return;
+  const k = e.key;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp'].includes(k)) { e.preventDefault(); prev(); }
+  else if (k === 't' || k === 'T') document.getElementById('textBtn').click();
+  else if (k === 'w' || k === 'W') wordHelp();
+  else if (k === 'a' || k === 'A') document.getElementById('ansBtn').click();
+  else if (k === 'h' || k === 'H') setTool(tool === 'hl' ? 'none' : 'hl');
+  else if (k === 'p' || k === 'P') setTool(tool === 'red' ? 'none' : 'red');
+  else if (k === 'e' || k === 'E') setTool(tool === 'erase' ? 'none' : 'erase');
+  else if (k === 'z' || k === 'Z') { ink[i].pop(); redraw(); }
+  else if (k === 'Escape') setTool('none');
+  else if (k === 'f' || k === 'F') full();
+});
+
+// ---- teams ----
+const COLORS = ['#B3262F', '#1F8A4C', '#B8901C', '#2462B0'];
+let team = [];
+try { team = JSON.parse(localStorage.getItem('fceTeamsMid') || '[]'); } catch (x) {}
+let nT = team.length || 4;
+const save = () => { try { localStorage.setItem('fceTeamsMid', JSON.stringify(team)); } catch (x) {} };
+function drawTeams() {
+  while (team.length < nT) team.push({ n: ['Falcon', 'Wolf', 'Cobra', 'Shark'][team.length] || ('Squad ' + (team.length + 1)), s: 0 });
+  team.length = nT;
+  const box = document.getElementById('teams'); box.innerHTML = '';
+  team.forEach((t, k) => {
+    const d = document.createElement('div'); d.className = 'team'; d.style.background = COLORS[k];
+    d.innerHTML = '<span class="tn" contenteditable="true" spellcheck="false" title="Tap to rename"></span><button class="m" aria-label="Minus one">&minus;</button><b class="pts"></b><button class="p" aria-label="Plus one">+</button>';
+    const pts = d.querySelector('.pts');
+    d.querySelector('.tn').textContent = t.n; pts.textContent = t.s;
+    d.querySelector('.tn').oninput = e => { t.n = e.target.textContent; save(); };
+    const bump = v => { t.s = Math.max(0, t.s + v); pts.textContent = t.s; d.classList.remove('bump'); void d.offsetWidth; d.classList.add('bump'); save(); };
+    d.querySelector('.p').onclick = () => bump(1); d.querySelector('.m').onclick = () => bump(-1);
+    box.appendChild(d);
+  });
+  document.getElementById('nteams').value = nT;
+}
+document.getElementById('nteams').onchange = e => { nT = +e.target.value; drawTeams(); save(); };
+document.getElementById('teamBtn').onclick = () => { const on = document.body.classList.toggle('teams'); document.getElementById('teamBtn').classList.toggle('on', on); fit(); };
+document.getElementById('sreset').onclick = () => { if (confirm('Reset all team scores to 0?')) { team.forEach(t => t.s = 0); drawTeams(); save(); } };
+document.getElementById('pick').onclick = () => {
+  const els = [...document.querySelectorAll('.team')]; let n = 0; const total = 12 + Math.floor(Math.random() * els.length * 2);
+  const step = () => { els.forEach(e => e.classList.remove('pick')); els[n % els.length].classList.add('pick'); if (++n < total) setTimeout(step, 50 + n * 14); };
+  step();
+};
+// ---- timer ----
+let tLeft = 0, tId = null; const tEl = document.getElementById('timer');
+function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(); [0, .3, .6].forEach(d => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.25, a.currentTime + d); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + d + .22); o.start(a.currentTime + d); o.stop(a.currentTime + d + .25); }); } catch (x) {} }
+function tShow() { tEl.textContent = tLeft > 0 ? Math.floor(tLeft / 60) + ':' + String(tLeft % 60).padStart(2, '0') : "Time's up!"; tEl.classList.toggle('low', tLeft > 0 && tLeft <= 5); }
+function timer(sec) { clearInterval(tId); tLeft = sec; tEl.className = 'on'; tShow(); tId = setInterval(() => { tLeft--; tShow(); if (tLeft <= 0) { clearInterval(tId); tId = null; tEl.classList.add('up'); beep(); } }, 1000); }
+document.getElementById('t30').onclick = () => timer(30);
+document.getElementById('t60').onclick = () => timer(60);
+tEl.onclick = () => { clearInterval(tId); tId = null; tEl.className = ''; };
+drawTeams();
+
+const WD = {};
+function wordHelp(force) { const o = document.getElementById('wordov'); if (o.classList.contains('on') && !force) { o.classList.remove('on'); document.getElementById('wordBtn').classList.remove('on'); return; } const k = slides[i].dataset.wk; const list = WD[k]; if (!list) { o.innerHTML = '<h2>Choose a question slide first</h2>'; } else { o.innerHTML = '<h2>Word help · Question ' + k + '</h2><table>' + list.map(w => '<tr><td class="w">' + w[0] + '</td><td class="m">' + w[1] + '</td><td class="z">' + w[2] + '</td></tr>').join('') + '</table>'; } o.classList.add('on'); document.getElementById('wordBtn').classList.add('on'); }
+document.getElementById('wordBtn').onclick = () => wordHelp();
+document.getElementById('wordov').onclick = () => wordHelp();
+const m = /^#s(\d+)$/.exec(location.hash); if (m) i = Math.min(slides.length - 1, Math.max(0, +m[1] - 1));
+fit(); show();
+}
+</script><script>
+(function(){
+const stage = document.getElementById('stage');
+const slidesAll = [...document.querySelectorAll('.slide')];
+// ---------- HUD ----------
+const hud = document.createElement('div'); hud.id = 'hud';
+hud.innerHTML = '<i></i><i></i><i></i><i></i><div class="lines"></div><div class="scanl"></div><div class="live">SECURE CHANNEL // LIVE</div><div class="flash"></div>';
+stage.appendChild(hud);
+const flash = hud.querySelector('.flash');
+// ---------- decrypt text effect ----------
+const GL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@$';
+function decrypt(el) {
+  const nodes = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.textContent.trim()) nodes.push(n);
+  nodes.forEach(t => { if (t._orig == null) t._orig = t.textContent; });
+  const t0 = performance.now(), D = 650;
+  (function f(t) { const k = Math.min(1, (t - t0) / D);
+    nodes.forEach(nd => { const o = nd._orig, cut = Math.floor(o.length * k); nd.textContent = o.slice(0, cut) + o.slice(cut).replace(/\S/g, () => GL[Math.random() * GL.length | 0]); });
+    if (k < 1) requestAnimationFrame(f); else nodes.forEach(nd => nd.textContent = nd._orig); })(t0);
+}
+// ---------- sound ----------
+const B = 'spy/audio/'; const AV = {"mc-steal-falcon": "7ddf2762", "a-e45": "9e2b7070", "a-e42": "c2056276", "a-q51": "4c4a0d42", "j3g": "f16b7c70", "j2a": "aa48519d", "a-q44": "287bf958", "a-e35": "118c2df2", "mc-wrong1": "8b4b3328", "h50": "89b64c35", "j1a": "7f1ecbd3", "mc-turn-falcon": "cefbd550", "a-b6": "b47f2a1e", "a-b5": "8d819112", "mc-final": "27ffac8a", "sfx-tick": "d96d8045", "h48": "cc580feb", "h44": "4ac14112", "mc-sq-falcon": "4fb9627f", "mc-steal-wolf": "22e22792", "h32": "a573b0c9", "h38": "75393c1c", "mc-right3": "31995753", "a-e46": "d3d1fbfa", "mc-report": "586c75e6", "sfx-file": "f2053649", "a-e51": "68f5086f", "h43": "4d9fee61", "sfx-power": "e64d046d", "a-q48": "c09b4003", "h46": "72ded712", "mc-proof": "51858ec7", "h37": "dc6898c6", "a-q49": "33058340", "sfx-crowbar": "ad27e256", "sfx-alarm": "cfee1fc1", "a-q37": "d570490f", "sfx-type": "125d2fc3", "a-e48": "1441c62b", "mc-top-wolf": "626fb6b1", "mc-wrong3": "d526d8dc", "music": "e314cc1a", "a-e34": "2979c514", "a-e37": "f62aeb9c", "sfx-rimshot": "237cc852", "sfx-rankup": "f6362c60", "sfx-wrong": "424da12c", "a-q34": "b043b550", "mc-sq-cobra": "fc830bfd", "mc-part5": "e2ca901a", "a-e50": "b2630c97", "mc-rank-elite": "20d232e1", "a-q31": "f7f13b6b", "mc-top-falcon": "4cefb08d", "a-e38": "5c753a81", "h47": "d1b107c2", "mc-rollcall": "94b8ae1f", "a-q40": "685ac8cd", "h42": "8ab4185d", "a-e52": "8d0383bf", "h34": "18feefef", "mc-rankup": "7660b849", "a-e47": "fbd26255", "a-q47": "80a3bd4b", "a-q50": "94409260", "a-q35": "4d5465f5", "mc-sq-wolf": "c88729a4", "sfx-scan": "c537481c", "a-q32": "18998598", "h31": "43e3f80e", "a-e39": "4cbf8635", "mc-right4": "02bf2cd9", "mc-part6": "1b5620a8", "a-q41": "e26f4851", "mc-turn-cobra": "cb6bd079", "a-q33": "f471eaf4", "mc-wrong2": "d38d02a3", "j1q": "86cc986b", "mc-complete": "17ea314f", "h36": "598ab0a2", "mc-steal-shark": "4085267a", "h35": "3a80d3f0", "mc-intro": "06447a89", "a-q52": "d625e5c6", "a-e36": "74ab6740", "h52": "622bde7e", "j2g": "e07a4fca", "mc-right2": "faa3cb54", "a-e43": "57741203", "h51": "777c3dfe", "mc-rank-agent": "1b1717ba", "a-e41": "e06bc580", "sfx-right": "273e884f", "a-q42": "4b95d82c", "h45": "521cf82c", "mc-turn-wolf": "aac12337", "mc-right1": "5ee3e2be", "a-b7": "eeae73f1", "mc-top-shark": "b05cc3b7", "h40": "e85689fd", "a-e33": "97dcd112", "mc-sq-shark": "caad9d14", "sfx-crack": "f8e9f409", "j3q": "2cc66ad5", "a-e49": "1799b3e6", "a-e40": "dadad8c4", "a-q39": "2733930e", "mc-steal-cobra": "76a08e42", "j3a": "273e8a3a", "h49": "7ca8dbcd", "sfx-reveal": "b454de59", "a-q45": "bbd797c4", "sfx-complete": "f2e9df1a", "mc-top-cobra": "37ac0d77", "sfx-creak": "d58b3cdd", "a-e32": "6801ea96", "mc-part7": "d77f27f0", "h41": "4a6daaaf", "mc-turn-shark": "dcf8b588", "a-q43": "b5a01392", "h33": "1407f645", "h39": "c29b5e59", "j1g": "261db266", "j2q": "dc222cb8", "a-e44": "4539d4e2", "a-q46": "9b5623be", "a-e31": "c6196602", "a-q36": "cf194ec2", "a-q38": "36929f53"}; const src = n => B + n + '.mp3?v=' + (AV[n] || '1');
+let mute = false; try { mute = localStorage.getItem('spyMute') === '1'; } catch (e) {}
+const cache = {}; const get = n => cache[n] || (cache[n] = Object.assign(new Audio(src(n)), { preload: 'auto' }));
+['sfx-right', 'sfx-wrong', 'sfx-scan', 'sfx-alarm', 'sfx-type'].forEach(get);
+const music = Object.assign(new Audio(src('music')), { loop: true, preload: 'auto' }); const MV = .25; music.volume = MV;
+let ducks = 0; const duck = on => { const to = on === 2 ? 0 : on ? .07 : MV; const st = music.volume, t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 300); music.volume = Math.min(1, Math.max(0, st + (to - st) * k)); if (k < 1) requestAnimationFrame(f); })(t0); };
+const mb = document.getElementById('musBtn'), sb = document.getElementById('sndBtn');
+let mOn = false; const setMus = on => { mOn = on; if (mOn) music.play().catch(() => {}); else music.pause(); mb.classList.toggle('on', mOn); mb.textContent = mOn ? '🎵 Music on' : '🎵 Music off'; };
+mb.onclick = () => setMus(!mOn);
+// music zones: on for the opening and squads, off during the missions, back on at the end (the teacher can still switch it)
+let mZone = null; window.musZone = s => { const L = s.dataset.label, z = (L === 'Start' || L === 'Squads') ? 'in' : (L === 'Mission complete' || L === 'Mission report') ? 'end' : 'mid'; if (z !== mZone) { mZone = z; setMus(z !== 'mid'); } };
+setTimeout(() => { const s0 = document.querySelector('.slide.on'); if (s0) musZone(s0); }, 0);
+const kick = () => { if (mOn && music.paused) music.play().catch(() => {}); }; addEventListener('pointerdown', kick); addEventListener('keydown', kick);
+const sndUI = () => { sb.textContent = mute ? '🔇 Sound off' : '🔊 Sound on'; sb.classList.toggle('on', !mute); }; sndUI();
+sb.onclick = () => { mute = !mute; try { localStorage.setItem('spyMute', mute ? '1' : '0'); } catch (e) {} if (mute) hush(); sndUI(); };
+addEventListener('keydown', e => { if ((e.key === 'm' || e.key === 'M') && !e.target.isContentEditable) mb.click(); });
+window.sfx = function (n, vol) { if (mute) return null; const a = get(n).cloneNode(); a.volume = vol || .75; a.play().catch(() => {}); return a; };
+// ---------- Commander Finn ----------
+const cmd = document.createElement('div'); cmd.id = 'cmd';
+cmd.innerHTML = '<div class="sb"><b>CMDR. FINN</b><span class="wv"><i></i><i></i><i></i><i></i><i></i><i></i></span></div><img alt="">';
+stage.appendChild(cmd);
+const ana = document.createElement('div'); ana.id = 'ana';
+ana.innerHTML = '<div class="sb"><b>AGENT IVY</b><span class="wv"><i></i><i></i><i></i><i></i><i></i><i></i></span></div><img alt="">';
+stage.appendChild(ana);
+const ivyImg = ana.querySelector('img'); ivyImg.onerror = () => ana.classList.add('noimg'); ivyImg.onload = () => ana.classList.remove('noimg');
+function ivPose(p) { const want = 'spy/ivy-' + p + '.png'; if (!ivyImg.src.endsWith(want)) ivyImg.src = want; ana.classList.toggle('flip', (p === 'point') !== ana.classList.contains('left')); }
+['talk', 'point', 'smile'].forEach(p => { const i = new Image(); i.src = 'spy/ivy-' + p + '.png'; });
+const IPOSE = n => /^h\d/.test(n) ? 'talk' : /^j\dq$/.test(n) ? 'smile' : /^j\dg$/.test(n) ? 'point' : IPOSE0(n);
+const IPOSE0 = n => /a-b/.test(n) ? 'point' : /a-e/.test(n) ? 'smile' : 'talk';
+const POSE = n => /right/.test(n) ? 'thumbs' : /wrong|proof/.test(n) ? 'suspicious' : /turn|steal/.test(n) ? 'point' : /rank|complete/.test(n) ? 'salute' : /final|report|top-/.test(n) ? 'impressed' : 'calm';
+Object.values({ a: 'calm', b: 'thumbs', c: 'suspicious', d: 'point', e: 'salute', f: 'impressed' }).forEach(p => { const i = new Image(); i.src = 'spy/cmd-' + p + '.png'; });
+let hideT = null;
+function cmdShow(nm) { clearTimeout(hideT); const s = document.querySelector('.slide.on'); if (/^v\d$/.test(nm)) { cmd.classList.remove('on'); ana.classList.remove('on'); return; }
+  cmd.classList.remove('rt'); if (nm.startsWith('a-') || /^h\d/.test(nm) || /^j\d[qg]$/.test(nm) || /^(w\d\d|i0\d|q\d\d|e\d\d)$/.test(nm)) { cmd.classList.remove('on'); ana.classList.toggle('left', !!(s && s.classList.contains('hunt'))); ana.classList.toggle('big', !!(s && s.classList.contains('xs'))); ivPose(IPOSE(nm)); ana.classList.add('on'); return; }
+  ana.classList.remove('on');
+  cmd.classList.toggle('big', !!(s && s.classList.contains('xs') && (!s.classList.contains('xj') || s.classList.contains('xjoke'))));
+  cmd.querySelector('img').src = 'spy/cmd-' + POSE(nm) + '.png'; cmd.classList.add('on');
+  const sq = /mc-sq-(\w+)/.exec(nm); document.querySelectorAll('.sqc').forEach(c => c.classList.toggle('lit', !!sq && c.dataset.sq === sq[1])); }
+function cmdHide() { clearTimeout(hideT); hideT = setTimeout(() => { cmd.classList.remove('on'); ana.classList.remove('on'); }, 350); }
+// ---------- Agent Ivy shows what she says ----------
+const CUES = {"a-b5": [[7.6, "on", "li[data-t=\"1\"]"], [7.6, "lit", "li[data-t=\"1\"]"], [7.6, "pane", ".d1"], [11.26, "on", ".ord i:nth-of-type(1)"], [11.81, "on", ".ord i:nth-of-type(2)"], [12.36, "on", ".ord i:nth-of-type(3)"], [12.91, "on", ".ord i:nth-of-type(4)"], [13.46, "on", ".ord i:nth-of-type(5)"], [14.01, "on", ".ord i:nth-of-type(6)"], [17.35, "on", ".d1 .cap"], [23.96, "on", "li[data-t=\"2\"]"], [23.96, "lit", "li[data-t=\"2\"]"], [23.96, "pane", ".d2"], [27.74, "on", ".d2 .r1"], [30.95, "on", ".d2 .r2"], [33.92, "on", ".d2 .r3"], [36.48, "on", "li[data-t=\"3\"]"], [36.48, "lit", "li[data-t=\"3\"]"], [36.48, "pane", ".d3"], [39.95, "on", ".s1"], [41.4, "on", ".s2"], [43.29, "on", ".s3"]], "a-b6": [[2.95, "on", ".c7 .k0"], [2.95, "pane", ".d0"], [3.3000000000000003, "on", ".c7 .k1"], [3.6500000000000004, "on", ".c7 .k2"], [4.0, "on", ".c7 .k3"], [4.35, "on", ".c7 .k4"], [4.7, "on", ".c7 .k5"], [5.05, "on", ".c7 .k6"], [6.2, "on", ".c7 .fk"], [6.2, "go", ".c7 .fk"], [6.2, "on", ".d0 .cap"], [10.15, "on", "li[data-t=\"1\"]"], [10.15, "lit", "li[data-t=\"1\"]"], [10.15, "pane", ".d1"], [11.2, "on", ".sbf"], [11.2, "lit", ".sbf"], [13.59, "on", ".saf"], [13.59, "lit", ".saf"], [15.88, "on", ".gp"], [15.88, "on", ".d1 .a1"], [15.88, "on", ".d1 .cap"], [15.88, "lit", ".gp"], [19.87, "on", "li[data-t=\"2\"]"], [19.87, "lit", "li[data-t=\"2\"]"], [19.87, "pane", ".d2"], [23.0, "on", ".c1"], [24.01, "on", ".c2"], [24.87, "on", ".c3"], [25.7, "on", ".c4"], [26.72, "on", ".c5"], [28.7, "on", ".e1"], [28.7, "lit", ".e1 .nw"], [32.99, "on", ".e1 .bk"], [32.99, "lit", ".e1 .tg"], [37.03, "on", "li[data-t=\"3\"]"], [37.03, "lit", "li[data-t=\"3\"]"], [37.03, "pane", ".d3"], [37.03, "on", ".xcard"], [38.6, "go", ".xcard"]], "a-b7": [[5.8, "on", ".mt.g0"], [6.61, "on", ".mt.g1"], [7.37, "on", ".mt.g2"], [8.0, "on", ".mt.g3"], [9.89, "on", "li[data-t=\"1\"]"], [9.89, "lit", "li[data-t=\"1\"]"], [9.89, "pane", ".d1"], [17.17, "on", ".d1 .m1"], [17.17, "lit", ".d1 .m1"], [21.46, "on", ".d1 .m2"], [21.46, "lit", ".d1 .cw.m2"], [22.9, "on", ".d1 .m3"], [24.09, "on", "li[data-t=\"2\"]"], [24.09, "lit", "li[data-t=\"2\"]"], [24.09, "pane", ".d2"], [25.39, "on", ".o1"], [26.6, "on", ".o2"], [27.8, "on", ".o3"], [28.6, "on", ".o4"], [30.68, "on", "li[data-t=\"3\"]"], [30.68, "lit", "li[data-t=\"3\"]"], [30.68, "pane", ".d3"], [31.88, "on", ".t0"], [33.8, "on", ".t1"], [36.4, "on", ".two .x"], [36.4, "on", ".two .v"], [36.4, "lit", ".tc:nth-child(2)"], [39.4, "pane", ".d0"]], "a-q31": [[3.62, "lit", ".qq"]], "a-q32": [[2.61, "lit", ".qq"]], "a-q33": [[2.7, "lit", ".qq"]], "a-q34": [[3.64, "lit", ".qq"]], "a-q35": [[2.62, "lit", ".qq"]], "a-q36": [[2.73, "lit", ".qq"]], "a-q37": [[0.3, "lit", ".qq"]], "a-q38": [[0.3, "lit", ".qq"]], "a-q39": [[0.3, "lit", ".qq"]], "a-q40": [[0.3, "lit", ".qq"]], "a-q41": [[0.3, "lit", ".qq"]], "a-q42": [[0.3, "lit", ".qq"]], "a-q43": [[2.56, "lit", ".qq b"]], "a-q44": [[2.46, "lit", ".qq b"]], "a-q45": [[2.17, "lit", ".qq b"]], "a-q46": [[2.4, "lit", ".qq b"]], "a-q47": [[2.31, "lit", ".qq b"]], "a-q48": [[2.23, "lit", ".qq b"]], "a-q49": [[2.25, "lit", ".qq b"]], "a-q50": [[2.07, "lit", ".qq b"]], "a-q51": [[2.21, "lit", ".qq b"]], "a-q52": [[2.24, "lit", ".qq b"]], "a-e31": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.17, "lit", ".pt .pf"], [2.27, "on", ".why .pc[data-k=\"0\"]"], [14.9, "trap", ".ol [data-l=\"B\"]"], [14.9, "lit", ".ol [data-l=\"B\"]"], [14.9, "pose", "point"], [14.9, "on", ".why .wn"]], "h31": [[1.2, "mark", ".ol .ok, .g6x.cur"], [1.2, "lit", ".ol .ok"], [5.8, "mark", ".hnt"], [5.8, "lit", ".pt"], [8.18, "off", ""], [18.41, "lit", ".hnt"], [18.41, "go", ".hnt"]], "a-e32": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.17, "lit", ".pt .pf"], [2.27, "on", ".why .pc[data-k=\"0\"]"], [13.54, "trap", ".ol [data-l=\"D\"]"], [13.54, "lit", ".ol [data-l=\"D\"]"], [13.54, "pose", "point"], [13.54, "on", ".why .wn"]], "h32": [[1.19, "mark", ".ol .ok, .g6x.cur"], [1.19, "lit", ".ol .ok"], [5.92, "mark", ".hnt"], [5.92, "lit", ".pt"], [8.35, "off", ""], [15.61, "lit", ".hnt"], [15.61, "go", ".hnt"]], "a-e33": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.2, "lit", ".pt .pf"], [2.3, "on", ".why .pc[data-k=\"0\"]"], [12.66, "trap", ".ol [data-l=\"C\"]"], [12.66, "lit", ".ol [data-l=\"C\"]"], [12.66, "pose", "point"], [12.66, "on", ".why .wn"]], "h33": [[1.19, "mark", ".ol .ok, .g6x.cur"], [1.19, "lit", ".ol .ok"], [5.44, "mark", ".hnt"], [5.44, "lit", ".pt"], [7.85, "off", ""], [14.21, "lit", ".hnt"], [14.21, "go", ".hnt"]], "a-e34": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.2, "lit", ".pt .pf"], [2.3, "on", ".why .pc[data-k=\"0\"]"]], "h34": [[1.19, "mark", ".ol .ok, .g6x.cur"], [1.19, "lit", ".ol .ok"], [5.69, "mark", ".hnt"], [5.69, "lit", ".pt"], [8.08, "off", ""], [14.94, "lit", ".hnt"], [14.94, "go", ".hnt"]], "a-e35": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.2, "lit", ".pt .pf"], [2.3, "on", ".why .pc[data-k=\"0\"]"], [10.04, "trap", ".ol [data-l=\"A\"]"], [10.04, "lit", ".ol [data-l=\"A\"]"], [10.04, "pose", "point"], [10.04, "on", ".why .wn"], [15.41, "trap", ".ol [data-l=\"D\"]"], [15.41, "lit", ".ol [data-l=\"D\"]"], [15.41, "pose", "point"]], "h35": [[1.18, "mark", ".ol .ok, .g6x.cur"], [1.18, "lit", ".ol .ok"], [4.83, "mark", ".hnt"], [4.83, "lit", ".pt"], [7.22, "off", ""], [12.45, "lit", ".hnt"], [12.45, "go", ".hnt"]], "a-e36": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.18, "lit", ".pt .pf"], [2.28, "on", ".why .pc[data-k=\"0\"]"], [8.93, "trap", ".ol [data-l=\"D\"]"], [8.93, "lit", ".ol [data-l=\"D\"]"], [8.93, "pose", "point"], [8.93, "on", ".why .wn"]], "h36": [[1.19, "mark", ".ol .ok, .g6x.cur"], [1.19, "lit", ".ol .ok"], [5.39, "mark", ".hnt"], [5.39, "lit", ".pt"], [7.79, "off", ""], [12.62, "lit", ".hnt"], [12.62, "go", ".hnt"]], "a-e37": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.18, "lit", ".pt .pf"], [2.28, "on", ".why .pc[data-k=\"0\"]"]], "h37": [[0.1, "lit", ".qq"], [0.1, "lit", ".g6x.cur"], [5.11, "mark", ".ol .ok, .g6x.cur"], [5.11, "lit", ".ol .ok"], [5.92, "lit", ".g6x.cur"], [15.77, "mark", ".hnt"], [15.77, "lit", ".pt"], [18.16, "off", ""], [26.04, "lit", ".hnt"], [26.04, "go", ".hnt"]], "a-e38": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.19, "lit", ".pt .pf"], [2.29, "on", ".why .pc[data-k=\"0\"]"]], "h38": [[0.1, "lit", ".qq"], [0.1, "lit", ".g6x.cur"], [5.06, "mark", ".ol .ok, .g6x.cur"], [5.06, "lit", ".ol .ok"], [5.91, "lit", ".g6x.cur"], [14.42, "mark", ".hnt"], [14.42, "lit", ".pt"], [17.08, "off", ""], [25.26, "lit", ".hnt"], [25.26, "go", ".hnt"]], "a-e39": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.16, "lit", ".pt .pf"], [2.26, "on", ".why .pc[data-k=\"0\"]"], [13.55, "trap", ".ol [data-l=\"F\"]"], [13.55, "lit", ".ol [data-l=\"F\"]"], [13.55, "pose", "point"], [13.55, "on", ".why .wn"]], "h39": [[0.1, "lit", ".qq"], [0.1, "lit", ".g6x.cur"], [4.71, "mark", ".ol .ok, .g6x.cur"], [4.71, "lit", ".ol .ok"], [5.59, "lit", ".g6x.cur"], [15.14, "mark", ".hnt"], [15.14, "lit", ".pt"], [17.26, "off", ""], [24.86, "lit", ".hnt"], [24.86, "go", ".hnt"]], "a-e40": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.17, "lit", ".pt .pf"], [2.27, "on", ".why .pc[data-k=\"0\"]"]], "h40": [[0.1, "lit", ".qq"], [0.1, "lit", ".g6x.cur"], [4.27, "mark", ".ol .ok, .g6x.cur"], [4.27, "lit", ".ol .ok"], [5.19, "lit", ".g6x.cur"], [17.71, "mark", ".hnt"], [17.71, "lit", ".pt"], [19.82, "off", ""], [26.72, "lit", ".hnt"], [26.72, "go", ".hnt"]], "a-e41": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.35, "lit", ".pt .pf"], [2.45, "on", ".why .pc[data-k=\"0\"]"]], "h41": [[0.1, "lit", ".qq"], [0.1, "lit", ".g6x.cur"], [4.37, "mark", ".ol .ok, .g6x.cur"], [4.37, "lit", ".ol .ok"], [5.3, "lit", ".g6x.cur"], [11.9, "mark", ".hnt"], [11.9, "lit", ".pt"], [14.0, "off", ""], [20.02, "lit", ".hnt"], [20.02, "go", ".hnt"]], "a-e42": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.22, "lit", ".pt .pf"], [2.32, "on", ".why .pc[data-k=\"0\"]"], [14.97, "trap", ".ol [data-l=\"F\"]"], [14.97, "lit", ".ol [data-l=\"F\"]"], [14.97, "pose", "point"], [14.97, "on", ".why .wn"]], "h42": [[0.1, "lit", ".qq"], [0.1, "lit", ".g6x.cur"], [4.38, "mark", ".ol .ok, .g6x.cur"], [4.38, "lit", ".ol .ok"], [5.33, "lit", ".g6x.cur"], [12.53, "mark", ".hnt"], [12.53, "lit", ".pt"], [14.63, "off", ""], [21.9, "lit", ".hnt"], [21.9, "go", ".hnt"]], "a-e43": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.97, "lit", ".pt .pf"], [3.07, "on", ".why .pc[data-k=\"0\"]"], [12.05, "trap", ".ol [data-l=\"A\"]"], [12.05, "lit", ".ol [data-l=\"A\"]"], [12.05, "pose", "point"], [12.05, "on", ".why .wn"]], "h43": [[1.14, "mark", ".ol .ok, .g6x.cur"], [1.14, "lit", ".ol .ok"], [3.05, "mark", ".hnt"], [3.05, "lit", ".pt"], [5.16, "off", ""], [11.78, "lit", ".hnt"], [11.78, "go", ".hnt"]], "a-e44": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.98, "lit", ".pt .pf"], [3.08, "on", ".why .pc[data-k=\"0\"]"], [11.54, "trap", ".ol [data-l=\"C\"]"], [11.54, "lit", ".ol [data-l=\"C\"]"], [11.54, "pose", "point"], [11.54, "on", ".why .wn"]], "h44": [[1.12, "mark", ".ol .ok, .g6x.cur"], [1.12, "lit", ".ol .ok"], [3.03, "mark", ".hnt"], [3.03, "lit", ".pt"], [5.14, "off", ""], [14.66, "lit", ".hnt"], [14.66, "go", ".hnt"]], "a-e45": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.91, "lit", ".pt .pf"], [3.01, "on", ".why .pc[data-k=\"0\"]"]], "h45": [[1.13, "mark", ".ol .ok, .g6x.cur"], [1.13, "lit", ".ol .ok"], [3.02, "mark", ".hnt"], [3.02, "lit", ".pt"], [5.19, "off", ""], [14.85, "lit", ".hnt"], [14.85, "go", ".hnt"]], "a-e46": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.89, "lit", ".pt .pf"], [2.99, "on", ".why .pc[data-k=\"0\"]"], [10.46, "trap", ".ol [data-l=\"A\"]"], [10.46, "lit", ".ol [data-l=\"A\"]"], [10.46, "pose", "point"], [10.46, "on", ".why .wn"]], "h46": [[1.29, "mark", ".ol .ok, .g6x.cur"], [1.29, "lit", ".ol .ok"], [3.24, "mark", ".hnt"], [3.24, "lit", ".pt"], [5.54, "off", ""], [13.27, "lit", ".hnt"], [13.27, "go", ".hnt"]], "a-e47": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.77, "lit", ".pt .pf"], [2.87, "on", ".why .pc[data-k=\"0\"]"]], "h47": [[1.18, "mark", ".ol .ok, .g6x.cur"], [1.18, "lit", ".ol .ok"], [3.0, "mark", ".hnt"], [3.0, "lit", ".pt"], [5.24, "off", ""], [13.39, "lit", ".hnt"], [13.39, "go", ".hnt"]], "a-e48": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.91, "lit", ".pt .pf"], [3.01, "on", ".why .pc[data-k=\"0\"]"]], "h48": [[1.23, "mark", ".ol .ok, .g6x.cur"], [1.23, "lit", ".ol .ok"], [3.04, "mark", ".hnt"], [3.04, "lit", ".pt"], [5.28, "off", ""], [12.16, "lit", ".hnt"], [12.16, "go", ".hnt"]], "a-e49": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.7600000000000002, "lit", ".pt .pf"], [2.86, "on", ".why .pc[data-k=\"0\"]"]], "h49": [[1.19, "mark", ".ol .ok, .g6x.cur"], [1.19, "lit", ".ol .ok"], [3.01, "mark", ".hnt"], [3.01, "lit", ".pt"], [5.24, "off", ""], [12.83, "lit", ".hnt"], [12.83, "go", ".hnt"]], "a-e50": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [1.92, "lit", ".pt .pf"], [2.02, "on", ".why .pc[data-k=\"0\"]"]], "h50": [[1.19, "mark", ".ol .ok, .g6x.cur"], [1.19, "lit", ".ol .ok"], [3.01, "mark", ".hnt"], [3.01, "lit", ".pt"], [5.25, "off", ""], [12.1, "lit", ".hnt"], [12.1, "go", ".hnt"]], "a-e51": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.8200000000000003, "lit", ".pt .pf"], [2.92, "on", ".why .pc[data-k=\"0\"]"], [11.08, "trap", ".ol [data-l=\"D\"]"], [11.08, "lit", ".ol [data-l=\"D\"]"], [11.08, "pose", "point"], [11.08, "on", ".why .wn"]], "h51": [[1.21, "mark", ".ol .ok, .g6x.cur"], [1.21, "lit", ".ol .ok"], [3.02, "mark", ".hnt"], [3.02, "lit", ".pt"], [5.26, "off", ""], [12.12, "lit", ".hnt"], [12.12, "go", ".hnt"]], "a-e52": [[0, "mark", ".hnt"], [0.15, "mark", ".ol .ok, .g6x.cur"], [0.15, "lit", ".ol .ok"], [2.8000000000000003, "lit", ".pt .pf"], [2.9, "on", ".why .pc[data-k=\"0\"]"]], "h52": [[1.22, "mark", ".ol .ok, .g6x.cur"], [1.22, "lit", ".ol .ok"], [2.99, "mark", ".hnt"], [2.99, "lit", ".pt"], [5.23, "off", ""], [13.03, "lit", ".hnt"], [13.03, "go", ".hnt"]], "mc-intro": [[0.05, "on", ".xfold.sf"], [10.1, "sfx", "sfx-file"], [10.1, "go", ".xfold.sf"], [10.1, "go", ".xflash"], [10.45, "on", ".xmis div:nth-child(1)"], [10.85, "on", ".xmis div:nth-child(2)"], [11.25, "on", ".xmis div:nth-child(3)"], [15.37, "lit", ".xt span"]]};
+const ret = document.createElement('div'); ret.id = 'ret'; ret.innerHTML = '<i></i><i></i><i></i><i></i>'; stage.appendChild(ret);
+const IVC = ['iv-lit', 'iv-on', 'iv-go', 'iv-trap'];
+function ivReset(s) { if (!s) return; IVC.forEach(c => s.querySelectorAll('.' + c).forEach(e => e.classList.remove(c))); }
+function retTo(el) { if (!el) { ret.classList.remove('on'); return; } const sr = stage.getBoundingClientRect(), k = sr.width / 1600, r = el.getBoundingClientRect(); if (!r.width) { ret.classList.remove('on'); return; }
+  const p = 10; Object.assign(ret.style, { left: ((r.left - sr.left) / k - p) + 'px', top: ((r.top - sr.top) / k - p) + 'px', width: (r.width / k + 2 * p) + 'px', height: (r.height / k + 2 * p) + 'px' }); ret.classList.add('on'); }
+function ivAct(s, c) { const a = c[1], sel = c[2];
+  if (a === 'pose') { ivPose(sel); return; }
+  if (a === 'sfx') { sfx(sel); return; }
+  if (a === 'mark') { s.querySelectorAll(sel).forEach(e => e.classList.add('rev')); return; }
+  if (a === 'off') { s.querySelectorAll('.iv-lit').forEach(e => e.classList.remove('iv-lit')); retTo(null); return; }
+  const els = [...s.querySelectorAll(sel)]; if (!els.length) return;
+  if (a === 'lit') { s.querySelectorAll('.iv-lit').forEach(e => e.classList.remove('iv-lit')); els.forEach(e => e.classList.add('iv-lit')); setTimeout(() => retTo(els[0].closest('.ivb') ? null : els[0]), 30); }
+  else if (a === 'on') els.forEach(e => e.classList.add('iv-on'));
+  else if (a === 'trap') els.forEach(e => e.classList.add('iv-trap'));
+  else if (a === 'go') els.forEach(e => { e.classList.remove('iv-go'); void e.offsetWidth; e.classList.add('iv-go'); });
+  else if (a === 'pane') { const p = els[0]; [...p.parentNode.children].forEach(d => d.classList.toggle('iv-on', d === p)); } }
+let run = null;
+function cueStart(nm, a) { cueStop(false); const L = CUES[nm], s = document.querySelector('.slide.on'); if (!L || !s) return; s.classList.add('ivrun'); const r = { s, a, L, k: 0 }; run = r;
+  (function f() { if (run !== r) return; const t = a.currentTime; while (r.k < L.length && L[r.k][0] <= t) ivAct(s, L[r.k++]); requestAnimationFrame(f); })(); }
+function cueStop(done) { if (!run) return; const r = run; run = null;
+  if (done) while (r.k < r.L.length) { const c = r.L[r.k++]; if (c[1] !== 'lit' && c[1] !== 'pose' && c[1] !== 'go') ivAct(r.s, c); }
+  r.s.querySelectorAll('.iv-lit').forEach(e => e.classList.remove('iv-lit')); retTo(null); }
+function ivEnd() { cueStop(false); document.querySelectorAll('.slide.ivrun').forEach(s => s.classList.remove('ivrun')); }
+// ---------- voices: one at a time, music ducks ----------
+let cur = null, seq = 0; const pend = [];
+window.sayAfter = l => { if (cur) pend.push(...l); else say(l); };
+window.say = function (list, done) { if (mute) { if (done) done(); return; } const id = ++seq; if (cur) { cur.pause(); cur = null; } let i = 0;
+  cueStop(false); { const s0 = document.querySelector('.slide.on'); if (s0 && list.some(n => CUES[n.split(/[@~]/)[0]])) { ivReset(s0); s0.classList.add('ivrun'); } }
+  const next = () => { if (id !== seq) return; if (i >= list.length) { duck(false); cur = null; cmdHide(); ivEnd(); if (done) done(); if (pend.length) { const p = pend.splice(0); setTimeout(() => say(p), 300); } return; }
+    const full = list[i++], m = full.match(/^([^@~]+)(?:@([\d.]+))?(?:~([\d.]+))?$/), nm = m[1], st = +m[2] || 0, en = m[3] ? +m[3] : 0;
+    const a = get(nm); a.currentTime = st; a.volume = 1; cur = a; a.onended = () => { cueStop(!en); next(); };
+    if (en) (function w() { if (cur !== a || id !== seq) return; if (a.currentTime >= en) { a.pause(); a.onended(); return; } requestAnimationFrame(w); })();
+    a.onerror = () => { if (id === seq) next(); }; a.play().then(() => { if (id === seq) { cmdShow(nm); cueStart(nm, a); } }).catch(() => { if (id === seq) setTimeout(next, 0); }); };
+  duck(true); next(); };
+window.hush = function () { seq++; if (cur) { cur.pause(); cur = null; } cmdHide(); duck(false); ivEnd(); };
+// ---------- squads ----------
+const SQ = ['falcon', 'wolf', 'cobra', 'shark'];
+const RANK = s => s >= 6 ? 2 : s >= 3 ? 1 : 0, RN = ['recruit', 'agent', 'elite'];
+const lastRank = [];
+function decorate() {
+  document.querySelectorAll('#teams .team').forEach((d, k) => {
+    d.style.setProperty('--tc', d.style.background || '#3FE0D0');
+    if (!d.querySelector('.emb')) { const e = document.createElement('img'); e.className = 'emb'; e.src = 'spy/squad-' + SQ[k] + '.png'; e.alt = ''; d.prepend(e);
+      const r = document.createElement('img'); r.className = 'rk'; r.alt = ''; d.querySelector('.tn').after(r); }
+    const s = +d.querySelector('.pts').textContent || 0, r = RANK(s), ri = d.querySelector('.rk'), want = 'spy/rank-' + RN[r] + '.png';
+    if (!ri.src.endsWith(want)) ri.src = want;
+    if (lastRank[k] != null && r > lastRank[k]) rankUp(d, r);
+    lastRank[k] = r;
+  });
+}
+function rankUp(d, r) { d.classList.remove('rankup'); void d.offsetWidth; d.classList.add('rankup');
+  setTimeout(() => sfx('sfx-rankup'), 700); sayAfter(['mc-rank-' + RN[r]]); }
+new MutationObserver(decorate).observe(document.getElementById('teams'), { childList: true, subtree: true, characterData: true });
+decorate();
+const teamsOn = () => { const tb = document.getElementById('teamBtn'); if (tb && !document.body.classList.contains('teams')) tb.click(); };
+teamsOn(); addEventListener('load', teamsOn);
+const squads = () => [...document.querySelectorAll('#teams .team')];
+
+// ---------- top and bottom bars: always one row, shrink to fit any screen ----------
+new MutationObserver(() => requestAnimationFrame(fit)).observe(document.getElementById('teams'), { childList: true });
+addEventListener('load', () => setTimeout(fit, 50)); setTimeout(fit, 0);
+
+// ---------- Intel break: one tap pries the crate open ----------
+document.querySelectorAll('.xjoke .crate').forEach(cr => {
+  const s = cr.closest('.slide'), fr = [...cr.querySelectorAll('.cf')], show = k => fr.forEach((f, i) => f.classList.toggle('on', i === k - 1));
+  const shake = () => { cr.classList.remove('shk'); void cr.offsetWidth; cr.classList.add('shk'); };
+  let T = []; const at = (ms, f) => T.push(setTimeout(() => { if (document.querySelector('.slide.on') === s) f(); }, ms));
+  const open = fast => { if (+cr.dataset.step) return; cr.dataset.step = 1; hush(); const k = fast ? .15 : 1;
+    sfx('sfx-crowbar'); show(2); shake();
+    at(700 * k, () => { sfx('sfx-creak'); show(3); shake(); cr.dataset.step = 2; });
+    at(1150 * k, () => { show(4); shake(); });
+    at(1700 * k, () => { sfx('sfx-crack'); show(5); shake(); cr.dataset.step = 3; flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); });
+    at(1950 * k, () => { show(6); sfx('sfx-reveal'); });
+    at(2300 * k, () => { cr.classList.add('out'); s.classList.add('done'); });
+    if (!fast) at(3300, () => { sfx('sfx-rimshot'); at(1700, () => say(['j' + s.dataset.j + 'a', 'j' + s.dataset.j + 'g'])); }); };
+  cr.addEventListener('click', () => { if (!document.body.classList.contains('draw')) open(false); });
+  cr._reset = () => { T.forEach(clearTimeout); T = []; cr.dataset.step = 0; cr.classList.remove('out', 'shk'); s.classList.remove('done'); show(1); };
+  cr._open = () => open(true);
+});
+document.getElementById('ansBtn').addEventListener('click', () => setTimeout(() => { const s = document.querySelector('.slide.on.xjoke'); if (s && document.body.classList.contains('show')) s.querySelector('.crate')._open(); }, 0));
+
+// ---------- squad roll call shows only the squads in play ----------
+function syncSq() { const n = squads().length || 4; document.querySelectorAll('.sqc').forEach((c, i) => c.style.display = i < n ? '' : 'none'); }
+new MutationObserver(syncSq).observe(document.getElementById('teams'), { childList: true }); setTimeout(syncSq, 0);
+
+// ---------- Start: touch the fingerprint to scan in ----------
+addEventListener('pointerdown', e => { const s = document.querySelector('.slide.on.xstart.gate'); if (!s || e.target.closest('#bar, #score') || document.body.classList.contains('draw')) return; const g = s.querySelector('.xgate'); if (g.classList.contains('scn') || g.classList.contains('ok')) return;
+  g.classList.add('scn'); sfx('sfx-scan'); const b = g.querySelector('.g1 b'), t0 = performance.now();
+  (function f(t) { const k = Math.min(1, (t - t0) / 1600); b.textContent = Math.round(k * 100); if (k < 1 && document.querySelector('.slide.on') === s) requestAnimationFrame(f); })(t0);
+  setTimeout(() => { if (document.querySelector('.slide.on') !== s) return; g.classList.remove('scn'); g.classList.add('ok'); sfx('sfx-right'); }, 1650);
+  setTimeout(() => { if (document.querySelector('.slide.on') !== s) return; g.classList.add('bye'); }, 2500);
+  setTimeout(() => { if (document.querySelector('.slide.on') !== s) return; sfx('sfx-power'); say([INTRO]); s.classList.remove('gate'); }, 3000);
+});
+// ---------- turns, taps and steals ----------
+const qs = slidesAll.filter(s => s.dataset.wk);
+qs.forEach(s => s.dataset.steal = 0);
+const turnOf = s => { const n = squads().length || 1; return (qs.indexOf(s) + (+s.dataset.steal || 0)) % n; };
+function showTurn(s, steal) { const tag = s.querySelector('.top .tag'); const k = turnOf(s), t = squads()[k]; if (!tag || !t) return;
+  const nm = t.querySelector('.tn').textContent.trim().toUpperCase();
+  tag.innerHTML = '<img src="spy/squad-' + SQ[k] + '.png" alt="">' + (s.dataset.final ? '⚠ FINAL MISSION · ' : '') + nm + (steal ? ': STEAL IT!' : "'S TURN");
+  tag.style.color = t.style.background; tag.style.borderColor = t.style.background;
+  squads().forEach((x, j) => x.classList.toggle('turn', j === k)); }
+function award(s) { const t = squads()[turnOf(s)]; if (t) setTimeout(() => t.querySelector('.p').click(), 600); }
+let tapRight = false;
+const CLIP = {"31": {"q": 6.85, "cut": 1.78, "go": 1.97}, "32": {"q": 7.46, "cut": 1.81, "go": 1.97}, "33": {"q": 6.65, "cut": 1.7, "go": 2.0}, "34": {"q": 7.94, "cut": 1.71, "go": 2.0}, "35": {"q": 7.93, "cut": 1.72, "go": 2.0}, "36": {"q": 6.92, "cut": 1.7, "go": 1.98}, "37": {"q": 2.37, "cut": 1.7, "go": 1.98}, "38": {"q": 2.56, "cut": 1.72, "go": 1.99}, "39": {"q": 1.56, "cut": 1.66, "go": 1.96}, "40": {"q": 1.26, "cut": 1.7, "go": 1.97}, "41": {"q": 1.51, "cut": 1.77, "go": 2.15}, "42": {"q": 2.04, "cut": 1.67, "go": 2.02}, "43": {"q": null, "cut": 2.63, "go": 2.77}, "44": {"q": null, "cut": 2.38, "go": 2.78}, "45": {"q": null, "cut": 2.38, "go": 2.71}, "46": {"q": null, "cut": 2.37, "go": 2.69}, "47": {"q": null, "cut": 2.3, "go": 2.57}, "48": {"q": null, "cut": 2.38, "go": 2.71}, "49": {"q": null, "cut": 2.24, "go": 2.56}, "50": {"q": null, "cut": 1.58, "go": 1.72}, "51": {"q": null, "cut": 2.31, "go": 2.62}, "52": {"q": null, "cut": 2.28, "go": 2.6}}, HF = {};
+function fitHunt(s) { const hr = s.querySelector('.hr'), pt = s.querySelector('.pt'), hl = s.querySelector('.hl'), ol = s.querySelector('.ol'), w = s.querySelector('.why'); if (!hr) return;
+  const over = () => pt.scrollHeight > pt.clientHeight + 1 || hr.scrollHeight > hr.clientHeight + 1;
+  pt.style.fontSize = ''; w.style.removeProperty('font-size'); ol.style.fontSize = '';
+  let f = 34, v = 24; while (over() && f > 24) pt.style.fontSize = --f + 'px';
+  while (over() && v > 18) w.style.setProperty('font-size', --v + 'px', 'important');
+  while (over() && f > 18) pt.style.fontSize = --f + 'px';
+  let g = 26; while (hl.scrollHeight > hl.clientHeight + 1 && g > 22) ol.style.fontSize = --g + 'px'; }
+function dots(s) { const n = s.querySelectorAll('.pt .s.got').length; s.querySelectorAll('.dots i').forEach((d, k) => d.classList.toggle('on', k < n)); return n; }
+document.querySelectorAll('.hunt .pt .s').forEach(d => d.addEventListener('click', () => {
+  if (document.body.classList.contains('draw') || document.body.classList.contains('show') || d.classList.contains('got') || d.classList.contains('no')) return;
+  const s = d.closest('.slide'); s.querySelector('.hnt').classList.remove('iv-go');
+  if (d.dataset.ok) { d.classList.add('got'); award(s); const n = dots(s);
+    if (n >= +s.dataset.need) { tapRight = true; document.getElementById('ansBtn').click(); setTimeout(() => tapRight = false, 30); sfx('sfx-right'); hush();
+      setTimeout(() => say(['mc-right' + (1 + Math.floor(Math.random() * 4)), 'a-e' + s.dataset.wk + '@' + CLIP[s.dataset.wk].go]), 50); }
+    else { sfx('sfx-right', .7); setTimeout(() => { s.dataset.steal = (+s.dataset.steal || 0) + 1; showTurn(s, false); }, 650); } }
+  else { sfx('sfx-wrong'); d.classList.add('no'); s.dataset.steal = (+s.dataset.steal || 0) + 1; showTurn(s, true);
+    setTimeout(() => { sfx('sfx-alarm', .5); say(['mc-steal-' + SQ[turnOf(s)]]); }, 700); }
+}));
+// the teacher's Show answer: every proof sentence lights up and Ivy explains
+document.getElementById('ansBtn').addEventListener('click', () => setTimeout(() => {
+  const s = document.querySelector('.slide.on'); if (s && s.classList.contains('hunt')) { fitHunt(s); setTimeout(() => fitHunt(s), 120); setTimeout(() => fitHunt(s), 600); } if (!s || !document.body.classList.contains('show')) return; stopTick();
+  if (s.classList.contains('hunt')) s.querySelectorAll('.pt .s[data-ok]').forEach(x => x.classList.add('got')), dots(s);
+  if (!tapRight && s.dataset.wk) say(['a-e' + s.dataset.wk + '@' + CLIP[s.dataset.wk].go]);
+  const box = s.querySelector('.pt'); if (box) { box.classList.remove('scan'); void box.offsetWidth; box.classList.add('scan'); setTimeout(() => sfx('sfx-scan', .5), tapRight ? 0 : 50); }
+}, 0));
+// ---------- final mission ticking ----------
+let tick = null; function stopTick() { if (tick) { tick.pause(); tick = null; } }
+function startTick() { stopTick(); if (mute) return; tick = get('sfx-tick').cloneNode(); tick.loop = true; tick.volume = .35; tick.play().catch(() => {}); }
+// ---------- mission report ----------
+function report(s) { const card = s.querySelector('.wcard'); card.classList.remove('on');
+  const ts = squads().map((t, k) => ({ k, n: t.querySelector('.tn').textContent.trim(), s: +t.querySelector('.pts').textContent || 0 }));
+  const best = Math.max(...ts.map(t => t.s)); const top = ts.filter(t => t.s === best);
+  const w = top[0]; s.querySelector('.wemb').src = 'spy/squad-' + SQ[w.k] + '.png';
+  s.querySelector('.wname').textContent = top.length > 1 ? top.map(t => t.n.toUpperCase()).join(' + ') : w.n.toUpperCase();
+  s.querySelector('.wrank img').src = 'spy/rank-' + RN[RANK(best)] + '.png'; s.querySelector('.wrank span').textContent = ['Recruit', 'Agent', 'Elite'][RANK(best)];
+  s.querySelector('.wpts').textContent = best + ' point' + (best === 1 ? '' : 's') + (top.length > 1 ? ' · It\'s a tie!' : '');
+  const reveal = () => { if (document.querySelector('.slide.on') !== s) return; card.classList.add('on'); sfx('sfx-complete'); if (top.length === 1) setTimeout(() => say(['mc-top-' + SQ[w.k]]), 400); };
+  if (mute) reveal(); else say(['mc-report'], reveal); }
+// ---------- what happens when a slide opens ----------
+const later = (l, ms) => { const s0 = document.querySelector('.slide.on'); setTimeout(() => { if (document.querySelector('.slide.on') === s0) say(l); }, ms); };
+const OPEN = { 'Intel break 1 😎': () => later(['j1q'], 600), 'Intel break 2 😎': () => later(['j2q'], 600), 'Intel break 3 😎': () => later(['j3q'], 600), 'Start': s => { s.classList.add('gate'); const g = s.querySelector('.xgate'); g.classList.remove('scn', 'ok', 'bye'); },
+  'Squads': s => { syncSq(); s.classList.add('rolling'); say(['mc-rollcall', ...SQ.slice(0, squads().length || 4).map(q => 'mc-sq-' + q)], () => { s.classList.remove('rolling'); document.querySelectorAll('.sqc').forEach(c => c.classList.remove('lit')); }); },
+  'Mission rules': () => say(['mc-proof']),
+  'Mission 1: Part 5': () => { sfx('sfx-file'); later(['mc-part5', 'a-b5'], 700); },
+  'Mission 2: Part 6': () => { sfx('sfx-file'); later(['mc-part6', 'a-b6'], 700); },
+  'Mission 3: Part 7': () => { sfx('sfx-file'); later(['mc-part7', 'a-b7'], 700); },
+  'Mission complete': () => { sfx('sfx-complete'); later(['mc-complete'], 1200); },
+  'Mission report': s => report(s) };
+function opened(s) {
+  if (window.midOpen) midOpen(s);
+  stopTick(); ivReset(s); if (window.musZone) musZone(s); { const cr = s.querySelector('.xjoke .crate'); if (cr) cr._reset(); } flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+  s.querySelectorAll('.dec').forEach(decrypt);
+  squads().forEach(x => x.classList.remove('turn'));
+  if (s.dataset.wk) { s.querySelectorAll('.rev').forEach(n => n.classList.remove('rev')); fitHunt(s); s.querySelectorAll('.got,.no').forEach(n => n.classList.remove('got', 'no')); dots(s); s.querySelector('.hnt').classList.remove('iv-go'); s.dataset.steal = 0; showTurn(s, false);
+    sfx('sfx-type', .5); const sq = 'mc-turn-' + SQ[turnOf(s)], c = CLIP[s.dataset.wk];
+    const wk = s.dataset.wk, rd = HF[wk] ? (s.dataset.part === 'p6' ? ['h' + wk] : ['a-q' + wk + (c.q ? '~' + c.q : ''), 'h' + wk]) : ['a-q' + wk + (c.q ? '~' + c.q : ''), 'a-e' + wk + '~' + c.cut], hint = () => { if (document.querySelector('.slide.on') === s) s.querySelector('.hnt').classList.add('iv-go'); };
+    if (s.dataset.final) { startTick(); say(['mc-final', sq, ...rd], hint); } else setTimeout(() => { if (document.querySelector('.slide.on') === s) say([sq, ...rd], hint); }, 450); if (mute) hint(); return; }
+  const f = OPEN[s.dataset.label]; if (f) f(s);
+}
+let last = null;
+new MutationObserver(() => { const s = document.querySelector('.slide.on'); if (!s || s === last) return; last = s; hush(); opened(s); })
+  .observe(stage, { subtree: true, attributes: true, attributeFilter: ['class'] });
+last = document.querySelector('.slide.on'); if (last) { last.querySelectorAll('.dec').forEach(decrypt); if (last.dataset.wk) showTurn(last, false); }
+// browsers block sound until the first click: the first click starts the slide's sound
+let heard = false; addEventListener('pointerdown', e => { if (heard) return; heard = true; if (e.target.closest('#bar, #score, .olist, .people, .psg, .ol, .crate') || document.querySelector('.slide.on.xstart')) return; const s = document.querySelector('.slide.on'); setTimeout(() => { if (!cur && s === document.querySelector('.slide.on')) opened(s); }, 150); }, true);
+// most-missed questions (set tomorrow from the scores)
+
+// ================= Operation: Midnight =================
+const has = n => !!AV[n];
+const INTRO = has('f01') ? 'f01' : 'mc-intro';
+Object.assign(CUES, {"mc-intro_vols": []});
+if (has('f01') && CUES['mc-intro']) CUES['f01'] = CUES['f01'] || CUES['mc-intro'];
+const WEN = {"1": "Praise from people for something good you did", "2": "A famous person, like a movie star or a singer", "3": "Saying yes, so someone is allowed to do something", "4": "The group of people who run a city or town", "5": "What happens at the end; the result", "6": "A person who knows a lot about one thing", "7": "To make a wish or a dream come true", "8": "A strong wish for something", "9": "A person in your family, like a cousin or an aunt", "10": "The job you do for many years of your life", "11": "Surprising; you didn't think it would happen", "12": "To give you the idea and the wish to do something"}, WCLIP = {}, QUIP = {"celebrity": "f11", "expert": "f12", "desire": "f13", "relative": "f14", "unexpected": "f15", "inspire": "f16"}, CDS = [], CD0 = 2.6;
+// ---- mission clock ----
+const clk = document.createElement('div'); clk.id = 'mclk'; clk.innerHTML = '<i>⏰</i><b>11:50</b><small>PM</small>'; stage.appendChild(clk);
+let clkNow = null;
+function setClock(s) { let i = slidesAll.indexOf(s), t = null; for (; i >= 0; i--) if (slidesAll[i].dataset.clock) { t = slidesAll[i].dataset.clock; break; }
+  clk.style.display = (!t || s.classList.contains('xstart') || s.classList.contains('xmid')) ? 'none' : ''; if (!t) return;
+  if (t !== clkNow) { const first = clkNow === null; clkNow = t; clk.querySelector('b').textContent = t; if (!first) { clk.classList.remove('jump'); void clk.offsetWidth; clk.classList.add('jump'); sfx('sfx-chime', .35); } }
+  clk.classList.toggle('red', t >= '11:58'); }
+// ---- fireworks ----
+const fwc = document.createElement('canvas'); fwc.id = 'fwg'; fwc.width = 1600; fwc.height = 900; stage.appendChild(fwc);
+const P = []; let fwOn = false; const COL = ['#3FE0D0', '#FFC24A', '#FF6FA8', '#3CF0A0', '#A77BFF', '#ffffff'];
+function boom(x, y, n, ctxCanvas) { const c = COL[Math.floor(Math.random() * COL.length)], c2 = COL[Math.floor(Math.random() * COL.length)];
+  for (let i = 0; i < (n || 70); i++) { const a = Math.random() * 6.283, v = 2 + Math.random() * 6; P.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 60 + Math.random() * 40, c: Math.random() < .5 ? c : c2 }); }
+  if (!fwOn) { fwOn = true; requestAnimationFrame(fwLoop); } }
+function fwLoop() { const g = fwc.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, 1600, 900); g.globalCompositeOperation = 'lighter';
+  for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; p.x += p.vx; p.y += p.vy; p.vy += .06; p.vx *= .985; p.vy *= .985; p.life--; if (p.life <= 0) { P.splice(i, 1); continue; }
+    g.globalAlpha = Math.min(1, p.life / 40); g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, 2.6, 0, 6.283); g.fill(); }
+  if (P.length) requestAnimationFrame(fwLoop); else { fwOn = false; g.clearRect(0, 0, 1600, 900); } }
+function boomAt(el, n) { const a = stage.getBoundingClientRect(), k = a.width / 1600, r = el.getBoundingClientRect(); boom((r.left + r.width / 2 - a.left) / k, (r.top + r.height / 3 - a.top) / k, n); sfx('sfx-firework', .6); }
+let show = null; function showtime(ms) { clearInterval(show); const end = Date.now() + ms; show = setInterval(() => { if (Date.now() > end) { clearInterval(show); return; } boom(150 + Math.random() * 1300, 120 + Math.random() * 380, 90); if (Math.random() < .5) sfx('sfx-firework', .35); }, 380); }
+// ---- turns on this lesson's game slides ----
+const mqs = slidesAll.filter(s => s.classList.contains('mq'));
+const mTurn = s => { const n = squads().length || 1; return (mqs.indexOf(s) + (+s.dataset.steal || 0)) % n; };
+function mShow(s, steal) { const tag = s.querySelector('.top .tag'); const k = mTurn(s), t = squads()[k]; if (!tag || !t) return;
+  const nm = t.querySelector('.tn').textContent.trim().toUpperCase();
+  tag.innerHTML = '<img src="spy/squad-' + SQ[k] + '.png" alt="">' + (s.dataset.final ? '⚠ FINAL CASE · ' : '') + nm + (steal ? ': STEAL IT!' : "'S TURN");
+  tag.style.color = t.style.background; tag.style.borderColor = t.style.background; squads().forEach((x, j) => x.classList.toggle('turn', j === k)); }
+function mAward(s) { const t = squads()[mTurn(s)]; if (t) setTimeout(() => t.querySelector('.p').click(), 600); }
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const idle = (l, wait) => { const s0 = document.querySelector('.slide.on'); const f = () => { if (document.querySelector('.slide.on') !== s0) return; if (cur) return setTimeout(f, 400); say(l); }; setTimeout(f, wait || 300); };
+// ---- flashcards ----
+let lastI = '';
+document.querySelectorAll('.xfc .fc').forEach(fc => fc.addEventListener('click', () => { const s = fc.closest('.slide'); s.classList.add('open'); s.querySelectorAll('.fm,.fx,.fs').forEach(e => e.classList.add('rev')); }));
+// ---- vault ----
+const V = { s: null, order: [], pos: 0, cur: 0 };
+function vClue() { const s = V.s; if (!s) return; const box = s.querySelector('.clue'); s.querySelector('.cgo').style.display = 'none';
+  if (V.pos >= V.order.length) { s.classList.add('done'); box.querySelector('.ct').textContent = 'All 12 safes are open!'; V.cur = 0; showtime(4500); idle(['f04'], 600); return; }
+  V.cur = V.order[V.pos]; box.querySelector('.ct').textContent = WEN[V.cur]; box.classList.remove('new'); void box.offsetWidth; box.classList.add('new');
+  mShow(s, false); if (WCLIP[V.cur]) say([WCLIP[V.cur]]); }
+function vOpen(s) { V.s = s; V.order = Object.keys(WEN).map(Number).sort(() => Math.random() - .5); V.pos = 0; V.cur = 0; s.dataset.steal = 0;
+  s.classList.remove('done'); s.querySelectorAll('.sf').forEach(f => f.classList.remove('open', 'bad')); s.querySelector('.cgo').style.display = '';
+  s.querySelector('.ct').textContent = 'Tap “Start” to get the first clue!'; mShow(s, false); later(['f03'], 500); }
+document.querySelectorAll('.xvault').forEach(s => {
+  s.querySelectorAll('.sf').forEach(f => f.dataset.w = f.querySelector('b').textContent);
+  s.querySelector('.cgo').addEventListener('click', e => { e.stopPropagation(); hush(); vClue(); });
+  s.querySelector('.clue').addEventListener('click', () => { if (V.cur && WCLIP[V.cur]) { hush(); say([WCLIP[V.cur]]); } });
+  s.querySelectorAll('.sf').forEach(f => f.addEventListener('click', () => { if (!V.cur || f.classList.contains('open') || document.body.classList.contains('draw')) return;
+    if (+f.dataset.k === V.cur) { hush(); f.classList.add('open'); sfx('sfx-vault'); sfx('sfx-right', .6); mAward(s); setTimeout(() => boomAt(f, 80), 500); V.pos++; V.cur = 0; s.dataset.steal = (+s.dataset.steal || 0) + 1;
+      setTimeout(() => { if (document.querySelector('.slide.on') === s) vClue(); }, 1900); }
+    else { f.classList.remove('bad'); void f.offsetWidth; f.classList.add('bad'); setTimeout(() => f.classList.remove('bad'), 700); sfx('sfx-wrong'); s.classList.remove('alarm'); void s.offsetWidth; s.classList.add('alarm'); s.dataset.steal = (+s.dataset.steal || 0) + 1; mShow(s, true);
+      setTimeout(() => { sfx('sfx-alarm', .5); hush(); say(['mc-steal-' + SQ[mTurn(s)]]); }, 600); } }));
+});
+// ---- read-along ----
+document.querySelectorAll('.xread .rplay').forEach(b => b.addEventListener('click', () => { const s = b.closest('.slide'); if (cur) { hush(); b.textContent = '▶ Play'; return; } b.textContent = '⏸ Pause'; say([s.dataset.v.toLowerCase()], () => b.textContent = '▶ Play'); }));
+// ---- paper timer ----
+document.querySelectorAll('.xpaper').forEach(s => { const t = s.querySelector('.pt0'); let left = 480, iv = null;
+  const draw = () => { t.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); t.classList.toggle('low', left <= 60 && left > 0); };
+  s._reset = () => { clearInterval(iv); iv = null; t.classList.remove('run', 'low'); left = 480; draw(); };
+  s.querySelectorAll('.pbtns button').forEach(b => b.addEventListener('click', () => { clearInterval(iv); iv = null; t.classList.remove('run'); left = +b.dataset.m * 60; draw(); }));
+  t.addEventListener('click', () => { if (iv) { clearInterval(iv); iv = null; t.classList.remove('run'); return; } t.classList.add('run');
+    iv = setInterval(() => { if (left <= 0) { clearInterval(iv); iv = null; t.classList.remove('run'); sfx('sfx-alarm'); return; } left--; draw(); if (left === 60) sfx('sfx-tick', .4); }, 1000); }); });
+// ---- the ten cases ----
+function cqSolve(s, scored) { if (s.classList.contains('solved')) return; const c = s.querySelector('.pc4[data-ok]'); stopTick();
+  s.classList.add('solved'); c.classList.add('win'); setTimeout(() => boomAt(c, 90), 250); if (scored) mAward(s);
+  hush(); sfx('sfx-right'); setTimeout(() => say(scored ? ['mc-right' + (1 + Math.floor(Math.random() * 4)), 'e' + s.dataset.cq] : ['e' + s.dataset.cq]), 60); }
+document.querySelectorAll('.xcq').forEach(s => s.querySelectorAll('.pc4').forEach(c => c.addEventListener('click', () => {
+  if (s.classList.contains('solved') || c.classList.contains('no') || document.body.classList.contains('draw')) return;
+  if (c.dataset.ok) cqSolve(s, true);
+  else { c.classList.add('no'); sfx('sfx-wrong'); s.dataset.steal = (+s.dataset.steal || 0) + 1; mShow(s, true); setTimeout(() => { sfx('sfx-alarm', .5); hush(); say(['mc-steal-' + SQ[mTurn(s)]]); }, 700); } })));
+document.getElementById('ansBtn').addEventListener('click', () => setTimeout(() => { const s = document.querySelector('.slide.on'); if (!s || !document.body.classList.contains('show')) return;
+  if (s.classList.contains('xcq')) cqSolve(s, false);
+  if (s.classList.contains('xvault') && V.cur) { const f = s.querySelector('.sf[data-k="' + V.cur + '"]'); f.classList.add('open'); V.pos++; V.cur = 0; setTimeout(() => vClue(), 1500); }
+  if (s.classList.contains('xfc')) s.querySelector('.fc').click(); }, 0));
+// ---- midnight ----
+let cdT = [];
+function midnight(s) { cdT.forEach(clearTimeout); cdT = []; clearInterval(show); s.classList.remove('boom'); const bc = s.querySelector('.bc'), cn = s.querySelector('.cnum'); bc.textContent = '11:59:50'; cn.textContent = '';
+  const at = (ms, f) => cdT.push(setTimeout(() => { if (document.querySelector('.slide.on') === s) f(); }, ms));
+  const nums = CDS.length === 10 ? CDS : [...Array(10)].map((_, i) => CD0 + i * 1.0), t0 = has('f09') ? 0 : 1.2;
+  if (has('f09')) later(['f09'], 0);
+  nums.forEach((t, i) => at((t0 + t) * 1000 + (has('f09') ? 0 : -CD0 * 1000), () => { cn.textContent = 10 - i; cn.classList.remove('pop'); void cn.offsetWidth; cn.classList.add('pop'); bc.textContent = '11:59:' + (50 + i); sfx('sfx-tick', .5); }));
+  const end = (t0 + nums[9] + 1.0) * 1000 + (has('f09') ? 0 : -CD0 * 1000);
+  at(end, () => { s.classList.add('boom'); bc.textContent = '12:00 AM'; sfx('sfx-chime'); sfx('sfx-cheer'); showtime(9000); clk.textContent; }); }
+// ---- what happens when each slide opens ----
+window.midOpen = s => { setClock(s);
+  if (s.classList.contains('xfc')) { s.classList.remove('open'); s.querySelectorAll('.rev').forEach(e => e.classList.remove('rev'));
+    const w = s.dataset.w.toLowerCase(), word = s.querySelector('.fw').textContent.trim(), q = QUIP[word], l = [w];
+    if (q && has(q)) { l.push(q); let i; do { i = rnd(['i01', 'i02', 'i03']); } while (i === lastI); lastI = i; l.push(i); }
+    later(l, 700); if (mute || !has(w)) s.querySelectorAll('.fm,.fx,.fs').forEach(e => e.classList.remove('rev')); }
+  if (s.classList.contains('xvault')) vOpen(s);
+  if (s.classList.contains('xread')) { s.querySelector('.rplay').textContent = '⏸ Pause'; later([s.dataset.v.toLowerCase()], 700); setTimeout(() => { if (!cur) s.querySelector('.rplay').textContent = '▶ Play'; }, 1500); }
+  if (s.classList.contains('xpaper')) { s._reset(); later(['f06', 'f08'], 600); }
+  if (s.classList.contains('xcq')) { s.classList.remove('solved'); s.classList.toggle('final', !!s.dataset.final); s.querySelectorAll('.pc4').forEach(c => c.classList.remove('no', 'win')); s.dataset.steal = 0; mShow(s, false);
+    const sq = 'mc-turn-' + SQ[mTurn(s)], qn = 'q' + s.dataset.cq; if (s.dataset.final) { startTick(); say(['mc-final', sq, qn]); } else later([sq, qn], 450); }
+  if (s.classList.contains('xmid')) midnight(s);
+  if (!s.classList.contains('xmid')) { cdT.forEach(clearTimeout); clearInterval(show); }
+};
+OPEN['Mission 1: The codebook'] = () => { sfx('sfx-file'); later(['f02'], 700); };
+OPEN['Mission 3: Case files'] = () => { sfx('sfx-file'); later(['f05', 'i04'], 700); };
+OPEN['Check your answers'] = () => later(['f07'], 500);
+OPEN['Intel break 1 😎'] = () => later(['j4q'], 600); OPEN['Intel break 2 😎'] = () => later(['j5q'], 600);
+OPEN['Mission complete'] = () => {};
+const _rep = OPEN['Mission report']; OPEN['Mission report'] = s => { _rep(s); idle(['f10'], 9000); };
+document.querySelectorAll('.xjoke').forEach(s => { const k = s.dataset.label.endsWith('2 😎') ? 5 : 4; s.dataset.j = k; });
+
+const HOT = []; qs.forEach(s => { if (HOT.includes(+s.dataset.wk)) s.insertAdjacentHTML('beforeend', '<div class="hot">🔥 MOST MISSED</div>'); });
+})();
+</script><style>/* site-patch */button,select,a{touch-action:manipulation}*{-webkit-tap-highlight-color:transparent}</style>
+<script>(function(){var x0=null,y0=0,t0=0;
+document.addEventListener('touchstart',function(e){var b=document.body;if(b.classList.contains('draw')||e.touches.length!==1||e.target.closest('#bar,#score,#textov,#wordov')){x0=null;return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();},{passive:true});
+document.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Date.now()-t0>800)return;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){var b=document.getElementById(dx<0?'next':'prev');if(b)b.click();}},{passive:true});})();</script>
+</body></html>
