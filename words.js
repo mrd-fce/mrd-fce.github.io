@@ -155,7 +155,9 @@ const SETS = [
    "zh": "安頓下來；適應",
    "ex": "After two weeks, Amy **settled into** her new school and made some friends.",
    "exzh": "兩個星期後，Amy 適應了新學校，也交到了一些朋友。",
-   "e": "🏡"
+   "e": "🏡",
+   "a": "words/w5/settle-into.mp3",
+   "ax": "words/w5/settle-into-ex.mp3"
   },
   {
    "w": "promotion",
@@ -164,7 +166,9 @@ const SETS = [
    "zh": "升職",
    "ex": "My uncle got a **promotion**, so now he is the boss of his team.",
    "exzh": "我叔叔升職了，所以他現在是他們團隊的主管。",
-   "e": "📈"
+   "e": "📈",
+   "a": "words/w5/promotion.mp3",
+   "ax": "words/w5/promotion-ex.mp3"
   },
   {
    "w": "isolating",
@@ -173,7 +177,9 @@ const SETS = [
    "zh": "讓人感到孤單的",
    "ex": "Moving to a new country can be **isolating** when you don't speak the language.",
    "exzh": "搬到新的國家，如果不會說當地語言，可能會讓人感到孤單。",
-   "e": "🏝️"
+   "e": "🏝️",
+   "a": "words/w5/isolating.mp3",
+   "ax": "words/w5/isolating-ex.mp3"
   },
   {
    "w": "belong",
@@ -182,7 +188,9 @@ const SETS = [
    "zh": "屬於；有歸屬感",
    "ex": "When Ken joined the basketball team, he finally felt he **belonged**.",
    "exzh": "Ken 加入籃球隊後，終於覺得自己有歸屬感了。",
-   "e": "🤝"
+   "e": "🤝",
+   "a": "words/w5/belong.mp3",
+   "ax": "words/w5/belong-ex.mp3"
   },
   {
    "w": "community",
@@ -191,7 +199,9 @@ const SETS = [
    "zh": "社區；社群",
    "ex": "Our **community** cleans the beach together every spring.",
    "exzh": "我們社區每年春天都一起淨灘。",
-   "e": "🏘️"
+   "e": "🏘️",
+   "a": "words/w5/community.mp3",
+   "ax": "words/w5/community-ex.mp3"
   },
   {
    "w": "surpass",
@@ -200,7 +210,9 @@ const SETS = [
    "zh": "超越；勝過",
    "ex": "This year, Lily's test score **surpassed** her brother's best score.",
    "exzh": "今年，Lily 的考試成績超越了她哥哥的最高分。",
-   "e": "🚀"
+   "e": "🚀",
+   "a": "words/w5/surpass.mp3",
+   "ax": "words/w5/surpass-ex.mp3"
   },
   {
    "w": "legacy",
@@ -209,7 +221,9 @@ const SETS = [
    "zh": "留給後世的影響；遺產",
    "ex": "The famous scientist's **legacy** is the medicine that still helps people today.",
    "exzh": "這位知名科學家留下的影響，就是至今仍在幫助人們的藥物。",
-   "e": "🏛️"
+   "e": "🏛️",
+   "a": "words/w5/legacy.mp3",
+   "ax": "words/w5/legacy-ex.mp3"
   },
   {
    "w": "suspect",
@@ -218,7 +232,9 @@ const SETS = [
    "zh": "嫌疑犯",
    "ex": "The police talked to three **suspects** about the missing bike.",
    "exzh": "警察針對那台不見的腳踏車，詢問了三名嫌疑犯。",
-   "e": "🕵️"
+   "e": "🕵️",
+   "a": "words/w5/suspect.mp3",
+   "ax": "words/w5/suspect-ex.mp3"
   },
   {
    "w": "reveal",
@@ -227,7 +243,9 @@ const SETS = [
    "zh": "揭露；揭曉",
    "ex": "At the end of the show, the magician **revealed** the card in his pocket.",
    "exzh": "表演最後，魔術師揭曉了他口袋裡的那張牌。",
-   "e": "🎭"
+   "e": "🎭",
+   "a": "words/w5/reveal.mp3",
+   "ax": "words/w5/reveal-ex.mp3"
   },
   {
    "w": "sanctuary",
@@ -236,7 +254,9 @@ const SETS = [
    "zh": "（動物）保護區；庇護所",
    "ex": "The old bears live at a **sanctuary** where no one can hurt them.",
    "exzh": "那些年老的熊住在一個沒有人能傷害牠們的保護區。",
-   "e": "🐘"
+   "e": "🐘",
+   "a": "words/w5/sanctuary.mp3",
+   "ax": "words/w5/sanctuary-ex.mp3"
   },
   {
    "w": "rewarding",
@@ -245,7 +265,9 @@ const SETS = [
    "zh": "有意義的；令人有成就感的",
    "ex": "Teaching my little cousin to ride a bike was really **rewarding**.",
    "exzh": "教我的小表弟騎腳踏車，真的很有成就感。",
-   "e": "🌟"
+   "e": "🌟",
+   "a": "words/w5/rewarding.mp3",
+   "ax": "words/w5/rewarding-ex.mp3"
   },
   {
    "w": "donation",
@@ -254,7 +276,9 @@ const SETS = [
    "zh": "捐款；捐贈",
    "ex": "Our class made a **donation** of books to a school in the mountains.",
    "exzh": "我們班捐了一些書給山上的一所學校。",
-   "e": "🎁"
+   "e": "🎁",
+   "a": "words/w5/donation.mp3",
+   "ax": "words/w5/donation-ex.mp3"
   }
  ]
 },
