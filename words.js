@@ -118,6 +118,123 @@ const SETS = [
  ]
 },
 {
+ "id": "w5",
+ "name": "Week 5 words",
+ "sub": "Test 2 · Parts 5–7 · Monday 12/28",
+ "color": "#1F7A8C",
+ "pdf": "word-log-test2-parts-5-7.pdf",
+ "words": [
+  {
+   "w": "settle into",
+   "t": "verb",
+   "en": "get comfortable in a new place",
+   "zh": "安頓下來；適應",
+   "ex": "After two weeks, Amy **settled into** her new school and made some friends.",
+   "exzh": "兩個星期後，Amy 適應了新學校，也交到了一些朋友。",
+   "e": "🏡"
+  },
+  {
+   "w": "promotion",
+   "t": "noun",
+   "en": "a better, more important job at the same company",
+   "zh": "升職",
+   "ex": "My uncle got a **promotion**, so now he is the boss of his team.",
+   "exzh": "我叔叔升職了，所以他現在是他們團隊的主管。",
+   "e": "📈"
+  },
+  {
+   "w": "isolating",
+   "t": "adjective",
+   "en": "making you feel alone, away from other people",
+   "zh": "讓人感到孤單的",
+   "ex": "Moving to a new country can be **isolating** when you don't speak the language.",
+   "exzh": "搬到新的國家，如果不會說當地語言，可能會讓人感到孤單。",
+   "e": "🏝️"
+  },
+  {
+   "w": "belong",
+   "t": "verb",
+   "en": "feel happy and at home with a place or a group",
+   "zh": "屬於；有歸屬感",
+   "ex": "When Ken joined the basketball team, he finally felt he **belonged**.",
+   "exzh": "Ken 加入籃球隊後，終於覺得自己有歸屬感了。",
+   "e": "🤝"
+  },
+  {
+   "w": "community",
+   "t": "noun",
+   "en": "the people who live in one place or share something",
+   "zh": "社區；社群",
+   "ex": "Our **community** cleans the beach together every spring.",
+   "exzh": "我們社區每年春天都一起淨灘。",
+   "e": "🏘️"
+  },
+  {
+   "w": "surpass",
+   "t": "verb",
+   "en": "be better or bigger than something else",
+   "zh": "超越；勝過",
+   "ex": "This year, Lily's test score **surpassed** her brother's best score.",
+   "exzh": "今年，Lily 的考試成績超越了她哥哥的最高分。",
+   "e": "🚀"
+  },
+  {
+   "w": "legacy",
+   "t": "noun",
+   "en": "something a person leaves for the future after they are gone",
+   "zh": "留給後世的影響；遺產",
+   "ex": "The famous scientist's **legacy** is the medicine that still helps people today.",
+   "exzh": "這位知名科學家留下的影響，就是至今仍在幫助人們的藥物。",
+   "e": "🏛️"
+  },
+  {
+   "w": "suspect",
+   "t": "noun",
+   "en": "a person who might have done a crime",
+   "zh": "嫌疑犯",
+   "ex": "The police talked to three **suspects** about the missing bike.",
+   "exzh": "警察針對那台不見的腳踏車，詢問了三名嫌疑犯。",
+   "e": "🕵️"
+  },
+  {
+   "w": "reveal",
+   "t": "verb",
+   "en": "show or tell something that was hidden or secret",
+   "zh": "揭露；揭曉",
+   "ex": "At the end of the show, the magician **revealed** the card in his pocket.",
+   "exzh": "表演最後，魔術師揭曉了他口袋裡的那張牌。",
+   "e": "🎭"
+  },
+  {
+   "w": "sanctuary",
+   "t": "noun",
+   "en": "a safe place where animals are protected",
+   "zh": "（動物）保護區；庇護所",
+   "ex": "The old bears live at a **sanctuary** where no one can hurt them.",
+   "exzh": "那些年老的熊住在一個沒有人能傷害牠們的保護區。",
+   "e": "🐘"
+  },
+  {
+   "w": "rewarding",
+   "t": "adjective",
+   "en": "making you feel happy because you did something good",
+   "zh": "有意義的；令人有成就感的",
+   "ex": "Teaching my little cousin to ride a bike was really **rewarding**.",
+   "exzh": "教我的小表弟騎腳踏車，真的很有成就感。",
+   "e": "🌟"
+  },
+  {
+   "w": "donation",
+   "t": "noun",
+   "en": "money or things you give to help people",
+   "zh": "捐款；捐贈",
+   "ex": "Our class made a **donation** of books to a school in the mountains.",
+   "exzh": "我們班捐了一些書給山上的一所學校。",
+   "e": "🎁"
+  }
+ ]
+},
+{
  "id": "w4",
  "name": "Week 4 words",
  "sub": "Test 2 · Parts 1–4 · Monday 12/21",
